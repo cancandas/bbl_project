@@ -1,0 +1,45 @@
+{
+  "job_id": "default_walking1",
+  "original_url": "/media/web_videos/exp1_walking1_original.mp4",
+  "stabilized_url": "/media/web_videos/exp1_walking1_gaussian_w15.mp4",
+  "download_url": "/media/web_videos/exp1_walking1_gaussian_w15.mp4",
+  "metadata": {
+    "filename": "walking1_shaky.mp4 (StabFR Default)",
+    "width": 938,
+    "height": 490,
+    "fps": 30.0,
+    "frame_count": 699,
+    "duration_sec": 23.3
+  },
+  "metrics": {
+    "raw_smoothness_rms": 5.932,
+    "stabilized_smoothness_rms": 0.495,
+    "smoothness_improvement_pct": 91.7,
+    "crop_area_lost_pct": 16.37,
+    "processing_time_sec": 3.76,
+    "processing_fps": 186.1
+  },
+  "stages": {
+    "rep_frame_idx": 116,
+    "detected_count": 226,
+    "tracked_count": 225,
+    "inlier_count": 224,
+    "inlier_ratio_pct": 99.6,
+    "corr_dx_px": -4.93,
+    "corr_dy_px": 16.94,
+    "corr_da_deg": 0.129,
+    "crop_area_lost_pct": 16.37,
+    "images": {
+      "1": "/media/visualizations/presentation_extras/pipeline_stages/stage_01_input.jpg",
+      "2": "/media/visualizations/presentation_extras/pipeline_stages/stage_02_grayscale.jpg",
+      "3": "/media/visualizations/presentation_extras/pipeline_stages/stage_03_features.jpg",
+      "4": "/media/visualizations/presentation_extras/pipeline_stages/stage_04_optical_flow.jpg",
+      "5": "/media/visualizations/presentation_extras/pipeline_stages/stage_05_ransac.jpg",
+      "6": "/media/visualizations/presentation_extras/pipeline_stages/stage_06_raw_trajectory.png",
+      "7": "/media/visualizations/presentation_extras/pipeline_stages/stage_07_smoothed_trajectory.png",
+      "8": "/media/visualizations/presentation_extras/pipeline_stages/stage_08_correction.png",
+      "9": "/media/visualizations/presentation_extras/pipeline_stages/stage_09_warped.jpg",
+      "10": "/media/visualizations/presentation_extras/pipeline_stages/stage_10_cropped.jpg"
+    }
+  }
+}

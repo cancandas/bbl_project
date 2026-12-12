@@ -1,0 +1,8 @@
+Experiment,Method,Window,InterFrame_Motion_Median_px,Traj_Smoothness_Trans_RMS_px,Traj_Smoothness_Rot_RMS_deg,PSNR_dB,SSIM,Residual_XY_RMSE_px,Residual_Rot_RMSE_deg,Cropping_Area_Lost_pct,Total_Time_sec,Time_per_Frame_ms
+exp4_synthetic,Original (Shaky),0,3.52,3.3422,0.342,22.93,0.6108,6.27,0.805,0.0,0.0,0.0
+exp4_synthetic,Moving Average (W=5),5,2.2111,1.199,0.1467,23.93,0.6492,4.68,0.639,8.52,0.918,3.83
+exp4_synthetic,Moving Average (W=15),15,0.5247,0.3759,0.0552,29.38,0.8495,1.095,0.193,18.07,0.919,3.83
+exp4_synthetic,Moving Average (W=30),30,0.4104,0.322,0.0506,30.59,0.8756,0.968,0.156,19.69,0.917,3.82
+exp4_synthetic,Gaussian (W=5),5,2.4184,1.4017,0.1642,23.8,0.6438,4.994,0.673,6.8,0.937,3.9
+exp4_synthetic,Gaussian (W=15),15,0.6851,0.3094,0.0503,27.15,0.7807,1.586,0.288,15.96,0.938,3.91
+exp4_synthetic,Gaussian (W=30),30,0.2679,0.2631,0.0434,32.67,0.9087,0.866,0.117,19.0,0.918,3.83

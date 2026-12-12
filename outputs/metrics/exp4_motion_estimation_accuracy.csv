@@ -1,0 +1,4 @@
+Metric,MAE,RMSE
+Inter-frame dx error (px),0.0259,0.0332
+Inter-frame dy error (px),0.0314,0.0431
+Inter-frame rotation error (deg),0.0029,0.0038

@@ -1,0 +1,29 @@
+Experiment,Method,Window,InterFrame_Motion_Median_px,InterFrame_Motion_Mean_px,Traj_Smoothness_Trans_RMS_px,Traj_Smoothness_Rot_RMS_deg,Obs_Traj_Smoothness_Trans_RMS_px,PSNR_dB,SSIM,Cropping_Area_Lost_pct,Total_Time_sec,Time_per_Frame_ms,Processing_FPS,Mean_RANSAC_Inlier_Ratio_pct,Residual_XY_RMSE_px,Residual_Rot_RMSE_deg
+exp1_walking1,Original (No Smoothing),0,5.0085,5.0308,5.9317,0.1774,5.9591,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),0.0,0.0,0.0,,96.54,,
+exp1_walking1,Moving Average (W=5),5,3.2124,3.3101,1.5842,0.0603,1.753,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),13.29,3.331,4.77,209.8,96.54,,
+exp1_walking1,Moving Average (W=15),15,1.9896,2.1341,0.6106,0.0213,0.83,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),19.01,3.299,4.72,211.9,96.54,,
+exp1_walking1,Moving Average (W=30),30,1.2602,1.4603,0.3673,0.0119,0.6841,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),26.35,3.331,4.77,209.8,96.54,,
+exp1_walking1,Gaussian (W=5),5,3.3517,3.442,1.5944,0.0727,1.7545,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),11.73,3.331,4.76,209.9,96.54,,
+exp1_walking1,Gaussian (W=15),15,2.1474,2.2837,0.4952,0.0147,0.715,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),16.37,3.328,4.76,210.0,96.54,,
+exp1_walking1,Gaussian (W=30),30,1.3682,1.5638,0.2926,0.0085,0.6083,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),23.46,3.31,4.74,211.2,96.54,,
+exp2_driving1,Original (No Smoothing),0,5.0097,5.2771,8.2261,0.1158,8.1917,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),0.0,0.0,0.0,,87.68,,
+exp2_driving1,Moving Average (W=5),5,3.2693,3.5802,1.4493,0.032,1.7992,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),11.68,2.322,4.65,214.9,87.68,,
+exp2_driving1,Moving Average (W=15),15,3.0746,3.3865,0.4904,0.0124,1.0519,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),13.45,2.328,4.67,214.3,87.68,,
+exp2_driving1,Moving Average (W=30),30,3.0667,3.3734,0.2759,0.0089,1.0611,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),14.23,2.32,4.65,215.1,87.68,,
+exp2_driving1,Gaussian (W=5),5,3.1857,3.4977,0.7682,0.035,1.2394,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),10.08,2.325,4.66,214.6,87.68,,
+exp2_driving1,Gaussian (W=15),15,3.0538,3.3495,0.2704,0.0102,0.9862,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),13.26,2.346,4.7,212.7,87.68,,
+exp2_driving1,Gaussian (W=30),30,3.0351,3.35,0.1916,0.0074,1.0266,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),13.63,2.324,4.66,214.7,87.68,,
+exp3_largeParallax1,Original (No Smoothing),0,3.9918,4.1569,2.8196,0.1156,2.8152,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),0.0,0.0,0.0,,97.44,,
+exp3_largeParallax1,Moving Average (W=5),5,3.4037,3.5844,0.9579,0.0485,1.0039,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),6.63,2.237,4.48,223.0,97.44,,
+exp3_largeParallax1,Moving Average (W=15),15,2.7265,2.9196,0.5432,0.0249,0.5954,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),12.81,2.256,4.52,221.2,97.44,,
+exp3_largeParallax1,Moving Average (W=30),30,2.0659,2.2586,0.4459,0.0148,0.5385,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),22.7,2.236,4.48,223.1,97.44,,
+exp3_largeParallax1,Gaussian (W=5),5,3.4555,3.6359,1.0198,0.0551,1.0555,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),5.8,2.227,4.46,224.1,97.44,,
+exp3_largeParallax1,Gaussian (W=15),15,2.8636,3.058,0.533,0.0224,0.588,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),11.2,2.271,4.55,219.7,97.44,,
+exp3_largeParallax1,Gaussian (W=30),30,2.1688,2.3718,0.4138,0.0144,0.4764,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),18.21,2.24,4.49,222.8,97.44,,
+exp4_synthetic,Original (Shaky),0,3.52,,3.3422,0.342,,22.93,0.6108,0.0,0.0,0.0,,,6.27,0.805
+exp4_synthetic,Moving Average (W=5),5,2.2111,,1.199,0.1467,,23.93,0.6492,8.52,0.918,3.83,,,4.68,0.639
+exp4_synthetic,Moving Average (W=15),15,0.5247,,0.3759,0.0552,,29.38,0.8495,18.07,0.919,3.83,,,1.095,0.193
+exp4_synthetic,Moving Average (W=30),30,0.4104,,0.322,0.0506,,30.59,0.8756,19.69,0.917,3.82,,,0.968,0.156
+exp4_synthetic,Gaussian (W=5),5,2.4184,,1.4017,0.1642,,23.8,0.6438,6.8,0.937,3.9,,,4.994,0.673
+exp4_synthetic,Gaussian (W=15),15,0.6851,,0.3094,0.0503,,27.15,0.7807,15.96,0.938,3.91,,,1.586,0.288
+exp4_synthetic,Gaussian (W=30),30,0.2679,,0.2631,0.0434,,32.67,0.9087,19.0,0.918,3.83,,,0.866,0.117

@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #060b16;
+    color: #f1f5f9;
+  }
+}
+
+.slide-surface {
+  background: radial-gradient(1200px 600px at 85% 0%, rgba(14, 165, 233, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 10% 100%, rgba(56, 189, 248, 0.05), transparent 55%),
+    linear-gradient(180deg, #070d1a 0%, #0b1120 100%);
+}
+
+.academic-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.65);
+}
+
+.academic-card-accent {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.10), rgba(15, 23, 42, 0.85));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.math-block {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  background: rgba(6, 11, 22, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+/* Custom subtle scrollbars for dense tables on smaller screens */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}

@@ -1,0 +1,16 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Frontend Dependencies
+presentation/frontend/node_modules/
+
+# Temporary / Duplicate Raw Archives & Live Upload Jobs
+data/raw/
+presentation/live_jobs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

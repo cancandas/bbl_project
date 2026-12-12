@@ -1,0 +1,181 @@
+import React from "react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { SlideLayout } from "../components/SlideLayout";
+import { PresentationManifest } from "../types";
+
+export const Slide13QuantitativeEval: React.FC<{ manifest: PresentationManifest }> = ({ manifest }) => {
+  // Build real chart data from manifest CSV metrics (Original vs MA vs Gaussian at primary window)
+  const chartData = manifest.experiments.map((exp) => {
+    const targetW = exp.id === "exp4_synthetic" ? 30 : 15;
+    const orig = exp.metrics.find((m) => m.Window === 0);
+    const ma = exp.metrics.find((m) => m.Method.startsWith("Moving Average") && m.Window === targetW);
+    const gauss = exp.metrics.find((m) => m.Method.startsWith("Gaussian") && m.Window === targetW);
+    return {
+      name: exp.category.replace("Controlled ", "").replace("Challenging ", ""),
+      Original: Number(orig?.Traj_Smoothness_Trans_RMS_px ?? 0),
+      "Moving Avg": Number(ma?.Traj_Smoothness_Trans_RMS_px ?? 0),
+      Gaussian: Number(gauss?.Traj_Smoothness_Trans_RMS_px ?? 0),
+    };
+  });
+
+  const ifmData = manifest.experiments.map((exp) => {
+    const targetW = exp.id === "exp4_synthetic" ? 30 : 15;
+    const orig = exp.metrics.find((m) => m.Window === 0);
+    const ma = exp.metrics.find((m) => m.Method.startsWith("Moving Average") && m.Window === targetW);
+    const gauss = exp.metrics.find((m) => m.Method.startsWith("Gaussian") && m.Window === targetW);
+    return {
+      name: exp.category.replace("Controlled ", "").replace("Challenging ", ""),
+      Original: Number(orig?.InterFrame_Motion_Median_px ?? 0),
+      "Moving Avg": Number(ma?.InterFrame_Motion_Median_px ?? 0),
+      Gaussian: Number(gauss?.InterFrame_Motion_Median_px ?? 0),
+    };
+  });
+
+  const syn = manifest.experiments.find((e) => e.id === "exp4_synthetic");
+  const synOrig = syn?.metrics.find((m) => m.Window === 0);
+  const synGauss = syn?.metrics.find((m) => m.Method === "Gaussian (W=30)");
+  const accRows = syn?.motion_accuracy || [];
+
+  return (
+    <SlideLayout
+      sectionLabel="12 / Quantitative Results"
+      title="Quantitative Evaluation Across All Four Experiments"
+      subtitle="Actual measurements exported from outputs/metrics/ CSV logs (lower acceleration & motion = smoother trajectory)."
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto">
+        {/* Left Charts */}
+        <div className="lg:col-span-7 grid grid-cols-1 gap-3.5">
+          <div className="academic-card rounded-lg p-3.5">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-semibold text-slate-200">
+                Trajectory Acceleration RMS (px/frame² — Lower is Smoother)
+              </span>
+              <span className="text-[10px] font-mono text-sky-400">W=15 (Real) / W=30 (Synthetic)</span>
+            </div>
+            <div className="h-[180px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={chartData} margin={{ top: 5, right: 12, left: -12, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                  <XAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 11 }} />
+                  <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#0f172a",
+                      border: "1px solid #334155",
+                      borderRadius: "6px",
+                      fontSize: "12px",
+                    }}
+                  />
+                  <Legend wrapperStyle={{ fontSize: "11px" }} />
+                  <Bar dataKey="Original" fill="#fb7185" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="Moving Avg" fill="#38bdf8" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="Gaussian" fill="#34d399" radius={[3, 3, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="academic-card rounded-lg p-3.5">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-semibold text-slate-200">
+                Inter-Frame Background Displacement (Median px/frame)
+              </span>
+              <span className="text-[10px] font-mono text-slate-400">
+                Note: Driving retains ~3 px intentional forward motion
+              </span>
+            </div>
+            <div className="h-[165px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={ifmData} margin={{ top: 5, right: 12, left: -12, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                  <XAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 11 }} />
+                  <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#0f172a",
+                      border: "1px solid #334155",
+                      borderRadius: "6px",
+                      fontSize: "12px",
+                    }}
+                  />
+                  <Bar dataKey="Original" fill="#fb7185" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="Moving Avg" fill="#38bdf8" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="Gaussian" fill="#34d399" radius={[3, 3, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Synthetic Ground-Truth & PSNR/SSIM Panel */}
+        <div className="lg:col-span-5 flex flex-col gap-3.5">
+          <div className="academic-card-accent rounded-lg p-4">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-sky-300 mb-2">
+              Exp 4 — Synthetic Ground-Truth Accuracy
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 mb-3">
+              <div className="bg-slate-950/70 rounded p-2.5 border border-slate-800">
+                <div className="text-[10px] font-mono text-slate-400">Aligned PSNR</div>
+                <div className="text-lg font-bold text-emerald-300 font-mono">
+                  {synOrig?.PSNR_dB} → {synGauss?.PSNR_dB} dB
+                </div>
+                <div className="text-[10px] text-slate-400">+9.74 dB gain</div>
+              </div>
+              <div className="bg-slate-950/70 rounded p-2.5 border border-slate-800">
+                <div className="text-[10px] font-mono text-slate-400">Aligned SSIM</div>
+                <div className="text-lg font-bold text-sky-300 font-mono">
+                  {Number(synOrig?.SSIM).toFixed(3)} → {Number(synGauss?.SSIM).toFixed(3)}
+                </div>
+                <div className="text-[10px] text-slate-400">Residual RMSE: 6.27 → 0.87 px</div>
+              </div>
+            </div>
+
+            <div className="text-[11px] font-mono text-slate-300 mb-1.5">
+              Inter-Frame Motion Estimation Error vs. Known GT:
+            </div>
+            <table className="w-full text-xs font-mono border-collapse">
+              <thead>
+                <tr className="border-b border-slate-700 text-slate-400 text-[10px]">
+                  <th className="py-1 text-left">Parameter</th>
+                  <th className="py-1 text-right">MAE</th>
+                  <th className="py-1 text-right">RMSE</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/70 text-slate-200">
+                {accRows.map((r) => (
+                  <tr key={r.Metric}>
+                    <td className="py-1.5 font-sans text-xs">{r.Metric}</td>
+                    <td className="py-1.5 text-right text-sky-300">{r.MAE.toFixed(4)}</td>
+                    <td className="py-1.5 text-right text-emerald-300">{r.RMSE.toFixed(4)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="academic-card rounded-lg p-3.5 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+            <div className="font-semibold text-amber-300">Methodological Note on PSNR &amp; SSIM</div>
+            <p>
+              PSNR and SSIM are reference-based spatial fidelity metrics—not standalone measures of
+              temporal stability. On real-world StabFR sequences (Exp 1–3), reference videos have
+              different crops/trajectories, so PSNR/SSIM are honestly reported as{" "}
+              <span className="font-mono text-slate-100">N/A</span>.
+            </p>
+            <p className="text-slate-400">
+              Runtime: <span className="font-mono text-sky-300">210–260 FPS</span> on CPU (~3.8–4.8 ms/frame).
+            </p>
+          </div>
+        </div>
+      </div>
+    </SlideLayout>
+  );
+};

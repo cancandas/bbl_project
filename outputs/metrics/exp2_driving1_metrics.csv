@@ -1,0 +1,8 @@
+Experiment,Method,Window,InterFrame_Motion_Median_px,InterFrame_Motion_Mean_px,Traj_Smoothness_Trans_RMS_px,Traj_Smoothness_Rot_RMS_deg,Obs_Traj_Smoothness_Trans_RMS_px,PSNR_dB,SSIM,Cropping_Area_Lost_pct,Total_Time_sec,Time_per_Frame_ms,Processing_FPS,Mean_RANSAC_Inlier_Ratio_pct
+exp2_driving1,Original (No Smoothing),0,5.0097,5.2771,8.2261,0.1158,8.1917,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),0.0,0.0,0.0,N/A,87.68
+exp2_driving1,Moving Average (W=5),5,3.2693,3.5802,1.4493,0.032,1.7992,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),11.68,2.322,4.65,214.9,87.68
+exp2_driving1,Moving Average (W=15),15,3.0746,3.3865,0.4904,0.0124,1.0519,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),13.45,2.328,4.67,214.3,87.68
+exp2_driving1,Moving Average (W=30),30,3.0667,3.3734,0.2759,0.0089,1.0611,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),14.23,2.32,4.65,215.1,87.68
+exp2_driving1,Gaussian (W=5),5,3.1857,3.4977,0.7682,0.035,1.2394,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),10.08,2.325,4.66,214.6,87.68
+exp2_driving1,Gaussian (W=15),15,3.0538,3.3495,0.2704,0.0102,0.9862,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),13.26,2.346,4.7,212.7,87.68
+exp2_driving1,Gaussian (W=30),30,3.0351,3.35,0.1916,0.0074,1.0266,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),13.63,2.324,4.66,214.7,87.68

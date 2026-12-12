@@ -1,0 +1,110 @@
+export interface VideoMeta {
+  available: boolean;
+  width?: number;
+  height?: number;
+  fps?: number;
+  frame_count?: number;
+  duration_sec?: number;
+}
+
+export interface MetricRow {
+  Experiment: string;
+  Method: string;
+  Window: number;
+  InterFrame_Motion_Median_px: number;
+  InterFrame_Motion_Mean_px?: number | null;
+  Traj_Smoothness_Trans_RMS_px: number;
+  Traj_Smoothness_Rot_RMS_deg: number;
+  Obs_Traj_Smoothness_Trans_RMS_px?: number | null;
+  PSNR_dB: number | string;
+  SSIM: number | string;
+  Cropping_Area_Lost_pct: number;
+  Total_Time_sec: number;
+  Time_per_Frame_ms: number;
+  Processing_FPS?: number | string | null;
+  Mean_RANSAC_Inlier_Ratio_pct?: number | null;
+  Residual_XY_RMSE_px?: number | null;
+  Residual_Rot_RMSE_deg?: number | null;
+}
+
+export interface ParallaxModelRow {
+  Model: string;
+  Mean_Inlier_Ratio_pct: number;
+  Min_Inlier_Ratio_pct: number;
+  Std_Inlier_Ratio_pct: number;
+  Cropping_Area_Lost_pct: number;
+}
+
+export interface MotionAccuracyRow {
+  Metric: string;
+  MAE: number;
+  RMSE: number;
+}
+
+export interface ExperimentData {
+  id: string;
+  title: string;
+  category: string;
+  dataset: string;
+  description: string;
+  caption: string;
+  primary_method: string;
+  video_meta: VideoMeta;
+  videos: {
+    original: string | null;
+    gaussian: string | null;
+    moving_average: string | null;
+  };
+  visualizations: Record<string, string | null>;
+  thumbnail: string | null;
+  metrics: MetricRow[];
+  parallax_model_comparison?: ParallaxModelRow[];
+  motion_accuracy?: MotionAccuracyRow[];
+}
+
+export interface StageOutputsPayload {
+  rep_frame_idx: number;
+  detected_count: number;
+  tracked_count: number;
+  inlier_count: number;
+  inlier_ratio_pct: number;
+  corr_dx_px: number;
+  corr_dy_px: number;
+  corr_da_deg: number;
+  crop_area_lost_pct: number;
+  images: Record<string, string>;
+}
+
+export interface PresentationManifest {
+  experiments: ExperimentData[];
+  default_pipeline_demo?: LiveStabilizeResponse | null;
+  extras: {
+    slide05_grayscale_vs_corners: string | null;
+    slide09_warp_and_crop: string | null;
+  };
+}
+
+export interface LiveStabilizeResponse {
+  job_id: string;
+  original_url: string;
+  stabilized_url: string;
+  download_url: string;
+  trajectory_plot_url?: string;
+  metadata: {
+    filename: string;
+    width: number;
+    height: number;
+    fps: number;
+    frame_count: number;
+    duration_sec: number;
+  };
+  metrics: {
+    raw_smoothness_rms: number;
+    stabilized_smoothness_rms: number;
+    smoothness_improvement_pct: number;
+    crop_area_lost_pct: number;
+    processing_time_sec: number;
+    processing_fps: number;
+  };
+  stages?: StageOutputsPayload;
+}
