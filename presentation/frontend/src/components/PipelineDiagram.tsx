@@ -352,10 +352,10 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
         </div>
       )}
 
-      {/* Main Split: Left 11-Stage Rail | Right Live Stage Output Viewer */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-        {/* Left: Compact Interactive 11-Stage Vertical Rail */}
-        <div className="lg:col-span-4 flex flex-col gap-1 overflow-y-auto pr-1">
+      {/* Top-to-Bottom Layout: Horizontal Stage Tabs on Top, Centered Output Below */}
+      <div className="flex-1 min-h-0 flex flex-col gap-2.5">
+        {/* Top Horizontal Stage Tabs */}
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-1.5 shrink-0">
           {STAGES.map((stage) => {
             const isCurrent = stage.id === currentStage;
             const isRevealed = stage.id <= revealedUpTo;
@@ -364,45 +364,44 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
                 key={stage.id}
                 type="button"
                 onClick={() => selectStage(stage.id)}
-                className={`w-full text-left px-3 py-1.5 rounded-md border flex items-center justify-between gap-2 transition-all ${
+                className={`text-left px-2 py-1.5 rounded-md border flex flex-col justify-between transition-all ${
                   isCurrent
-                    ? "bg-sky-500/15 border-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.15)]"
+                    ? "bg-sky-500/15 border-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.18)]"
                     : isRevealed
                     ? "bg-slate-900/80 border-slate-700/80 hover:border-slate-500"
                     : "bg-slate-950/50 border-slate-800/60 opacity-60 hover:opacity-100 hover:border-slate-700"
                 }`}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 ${
-                      isCurrent
-                        ? "bg-sky-400 text-slate-950 font-bold"
-                        : isRevealed
-                        ? "bg-emerald-500/20 text-emerald-300"
-                        : "bg-slate-800 text-slate-500"
-                    }`}
-                  >
-                    {String(stage.id).padStart(2, "0")}
-                  </span>
-                  <span className={`text-xs truncate ${isCurrent ? "font-semibold text-slate-50" : "text-slate-300"}`}>
-                    {stage.name}
-                  </span>
-                </div>
-                <span className="text-[10px] font-mono text-slate-500 shrink-0 hidden sm:inline">
-                  {stage.short}
+                <span
+                  className={`self-start text-[10px] font-mono px-1.5 py-0.5 rounded mb-1 ${
+                    isCurrent
+                      ? "bg-sky-400 text-slate-950 font-bold"
+                      : isRevealed
+                      ? "bg-emerald-500/20 text-emerald-300"
+                      : "bg-slate-800 text-slate-500"
+                  }`}
+                >
+                  {String(stage.id).padStart(2, "0")}
+                </span>
+                <span
+                  className={`text-[11px] leading-tight line-clamp-2 ${
+                    isCurrent ? "font-semibold text-slate-50" : "text-slate-300"
+                  }`}
+                >
+                  {stage.name}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Right: Active Stage Output Panel */}
+        {/* Centered Active Stage Output Panel */}
         <motion.div
           key={`${activeJob?.job_id || "none"}-${currentStage}`}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="lg:col-span-8 academic-card-accent rounded-lg p-3.5 flex flex-col justify-between gap-2.5 min-h-0"
+          className="flex-1 min-h-0 max-w-5xl w-full mx-auto academic-card-accent rounded-lg p-3.5 flex flex-col justify-between gap-2"
         >
           {/* Stage Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
@@ -424,10 +423,10 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
             </div>
           </div>
 
-          {/* Stage Visual Output */}
+          {/* Centered Stage Visual Output */}
           <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
             {currentStage === 11 && activeJob ? (
-              <div className="w-full flex flex-col gap-2">
+              <div className="w-full max-w-4xl mx-auto flex flex-col gap-2">
                 <SyncVideoPlayer
                   leftSrc={activeJob.original_url}
                   rightSrc={activeJob.stabilized_url}
@@ -457,7 +456,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
               <img
                 src={stageImgUrl}
                 alt={`Stage ${stageInfo.id}: ${stageInfo.name} output`}
-                className="max-h-[320px] w-full object-contain rounded bg-slate-950/80 border border-slate-800"
+                className="max-h-[340px] w-auto max-w-full mx-auto object-contain rounded bg-slate-950/80 border border-slate-800"
               />
             ) : (
               <div className="text-xs text-slate-400">
@@ -467,7 +466,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
           </div>
 
           {/* Concise Stage Explanation */}
-          <p className="text-xs text-slate-300 leading-relaxed border-t border-slate-800/80 pt-2">
+          <p className="text-xs text-slate-300 leading-relaxed border-t border-slate-800/80 pt-2 text-center">
             {stageInfo.detail}
           </p>
         </motion.div>
