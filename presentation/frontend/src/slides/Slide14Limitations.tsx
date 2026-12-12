@@ -32,11 +32,11 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
       title="Challenging Cases and Limitations of Global 2D Stabilization"
       subtitle="Empirical failure-mode investigation on StabFR Large Parallax #1 and fundamental geometric constraints."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: Real Parallax Evidence */}
-        <div className="lg:col-span-7 flex flex-col gap-3">
-          <div className="academic-card rounded-lg p-3.5">
-            <div className="flex items-center justify-between mb-2">
+        <div className="lg:col-span-7 flex flex-col gap-2.5 min-h-0">
+          <div className="flex-1 min-h-0 academic-card rounded-lg p-3 flex flex-col">
+            <div className="flex items-center justify-between mb-1.5 shrink-0">
               <span className="text-xs font-mono uppercase tracking-wider text-amber-300">
                 Exp 3 — Large Parallax #1 (RANSAC Outlier Rejection)
               </span>
@@ -45,13 +45,15 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
               </span>
             </div>
             {parallax?.visualizations.ransac ? (
-              <img
-                src={parallax.visualizations.ransac}
-                alt="Large parallax RANSAC outliers on near-range ceiling fixtures"
-                className="w-full max-h-[290px] object-contain rounded bg-slate-950 border border-slate-800"
-              />
+              <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+                <img
+                  src={parallax.visualizations.ransac}
+                  alt="Large parallax RANSAC outliers on near-range ceiling fixtures"
+                  className="h-full max-h-[45vh] w-full object-contain rounded bg-slate-950 border border-slate-800"
+                />
+              </div>
             ) : null}
-            <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+            <p className="text-xs text-slate-400 mt-1.5 leading-relaxed shrink-0">
               Near-range overhead lamps and foreground tables (red arrows) exhibit larger parallax
               displacement than the mid-ground cafeteria (green inliers). Stabilizing the background
               leaves visible foreground wobble.

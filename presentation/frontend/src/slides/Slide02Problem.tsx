@@ -12,7 +12,7 @@ export const Slide02Problem: React.FC<{ manifest: PresentationManifest }> = ({ m
       title="Problem Definition and Motivation"
       subtitle="Why handheld and mobile video recordings require computational motion compensation."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left Column: Problem Context */}
         <div className="lg:col-span-5 flex flex-col gap-3.5">
           <div className="academic-card-accent rounded-lg p-4">
@@ -60,8 +60,8 @@ export const Slide02Problem: React.FC<{ manifest: PresentationManifest }> = ({ m
         </div>
 
         {/* Right Column: Real Project Visual Evidence */}
-        <div className="lg:col-span-7 academic-card rounded-lg p-4 flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-2">
+        <div className="lg:col-span-7 academic-card rounded-lg p-3 flex flex-col justify-between min-h-0">
+          <div className="flex items-center justify-between mb-2 shrink-0">
             <span className="text-xs font-mono uppercase tracking-wider text-sky-300">
               Real Project Example — StabFR Walking #1
             </span>
@@ -70,17 +70,19 @@ export const Slide02Problem: React.FC<{ manifest: PresentationManifest }> = ({ m
             </span>
           </div>
           {walking?.visualizations.four_panel ? (
-            <img
-              src={walking.visualizations.four_panel}
-              alt="Four-panel overview of shaky input, optical flow, trajectory smoothing, and stabilized output"
-              className="w-full max-h-[430px] object-contain rounded bg-slate-950/60 border border-slate-800"
-            />
+            <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+              <img
+                src={walking.visualizations.four_panel}
+                alt="Four-panel overview of shaky input, optical flow, trajectory smoothing, and stabilized output"
+                className="h-full max-h-[62vh] w-full object-contain rounded bg-slate-950/60 border border-slate-800"
+              />
+            </div>
           ) : (
             <div className="flex-1 flex items-center justify-center text-slate-500 text-sm">
               Visualization unavailable
             </div>
           )}
-          <p className="text-xs text-slate-400 mt-2.5 leading-relaxed">
+          <p className="text-xs text-slate-400 mt-2 leading-relaxed shrink-0">
             Top-left vs. bottom-right illustrates a real shaky frame before and after compensating a
             −20 px vertical footstep jolt, while preserving the park walkway composition.
           </p>

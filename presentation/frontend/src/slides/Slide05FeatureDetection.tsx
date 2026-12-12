@@ -16,7 +16,7 @@ export const Slide05FeatureDetection: React.FC<{ manifest: PresentationManifest 
       title="Feature Detection: Shi-Tomasi Corner Detector"
       subtitle="Selecting well-conditioned 2D corners that can be reliably tracked across consecutive frames."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Theory & Implementation */}
         <div className="lg:col-span-4 flex flex-col gap-3.5">
           <div className="academic-card rounded-lg p-4 space-y-2.5">
@@ -52,8 +52,8 @@ export const Slide05FeatureDetection: React.FC<{ manifest: PresentationManifest 
         </div>
 
         {/* Real Project Visual Output */}
-        <div className="lg:col-span-8 academic-card rounded-lg p-4 flex flex-col justify-between">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="lg:col-span-8 academic-card rounded-lg p-3 flex flex-col justify-between min-h-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0">
             <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
               Actual Project Output — StabFR Walking #1
             </span>
@@ -84,18 +84,20 @@ export const Slide05FeatureDetection: React.FC<{ manifest: PresentationManifest 
           </div>
 
           {imgSrc ? (
-            <img
-              src={imgSrc}
-              alt="Shi-Tomasi corner detection output"
-              className="w-full max-h-[395px] object-contain rounded bg-slate-950/70 border border-slate-800"
-            />
+            <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+              <img
+                src={imgSrc}
+                alt="Shi-Tomasi corner detection output"
+                className="h-full max-h-[62vh] w-full object-contain rounded bg-slate-950/70 border border-slate-800"
+              />
+            </div>
           ) : (
             <div className="flex-1 flex items-center justify-center text-slate-500 text-sm">
               Feature detection image unavailable
             </div>
           )}
 
-          <p className="text-xs text-slate-400 mt-2.5">
+          <p className="text-xs text-slate-400 mt-2 shrink-0">
             {view === "before_after"
               ? "Detected Shi-Tomasi corners concentrate on high-contrast foliage, tree trunks, and structural edges while avoiding textureless pavement."
               : "Under identical thresholds (qualityLevel=0.01, minDistance=20), Shi-Tomasi extracts 259 evenly distributed corners vs. 186 for Harris."}

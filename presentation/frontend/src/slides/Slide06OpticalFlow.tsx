@@ -12,7 +12,7 @@ export const Slide06OpticalFlow: React.FC<{ manifest: PresentationManifest }> = 
       title="Feature Tracking: Pyramidal Lucas-Kanade Optical Flow"
       subtitle="Estimating sparse frame-to-frame feature displacement vectors across multi-scale Gaussian pyramids."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div className="lg:col-span-4 flex flex-col gap-3.5">
           <div className="academic-card rounded-lg p-4 space-y-2">
             <h3 className="text-sm font-semibold text-sky-300">Brightness Constancy &amp; Pyramids</h3>
@@ -41,8 +41,8 @@ export const Slide06OpticalFlow: React.FC<{ manifest: PresentationManifest }> = 
           </div>
         </div>
 
-        <div className="lg:col-span-8 academic-card rounded-lg p-4 flex flex-col justify-between">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="lg:col-span-8 academic-card rounded-lg p-3 flex flex-col justify-between min-h-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0">
             <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
               Tracked Displacement Vectors (2.5× scaled)
             </span>
@@ -65,18 +65,20 @@ export const Slide06OpticalFlow: React.FC<{ manifest: PresentationManifest }> = 
           </div>
 
           {exp?.visualizations.optical_flow ? (
-            <img
-              src={exp.visualizations.optical_flow}
-              alt="Pyramidal Lucas-Kanade optical flow visualization"
-              className="w-full max-h-[395px] object-contain rounded bg-slate-950/70 border border-slate-800"
-            />
+            <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+              <img
+                src={exp.visualizations.optical_flow}
+                alt="Pyramidal Lucas-Kanade optical flow visualization"
+                className="h-full max-h-[62vh] w-full object-contain rounded bg-slate-950/70 border border-slate-800"
+              />
+            </div>
           ) : (
             <div className="flex-1 flex items-center justify-center text-slate-500 text-sm">
               Optical flow image unavailable
             </div>
           )}
 
-          <p className="text-xs text-slate-400 mt-2.5">
+          <p className="text-xs text-slate-400 mt-2 shrink-0">
             Green dots mark frame-t corners and cyan arrows show estimated motion to frame t+1 via{" "}
             <code className="text-sky-300">cv2.calcOpticalFlowPyrLK()</code>.
           </p>

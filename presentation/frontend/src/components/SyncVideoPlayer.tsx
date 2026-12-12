@@ -182,8 +182,8 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
   const videoHeightClass = isExpanded
     ? "max-h-[calc(100vh-48px)] w-full h-full"
     : compact
-    ? "max-h-[260px] w-full"
-    : "max-h-[470px] w-full";
+    ? "max-h-[38vh] min-h-[200px] w-full"
+    : "max-h-[58vh] min-h-[260px] w-full";
 
   const playerContent = (
     <div

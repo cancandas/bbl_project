@@ -10,10 +10,10 @@ export const Slide09WarpingCropping: React.FC<{ manifest: PresentationManifest }
       title="Motion Correction, Affine Warping, and Border Cropping"
       subtitle="Applying residual geometric corrections to original color frames while minimizing field-of-view loss."
     >
-      <div className="flex flex-col gap-4 my-auto">
+      <div className="flex-1 min-h-0 flex flex-col gap-3">
         {/* Real 3-stage visual: Original -> Warped (Black Borders) -> Cropped Output */}
-        <div className="academic-card rounded-lg p-3.5">
-          <div className="flex items-center justify-between mb-2">
+        <div className="flex-1 min-h-0 academic-card rounded-lg p-3 flex flex-col">
+          <div className="flex items-center justify-between mb-1.5 shrink-0">
             <span className="text-xs font-mono uppercase tracking-wider text-sky-300">
               Actual Warping &amp; Cropping Demonstration — StabFR Walking #1
             </span>
@@ -22,11 +22,13 @@ export const Slide09WarpingCropping: React.FC<{ manifest: PresentationManifest }
             </span>
           </div>
           {manifest.extras.slide09_warp_and_crop ? (
-            <img
-              src={manifest.extras.slide09_warp_and_crop}
-              alt="Original frame, warped frame with black border and crop box, and final cropped stabilized output"
-              className="w-full max-h-[285px] object-contain rounded border border-slate-800"
-            />
+            <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+              <img
+                src={manifest.extras.slide09_warp_and_crop}
+                alt="Original frame, warped frame with black border and crop box, and final cropped stabilized output"
+                className="h-full max-h-[46vh] w-full object-contain rounded border border-slate-800"
+              />
+            </div>
           ) : (
             <div className="h-56 flex items-center justify-center text-slate-500 text-sm">
               Warping visualization unavailable

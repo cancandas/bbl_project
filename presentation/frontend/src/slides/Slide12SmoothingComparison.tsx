@@ -18,8 +18,8 @@ export const Slide12SmoothingComparison: React.FC<{ manifest: PresentationManife
       title="Comparison of Trajectory Smoothing Methods"
       subtitle="Controlled comparison of No Smoothing, Moving Average, and Gaussian filters across window sizes W ∈ {5, 15, 30}."
     >
-      <div className="flex flex-col gap-3.5 my-auto">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex-1 min-h-0 flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex flex-wrap gap-1.5">
             {manifest.experiments.map((item, idx) => (
               <button
@@ -41,7 +41,7 @@ export const Slide12SmoothingComparison: React.FC<{ manifest: PresentationManife
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
           {/* Metrics Comparison Table */}
           <div className="lg:col-span-7 academic-card rounded-lg p-3 overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
@@ -106,16 +106,18 @@ export const Slide12SmoothingComparison: React.FC<{ manifest: PresentationManife
           </div>
 
           {/* Real Trajectory Smoothing Comparison Plot */}
-          <div className="lg:col-span-5 academic-card rounded-lg p-3 flex flex-col justify-between">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+          <div className="lg:col-span-5 academic-card rounded-lg p-2.5 flex flex-col justify-between min-h-0">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5 shrink-0">
               Trajectory Overlay ({exp?.category})
             </div>
             {exp?.visualizations.smoothing_compare ? (
-              <img
-                src={exp.visualizations.smoothing_compare}
-                alt="Trajectory smoothing comparison plot"
-                className="w-full max-h-[340px] object-contain rounded bg-white p-1"
-              />
+              <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+                <img
+                  src={exp.visualizations.smoothing_compare}
+                  alt="Trajectory smoothing comparison plot"
+                  className="h-full max-h-[58vh] w-full object-contain rounded bg-white p-1"
+                />
+              </div>
             ) : (
               <div className="flex-1 flex items-center justify-center text-slate-500 text-xs">
                 Plot unavailable

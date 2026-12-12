@@ -401,7 +401,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="flex-1 min-h-0 max-w-5xl w-full mx-auto academic-card-accent rounded-lg p-3.5 flex flex-col justify-between gap-2"
+          className="flex-1 min-h-0 w-full academic-card-accent rounded-lg p-3 flex flex-col justify-between gap-2"
         >
           {/* Stage Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
@@ -424,9 +424,9 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
           </div>
 
           {/* Centered Stage Visual Output */}
-          <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+          <div className="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden">
             {currentStage === 11 && activeJob ? (
-              <div className="w-full max-w-4xl mx-auto flex flex-col gap-2">
+              <div className="w-full h-full flex flex-col justify-center gap-1.5">
                 <SyncVideoPlayer
                   leftSrc={activeJob.original_url}
                   rightSrc={activeJob.stabilized_url}
@@ -434,7 +434,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
                   rightLabel="Stabilized Output"
                   compact={true}
                 />
-                <div className="flex items-center justify-between px-1 text-xs">
+                <div className="flex items-center justify-between px-1 text-xs shrink-0">
                   <span className="font-mono text-slate-300">
                     Smoothness:{" "}
                     <span className="text-emerald-300 font-semibold">
@@ -456,7 +456,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
               <img
                 src={stageImgUrl}
                 alt={`Stage ${stageInfo.id}: ${stageInfo.name} output`}
-                className="max-h-[340px] w-auto max-w-full mx-auto object-contain rounded bg-slate-950/80 border border-slate-800"
+                className="h-full max-h-[52vh] w-full object-contain rounded bg-slate-950/80 border border-slate-800"
               />
             ) : (
               <div className="text-xs text-slate-400">

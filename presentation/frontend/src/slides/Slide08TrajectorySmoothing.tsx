@@ -18,7 +18,7 @@ export const Slide08TrajectorySmoothing: React.FC<{ manifest: PresentationManife
       title="Camera Trajectory Accumulation and Smoothing"
       subtitle="Suppressing high-frequency camera tremor while preserving intentional low-frequency motion."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div className="lg:col-span-4 flex flex-col gap-3">
           <div className="academic-card rounded-lg p-3.5 space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-sky-300">
@@ -53,8 +53,8 @@ export const Slide08TrajectorySmoothing: React.FC<{ manifest: PresentationManife
           </div>
         </div>
 
-        <div className="lg:col-span-8 academic-card rounded-lg p-4 flex flex-col justify-between">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div className="lg:col-span-8 academic-card rounded-lg p-3 flex flex-col justify-between min-h-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0">
             <div className="flex flex-wrap gap-1.5">
               {manifest.experiments.map((item, idx) => (
                 <button
@@ -98,11 +98,13 @@ export const Slide08TrajectorySmoothing: React.FC<{ manifest: PresentationManife
           </div>
 
           {imgSrc ? (
-            <img
-              src={imgSrc}
-              alt="Camera trajectory smoothing plot"
-              className="w-full max-h-[395px] object-contain rounded bg-white p-1"
-            />
+            <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+              <img
+                src={imgSrc}
+                alt="Camera trajectory smoothing plot"
+                className="h-full max-h-[64vh] w-full object-contain rounded bg-white p-1"
+              />
+            </div>
           ) : (
             <div className="flex-1 flex items-center justify-center text-slate-500 text-sm">
               Trajectory plot unavailable
