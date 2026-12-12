@@ -87,21 +87,36 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
           )}
         </div>
 
-        {/* Right: Structured Failure Modes */}
-        <div className="lg:col-span-5 flex flex-col gap-3">
+        {/* Right: Structured Failure Modes + Real-Time Streaming Constraints */}
+        <div className="lg:col-span-5 flex flex-col gap-2.5">
           {LIMITATIONS.map((lim) => (
-            <div key={lim.title} className="academic-card rounded-lg p-3.5 flex items-start gap-3">
+            <div key={lim.title} className="academic-card rounded-lg p-3 flex items-start gap-2.5">
               <AlertOctagon className="w-4 h-4 text-rose-400 mt-0.5 shrink-0" />
               <div>
                 <h3 className="text-xs font-semibold text-slate-100">{lim.title}</h3>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">{lim.desc}</p>
+                <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">{lim.desc}</p>
               </div>
             </div>
           ))}
-          <div className="academic-card-accent rounded-lg p-3.5 text-xs text-slate-200 leading-relaxed">
-            <span className="text-sky-300 font-semibold">Takeaway:</span> Increasing global DOF from
-            4-DOF similarity to 6-DOF affine does <span className="underline">not</span> solve 3D
-            parallax—handling strong depth variation requires spatially varying local mesh warps.
+          <div className="academic-card-accent rounded-lg p-3 text-[11px] text-slate-200 space-y-1 leading-relaxed">
+            <div className="font-semibold text-sky-300 uppercase tracking-wider text-[10px]">
+              Real-Time / Streaming Deployment Constraints
+            </div>
+            <p>
+              While the front-end (<span className="font-mono text-slate-100">Shi-Tomasi + PyrLK + RANSAC</span>,
+              ~210 FPS) is inherently frame-to-frame, two post-processing stages rely on future frames:
+            </p>
+            <ul className="space-y-0.5 text-slate-300">
+              <li>
+                • <span className="text-slate-100 font-medium">Symmetric Smoothing:</span>{" "}
+                Needs <code className="text-sky-300">[t−r, t+r]</code> lookahead; live streams must use causal
+                filters (e.g., Kalman) or an <code className="text-sky-300">r</code>-frame buffer (~233 ms at W=15).
+              </li>
+              <li>
+                • <span className="text-slate-100 font-medium">Global Adaptive Crop:</span>{" "}
+                Requires full-video worst-case bounds; streaming must fall back to fixed cropping + clamp/replicate.
+              </li>
+            </ul>
           </div>
         </div>
       </div>

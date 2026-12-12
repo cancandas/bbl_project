@@ -274,6 +274,9 @@ Classical global 2D stabilization relies on the assumption that background motio
 4. **Low-Texture or Dark Scenes:** Uniform skies, blank walls, or dark environments yield too few Shi-Tomasi corners, causing motion estimation fallback to identity or noisy fits.
 5. **Strong Perspective Changes & Rolling Shutter:** Pure 2D similarity/affine models cannot represent projective foreshortening (which requires an 8-DOF homography on planar scenes or a 3D/mesh-based warp) nor scanline-dependent rolling-shutter wobble common in CMOS smartphone sensors.
 6. **Excessive Cropping under Sudden Large Motion:** Compensating abrupt camera whips with a wide smoothing window forces large warp offsets; capping adaptive cropping prevents excessive FOV loss but requires border replication when extreme shakes exceed the cap.
+7. **Offline Lookahead Requirements for Real-Time Streaming:** Although the front-end (`Shi-Tomasi + PyrLK + RANSAC`) operates purely frame-to-frame at >200 FPS, two post-processing stages assume offline access to the full sequence:
+   - *Symmetric Trajectory Smoothing* (`src/smoothing.py`) reads future frames `[t - r, t + r]`; zero-latency streaming requires a causal filter (e.g., Kalman or exponential moving average) or accepting an `r`-frame buffer delay (~233 ms for `W = 15` at 30 FPS).
+   - *Global Adaptive Cropping* (`src/stabilizer.py`) scans the full correction trajectory for worst-case corner intrusion; live streaming must replace this with fixed-percentage cropping plus correction clamping or `BORDER_REPLICATE`.
 
 ---
 
