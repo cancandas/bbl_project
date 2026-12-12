@@ -69,42 +69,42 @@ export const Slide03Objectives: React.FC = () => {
       title="Project Objectives and Proposed Classical Approach"
       subtitle="Seven modular engineering stages designed for mathematical transparency, reproducibility, and real-time CPU execution."
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-auto">
+      <div className="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
         {OBJECTIVES.map((obj) => (
           <div
             key={obj.num}
-            className="academic-card rounded-lg p-4 flex flex-col justify-between hover:border-sky-500/40 transition-colors"
+            className="academic-card rounded-lg p-5 flex flex-col justify-between hover:border-sky-500/40 transition-colors"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs text-sky-400 bg-sky-500/10 border border-sky-500/25 px-2 py-0.5 rounded">
+                <span className="font-mono text-sm text-sky-400 bg-sky-500/10 border border-sky-500/25 px-2.5 py-0.5 rounded font-semibold">
                   {obj.num}
                 </span>
-                <obj.icon className="w-4 h-4 text-slate-400" />
+                <obj.icon className="w-5 h-5 text-slate-400" />
               </div>
-              <h3 className="text-sm font-semibold text-slate-100">{obj.title}</h3>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{obj.desc}</p>
+              <h3 className="text-base font-semibold text-slate-100">{obj.title}</h3>
+              <p className="text-sm text-slate-300 mt-2 leading-relaxed">{obj.desc}</p>
             </div>
-            <div className="mt-3 pt-2.5 border-t border-slate-800/80 text-[11px] font-mono text-sky-300/90">
+            <div className="mt-4 pt-3 border-t border-slate-800/80 text-xs lg:text-sm font-mono text-sky-300">
               {obj.method}
             </div>
           </div>
         ))}
 
         {/* Summary highlight card filling the 8th slot */}
-        <div className="academic-card-accent rounded-lg p-4 flex flex-col justify-between">
+        <div className="academic-card-accent rounded-lg p-5 flex flex-col justify-between">
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-widest text-sky-300 mb-2">
+            <div className="text-xs font-mono uppercase tracking-widest text-sky-300 mb-3">
               Design Guarantees
             </div>
-            <ul className="space-y-2 text-xs text-slate-200">
+            <ul className="space-y-2.5 text-sm text-slate-100 leading-relaxed">
               <li>• 100% Classical CV (Zero Neural Nets)</li>
               <li>• Real-time CPU speed (&gt;200 FPS)</li>
               <li>• Controlled smoothing benchmarks</li>
               <li>• Honest failure-case analysis</li>
             </ul>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-sky-500/25 text-[11px] font-mono text-emerald-300">
+          <div className="mt-4 pt-3 border-t border-sky-500/25 text-xs lg:text-sm font-mono text-emerald-300">
             4 Complete Experiments + Live Demo
           </div>
         </div>

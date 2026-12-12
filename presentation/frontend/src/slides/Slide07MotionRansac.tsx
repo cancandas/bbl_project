@@ -14,44 +14,46 @@ export const Slide07MotionRansac: React.FC<{ manifest: PresentationManifest }> =
       subtitle="Fitting a 4-DOF center-decoupled similarity model while rejecting moving objects and parallax outliers."
     >
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div className="lg:col-span-5 flex flex-col gap-3">
-          <div className="math-block rounded-lg p-3.5 text-xs text-slate-200 space-y-1.5">
-            <div className="text-[10px] uppercase tracking-wider text-sky-400">
-              4-DOF Similarity Model — cv2.estimateAffinePartial2D()
+        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+          <div className="math-block rounded-lg p-4 space-y-2 flex-1 flex flex-col justify-center">
+            <div className="text-xs font-mono uppercase tracking-wider text-sky-400">
+              4-DOF Similarity — cv2.estimateAffinePartial2D()
             </div>
-            <div>[ x&prime; ]   [ s·cos(Δθ)  −s·sin(Δθ)  tₓ ] [ x ]</div>
-            <div>[ y&prime; ] = [ s·sin(Δθ)   s·cos(Δθ)  tᵧ ] [ y ]</div>
-            <div className="pt-1 text-sky-300">
+            <div className="text-sm lg:text-[15px] text-slate-100 leading-relaxed">
+              <div>[ x&prime; ] &nbsp; [ s·cos(Δθ) &nbsp; −s·sin(Δθ) &nbsp; tₓ ] [ x ]</div>
+              <div>[ y&prime; ] = [ s·sin(Δθ) &nbsp;&nbsp; s·cos(Δθ) &nbsp; tᵧ ] [ y ]</div>
+            </div>
+            <div className="pt-1 text-sm lg:text-[15px] text-sky-300 font-semibold">
               Center-decoupled: p&prime; − c = s·R(Δθ)(p − c) + [dx_c, dy_c]ᵀ
             </div>
-            <div className="text-[11px] text-slate-400">
-              Decoupling around frame center c = (W/2, H/2) prevents rotation smoothing from inducing translational drift.
+            <div className="text-xs text-slate-300 leading-relaxed">
+              Decoupling around center c = (W/2, H/2) prevents rotation smoothing from inducing translational drift.
             </div>
           </div>
 
-          <div className="academic-card rounded-lg p-3.5 space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
-              RANSAC Consensus (reprojThreshold = 3.0 px, conf = 0.99)
+          <div className="academic-card rounded-lg p-4 space-y-2.5 flex-1 flex flex-col justify-center">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-100">
+              RANSAC Consensus (ε = 3.0 px, conf = 0.99)
             </h3>
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="p-2.5 rounded bg-emerald-500/10 border border-emerald-500/30">
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="p-3 rounded bg-emerald-500/10 border border-emerald-500/30">
                 <div className="font-semibold text-emerald-300">Inliers (Green)</div>
-                <p className="text-slate-300 mt-1 text-[11px] leading-relaxed">
-                  Static background correspondences agreeing with the dominant global camera motion (error ≤ 3 px).
+                <p className="text-slate-200 mt-1 text-xs lg:text-sm leading-relaxed">
+                  Static background points agreeing with global camera motion (error ≤ 3 px).
                 </p>
               </div>
-              <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30">
+              <div className="p-3 rounded bg-rose-500/10 border border-rose-500/30">
                 <div className="font-semibold text-rose-300">Outliers (Red)</div>
-                <p className="text-slate-300 mt-1 text-[11px] leading-relaxed">
-                  Near-range parallax features, moving pedestrians/vehicles, or bad flow tracks rejected from the final fit.
+                <p className="text-slate-200 mt-1 text-xs lg:text-sm leading-relaxed">
+                  Near-range parallax, moving objects, or bad tracks rejected from fit.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="academic-card rounded-lg p-3 text-xs text-slate-300 leading-relaxed">
+          <div className="academic-card rounded-lg p-3.5 text-sm text-slate-200 leading-relaxed">
             <span className="text-sky-300 font-semibold">Why Similarity over Full Affine?</span>{" "}
-            A 4-DOF similarity transform avoids spurious shear and anisotropic stretching, making it more stable than 6-DOF affine under noise.
+            A 4-DOF similarity model avoids spurious shear and anisotropic stretching, remaining stable under noise.
           </div>
         </div>
 
@@ -92,7 +94,7 @@ export const Slide07MotionRansac: React.FC<{ manifest: PresentationManifest }> =
             </div>
           )}
 
-          <p className="text-xs text-slate-400 mt-2 shrink-0">
+          <p className="text-sm text-slate-300 mt-2 shrink-0 leading-relaxed">
             HUD overlay displays exact per-frame inlier ratio and center-decoupled motion estimates (dx, dy, da, scale) from{" "}
             <code className="text-sky-300">src/motion_estimator.py</code>.
           </p>

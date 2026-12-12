@@ -9,13 +9,13 @@ export const Slide16Conclusion: React.FC = () => {
       title="Conclusion and Future Improvements"
       subtitle="Answering the research question with quantitative evidence and classical extensions."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
-        <div className="lg:col-span-7 flex flex-col gap-3.5">
-          <div className="academic-card-accent rounded-lg p-4">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-sky-300 mb-1.5">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+          <div className="academic-card-accent rounded-lg p-5 flex-1 flex flex-col justify-center">
+            <div className="text-xs font-mono uppercase tracking-widest text-sky-300 mb-2">
               Answer to the Research Question
             </div>
-            <p className="text-sm text-slate-100 leading-relaxed">
+            <p className="text-base lg:text-lg text-slate-100 leading-relaxed">
               <span className="font-semibold text-emerald-300">Yes.</span> Purely classical computer
               vision (Shi-Tomasi + Pyramidal Lucas-Kanade + RANSAC 4-DOF similarity + Gaussian
               smoothing) accurately recovers camera motion to{" "}
@@ -26,36 +26,36 @@ export const Slide16Conclusion: React.FC = () => {
             </p>
           </div>
 
-          <div className="academic-card rounded-lg p-4 space-y-2.5">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="academic-card rounded-lg p-5 space-y-3 flex-1 flex flex-col justify-center">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-100 flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
               Key Experimental Conclusions
             </h3>
-            <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
+            <ul className="space-y-2.5 text-sm lg:text-[15px] text-slate-200 leading-relaxed">
               <li>
-                • <span className="text-slate-100 font-medium">Best Smoothing Method:</span>{" "}
+                • <span className="text-white font-semibold">Best Smoothing Method:</span>{" "}
                 Gaussian smoothing outperformed Moving Average across all 4 experiments—delivering
                 lower acceleration RMS and smaller cropping loss at W=15 (real scenes) and W=30 (synthetic).
               </li>
               <li>
-                • <span className="text-slate-100 font-medium">Intentional Motion Preserved:</span>{" "}
+                • <span className="text-white font-semibold">Intentional Motion Preserved:</span>{" "}
                 On Driving #1, road vibration fell 96.7% while preserving &gt;800 px of forward turning motion.
               </li>
               <li>
-                • <span className="text-slate-100 font-medium">Primary Limitation:</span>{" "}
+                • <span className="text-white font-semibold">Primary Limitation:</span>{" "}
                 Single global 2D models cannot eliminate local wobble in strong 3D parallax scenes (Exp 3).
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="lg:col-span-5 academic-card rounded-lg p-4 flex flex-col justify-between">
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-sky-300 flex items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4" />
+        <div className="lg:col-span-5 academic-card rounded-lg p-5 flex flex-col justify-between">
+          <div className="flex-1 flex flex-col justify-between">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-sky-300 flex items-center gap-2 mb-3">
+              <Sparkles className="w-5 h-5" />
               Classical Future Improvements
             </h3>
-            <div className="space-y-2.5 text-xs">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 text-sm">
               {[
                 {
                   t: "Spatially Varying Mesh Warps (Bundled Paths)",
@@ -74,9 +74,9 @@ export const Slide16Conclusion: React.FC = () => {
                   d: "Model row-dependent CMOS scanline motion and selective frame sharpening for heavily shaken shots.",
                 },
               ].map((item) => (
-                <div key={item.t} className="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                <div key={item.t} className="p-3.5 rounded bg-slate-950/60 border border-slate-800 flex-1 flex flex-col justify-center">
                   <div className="font-semibold text-slate-100">{item.t}</div>
-                  <div className="text-slate-400 mt-0.5 leading-relaxed">{item.d}</div>
+                  <div className="text-slate-300 mt-1 leading-relaxed">{item.d}</div>
                 </div>
               ))}
             </div>

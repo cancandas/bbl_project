@@ -19,37 +19,45 @@ export const Slide08TrajectorySmoothing: React.FC<{ manifest: PresentationManife
       subtitle="Suppressing high-frequency camera tremor while preserving intentional low-frequency motion."
     >
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div className="lg:col-span-4 flex flex-col gap-3">
-          <div className="academic-card rounded-lg p-3.5 space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+        <div className="lg:col-span-4 flex flex-col justify-between gap-3">
+          <div className="academic-card rounded-lg p-4 space-y-2 flex-1 flex flex-col justify-center">
+            <h3 className="text-base font-semibold text-sky-300">
               Cumulative Camera Path
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-200 leading-relaxed">
               Frame-to-frame estimates (dx, dy, dθ) are accumulated from frame 0 with{" "}
-              <span className="text-slate-100 font-medium">angle unwrapping</span> to form a continuous
+              <span className="text-white font-semibold">angle unwrapping</span> to form a continuous
               camera trajectory X(t), Y(t), Θ(t).
             </p>
           </div>
 
-          <div className="math-block rounded-lg p-3.5 text-xs text-slate-200 space-y-2">
+          <div className="math-block rounded-lg p-4 space-y-3 flex-1 flex flex-col justify-center">
             <div>
-              <span className="text-sky-400">Moving Average (Box):</span>
-              <div className="text-slate-300">P̃(t) = (1 / (2kₜ+1)) Σ P(t + j)</div>
+              <div className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1">
+                Moving Average (Box Filter)
+              </div>
+              <div className="text-sm lg:text-[15px] text-slate-100">
+                P̃(t) = [1 / (2kₜ + 1)] · Σ<sub>j=−kₜ..kₜ</sub> P(t + j)
+              </div>
             </div>
             <div>
-              <span className="text-emerald-400">Gaussian Filter (σ = W / 3):</span>
-              <div className="text-slate-300">P̃(t) = Σ wⱼ P(t + j) / Σ wⱼ,  wⱼ = exp(−j²/2σ²)</div>
+              <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1">
+                Gaussian Filter (σ = W / 3)
+              </div>
+              <div className="text-sm lg:text-[15px] text-slate-100">
+                P̃(t) = Σ wⱼ P(t + j) / Σ wⱼ, &nbsp; wⱼ = exp(−j² / 2σ²)
+              </div>
             </div>
-            <div className="text-[11px] text-slate-400">
-              Symmetric boundary radius kₜ = min(r, t, N−1−t) eliminates linear pan lag at start/end.
+            <div className="text-xs text-slate-300 leading-relaxed">
+              Symmetric boundary radius kₜ = min(r, t, N−1−t) avoids linear pan lag at start/end.
             </div>
           </div>
 
-          <div className="academic-card rounded-lg p-3.5 text-xs text-slate-300 space-y-1.5">
-            <div className="font-semibold text-slate-100">Experimental Parameters</div>
-            <div>• Window sizes tested: <span className="font-mono text-sky-300">W ∈ &#123;5, 15, 30&#125;</span> frames</div>
+          <div className="academic-card rounded-lg p-4 text-sm text-slate-200 space-y-1.5 flex-1 flex flex-col justify-center">
+            <div className="font-semibold text-slate-100 text-base">Experimental Parameters</div>
+            <div>• Window sizes: <span className="font-mono text-sky-300">W ∈ &#123;5, 15, 30&#125;</span> frames</div>
             <div>• At 30 FPS: 0.17s, 0.50s, and 1.00s temporal support</div>
-            <div>• Uniform scale held at 1.0 during warping to prevent zoom breathing</div>
+            <div>• Uniform scale held at 1.0 to prevent zoom breathing</div>
           </div>
         </div>
 

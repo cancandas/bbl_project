@@ -13,30 +13,34 @@ export const Slide06OpticalFlow: React.FC<{ manifest: PresentationManifest }> = 
       subtitle="Estimating sparse frame-to-frame feature displacement vectors across multi-scale Gaussian pyramids."
     >
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div className="lg:col-span-4 flex flex-col gap-3.5">
-          <div className="academic-card rounded-lg p-4 space-y-2">
-            <h3 className="text-sm font-semibold text-sky-300">Brightness Constancy &amp; Pyramids</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Lucas-Kanade assumes a tracked pixel maintains constant intensity over a small window
-              (21×21). Standard LK fails on displacements &gt; 1–2 px, so{" "}
-              <span className="text-slate-100 font-medium">3-level Gaussian pyramids</span> solve flow
-              coarse-to-fine to capture large handheld jolts.
+        <div className="lg:col-span-4 flex flex-col justify-between gap-3">
+          <div className="academic-card rounded-lg p-4 space-y-2 flex-1 flex flex-col justify-center">
+            <h3 className="text-base font-semibold text-sky-300">Brightness Constancy &amp; Pyramids</h3>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              Lucas-Kanade assumes a tracked patch maintains constant intensity over a{" "}
+              <span className="font-mono text-slate-100">21×21</span> window. Standard LK fails on
+              displacements &gt; 1–2 px, so <span className="text-white font-semibold">3-level Gaussian pyramids</span>{" "}
+              solve flow coarse-to-fine to capture large handheld jolts.
             </p>
           </div>
 
-          <div className="math-block rounded-lg p-3.5 text-xs text-slate-200 space-y-1.5">
-            <div className="text-[10px] uppercase tracking-wider text-sky-400">Optical Flow Constraint</div>
-            <div>Iₓ · u + Iᵧ · v + Iₜ = 0</div>
-            <div className="text-sky-300 font-semibold">[u, v]ᵀ = −(AᵀA)⁻¹ Aᵀb</div>
-            <div className="text-[11px] text-slate-400">Solved iteratively per pyramid level</div>
+          <div className="math-block rounded-lg p-4 space-y-2 flex-1 flex flex-col justify-center">
+            <div className="text-xs font-mono uppercase tracking-wider text-sky-400">
+              Optical Flow Equation
+            </div>
+            <div className="text-sm lg:text-base text-slate-100">Iₓ·u + Iᵧ·v + Iₜ = 0</div>
+            <div className="text-base text-sky-300 font-semibold">[u, v]ᵀ = −(AᵀA)⁻¹ Aᵀb</div>
+            <div className="text-xs text-slate-400 leading-relaxed">
+              A = [Iₓ, Iᵧ], b = Iₜ over 21×21 window; refined coarse-to-fine across 3 pyramid levels.
+            </div>
           </div>
 
-          <div className="academic-card rounded-lg p-4 space-y-1.5">
-            <div className="text-[11px] font-mono text-sky-400">Robustness Safeguards</div>
-            <ul className="text-xs text-slate-300 space-y-1.5">
-              <li>• <span className="text-slate-100">Forward-Backward Check:</span> Track t→t+1→t and reject points with error &gt; 1.5 px.</li>
-              <li>• <span className="text-slate-100">Bounds &amp; Jump Filter:</span> Remove out-of-frame points and displacements &gt; 20% diagonal.</li>
-              <li>• <span className="text-slate-100">Adaptive Refresh:</span> Auto re-detect corners when tracked count drops below 80.</li>
+          <div className="academic-card rounded-lg p-4 space-y-2 flex-1 flex flex-col justify-center">
+            <div className="text-sm font-mono font-semibold text-sky-400">Robustness Safeguards</div>
+            <ul className="text-sm text-slate-200 space-y-1.5 leading-relaxed">
+              <li>• <span className="text-white font-medium">Forward-Backward Check:</span> Track t→t+1→t; reject error &gt; 1.5 px.</li>
+              <li>• <span className="text-white font-medium">Bounds &amp; Jump Filter:</span> Drop out-of-frame or &gt; 20% diagonal jumps.</li>
+              <li>• <span className="text-white font-medium">Adaptive Refresh:</span> Re-detect when active points &lt; 80.</li>
             </ul>
           </div>
         </div>
@@ -78,7 +82,7 @@ export const Slide06OpticalFlow: React.FC<{ manifest: PresentationManifest }> = 
             </div>
           )}
 
-          <p className="text-xs text-slate-400 mt-2 shrink-0">
+          <p className="text-sm text-slate-300 mt-2 shrink-0 leading-relaxed">
             Green dots mark frame-t corners and cyan arrows show estimated motion to frame t+1 via{" "}
             <code className="text-sky-300">cv2.calcOpticalFlowPyrLK()</code>.
           </p>

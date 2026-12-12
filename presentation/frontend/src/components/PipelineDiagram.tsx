@@ -384,7 +384,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
                   {String(stage.id).padStart(2, "0")}
                 </span>
                 <span
-                  className={`text-[11px] leading-tight line-clamp-2 ${
+                  className={`text-xs leading-snug line-clamp-2 ${
                     isCurrent ? "font-semibold text-slate-50" : "text-slate-300"
                   }`}
                 >
@@ -466,7 +466,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
           </div>
 
           {/* Concise Stage Explanation */}
-          <p className="text-xs text-slate-300 leading-relaxed border-t border-slate-800/80 pt-2 text-center">
+          <p className="text-sm text-slate-200 leading-relaxed border-t border-slate-800/80 pt-2 text-center">
             {stageInfo.detail}
           </p>
         </motion.div>

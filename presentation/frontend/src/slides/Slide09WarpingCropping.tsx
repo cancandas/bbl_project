@@ -37,42 +37,42 @@ export const Slide09WarpingCropping: React.FC<{ manifest: PresentationManifest }
         </div>
 
         {/* Bottom 3 Technical Explanation Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <div className="academic-card rounded-lg p-4 space-y-1.5">
-            <div className="flex items-center gap-2 text-sky-300 text-xs font-semibold uppercase tracking-wider">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 shrink-0">
+          <div className="academic-card rounded-lg p-4 space-y-2">
+            <div className="flex items-center gap-2 text-sky-300 text-sm font-semibold uppercase tracking-wider">
               <Move className="w-4 h-4" />
               Motion Compensation
             </div>
-            <div className="math-block rounded px-2.5 py-1.5 text-[11px] text-sky-200">
-              δx = X̃ − X,  δy = Ỹ − Y,  δθ = wrap(Θ̃ − Θ)
+            <div className="math-block rounded px-3 py-2 text-sm text-sky-200">
+              δx = X̃ − X, &nbsp; δy = Ỹ − Y, &nbsp; δθ = wrap(Θ̃ − Θ)
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-300 leading-relaxed">
               Reconstructed into a centered 2×3 similarity warp matrix and applied to each original
-              color frame via <code className="text-slate-200">cv2.warpAffine()</code>.
+              color frame via <code className="text-slate-100">cv2.warpAffine()</code>.
             </p>
           </div>
 
-          <div className="academic-card rounded-lg p-4 space-y-1.5">
-            <div className="flex items-center gap-2 text-amber-300 text-xs font-semibold uppercase tracking-wider">
+          <div className="academic-card rounded-lg p-4 space-y-2">
+            <div className="flex items-center gap-2 text-amber-300 text-sm font-semibold uppercase tracking-wider">
               <ShieldAlert className="w-4 h-4" />
               Black Border Artifact
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-200 leading-relaxed">
               Shifting or rotating a frame pulls undefined exterior pixels into the viewport (visible
               as black margins in panel 2). Larger smoothing windows require larger warps and create
               wider borders.
             </p>
           </div>
 
-          <div className="academic-card rounded-lg p-4 space-y-1.5">
-            <div className="flex items-center gap-2 text-emerald-300 text-xs font-semibold uppercase tracking-wider">
+          <div className="academic-card rounded-lg p-4 space-y-2">
+            <div className="flex items-center gap-2 text-emerald-300 text-sm font-semibold uppercase tracking-wider">
               <Crop className="w-4 h-4" />
               Adaptive Cropping Strategy
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-200 leading-relaxed">
               Computes the tightest centered aspect-preserving crop box from worst-case corner
               intrusion (capped at 12% per side to protect FOV), then resizes back to original
-              dimensions and logs exact <span className="text-emerald-300 font-medium">area lost (%)</span>.
+              dimensions and logs exact <span className="text-emerald-300 font-semibold">area lost (%)</span>.
             </p>
           </div>
         </div>

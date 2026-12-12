@@ -11,11 +11,11 @@ export const Slide01Cover: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
         <div className="flex items-center gap-2.5 text-sky-400">
           <GraduationCap className="w-5 h-5" />
-          <span className="text-xs font-mono uppercase tracking-[0.2em]">
+          <span className="text-sm font-mono uppercase tracking-[0.18em]">
             {presentationConfig.universityName} &nbsp;•&nbsp; {presentationConfig.departmentName}
           </span>
         </div>
-        <div className="text-xs font-mono text-slate-400">
+        <div className="text-sm font-mono text-slate-300">
           {presentationConfig.courseCode} — {presentationConfig.courseName}
         </div>
       </div>
@@ -40,7 +40,7 @@ export const Slide01Cover: React.FC = () => {
             {presentationConfig.projectSubtitle}
           </p>
 
-          <p className="text-sm text-slate-400 max-w-2xl leading-relaxed">
+          <p className="text-base text-slate-300 max-w-2xl leading-relaxed">
             A purely classical, non-deep-learning digital video stabilization pipeline combining
             Shi-Tomasi corner detection, Pyramidal Lucas-Kanade optical flow, RANSAC similarity
             estimation, and low-pass trajectory smoothing — evaluated on real-world and synthetic benchmarks.
@@ -60,29 +60,29 @@ export const Slide01Cover: React.FC = () => {
       {/* Bottom Presenter & Date Metadata */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-800/80 pt-5">
         <div className="flex items-start gap-3">
-          <Users className="w-4 h-4 text-sky-400 mt-0.5 shrink-0" />
+          <Users className="w-5 h-5 text-sky-400 mt-0.5 shrink-0" />
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500">Project Members</div>
-            <div className="text-sm font-medium text-slate-200 mt-0.5">{presentationConfig.student1Name}</div>
-            <div className="text-sm font-medium text-slate-200">{presentationConfig.student2Name}</div>
+            <div className="text-xs font-mono uppercase tracking-widest text-slate-400">Project Members</div>
+            <div className="text-base font-medium text-slate-100 mt-0.5">{presentationConfig.student1Name}</div>
+            <div className="text-base font-medium text-slate-100">{presentationConfig.student2Name}</div>
           </div>
         </div>
 
         <div className="flex items-start gap-3">
-          <GraduationCap className="w-4 h-4 text-sky-400 mt-0.5 shrink-0" />
+          <GraduationCap className="w-5 h-5 text-sky-400 mt-0.5 shrink-0" />
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500">Course</div>
-            <div className="text-sm font-medium text-slate-200 mt-0.5">{presentationConfig.courseCode}</div>
-            <div className="text-xs text-slate-400">{presentationConfig.courseName}</div>
+            <div className="text-xs font-mono uppercase tracking-widest text-slate-400">Course</div>
+            <div className="text-base font-medium text-slate-100 mt-0.5">{presentationConfig.courseCode}</div>
+            <div className="text-sm text-slate-300">{presentationConfig.courseName}</div>
           </div>
         </div>
 
         <div className="flex items-start gap-3 sm:justify-end">
-          <Calendar className="w-4 h-4 text-sky-400 mt-0.5 shrink-0" />
+          <Calendar className="w-5 h-5 text-sky-400 mt-0.5 shrink-0" />
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500">Presentation Date</div>
-            <div className="text-sm font-medium text-slate-200 mt-0.5">{presentationConfig.presentationDate}</div>
-            <div className="text-xs text-slate-500 font-mono">Python • OpenCV • NumPy</div>
+            <div className="text-xs font-mono uppercase tracking-widest text-slate-400">Presentation Date</div>
+            <div className="text-base font-medium text-slate-100 mt-0.5">{presentationConfig.presentationDate}</div>
+            <div className="text-sm text-slate-400 font-mono">Python • OpenCV • NumPy</div>
           </div>
         </div>
       </div>

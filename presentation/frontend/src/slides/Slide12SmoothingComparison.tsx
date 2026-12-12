@@ -43,19 +43,19 @@ export const Slide12SmoothingComparison: React.FC<{ manifest: PresentationManife
 
         <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
           {/* Metrics Comparison Table */}
-          <div className="lg:col-span-7 academic-card rounded-lg p-3 overflow-x-auto">
-            <table className="w-full text-xs text-left border-collapse">
+          <div className="lg:col-span-7 academic-card rounded-lg p-4 overflow-x-auto flex flex-col justify-between">
+            <table className="w-full text-sm text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-700/80 text-slate-400 font-mono text-[11px]">
-                  <th className="py-2 px-2">Method</th>
-                  <th className="py-2 px-2 text-right">IFM (px)</th>
-                  <th className="py-2 px-2 text-right">Trans RMS (px/f²)</th>
-                  <th className="py-2 px-2 text-right">Rot RMS (°/f²)</th>
-                  <th className="py-2 px-2 text-right">Crop Lost (%)</th>
-                  <th className="py-2 px-2 text-right">Time (s)</th>
+                <tr className="border-b border-slate-700/80 text-slate-300 font-mono text-xs">
+                  <th className="py-2.5 px-2">Method</th>
+                  <th className="py-2.5 px-2 text-right">IFM (px)</th>
+                  <th className="py-2.5 px-2 text-right">Trans RMS</th>
+                  <th className="py-2.5 px-2 text-right">Rot RMS</th>
+                  <th className="py-2.5 px-2 text-right">Crop Lost</th>
+                  <th className="py-2.5 px-2 text-right">Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70 font-mono">
+              <tbody className="divide-y divide-slate-800/70 font-mono text-xs lg:text-sm">
                 {(exp?.metrics || []).map((row) => {
                   const isBest =
                     row.Window > 0 && Number(row.Traj_Smoothness_Trans_RMS_px) === bestSmooth;
@@ -70,21 +70,21 @@ export const Slide12SmoothingComparison: React.FC<{ manifest: PresentationManife
                           : "text-slate-200 hover:bg-slate-800/40"
                       }
                     >
-                      <td className="py-2 px-2 font-sans font-medium">
+                      <td className="py-2.5 px-2 font-sans font-medium">
                         {row.Method}
                         {isBest && (
-                          <span className="ml-1.5 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
+                          <span className="ml-1.5 text-[11px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
                             Smoothest
                           </span>
                         )}
                       </td>
-                      <td className="py-2 px-2 text-right">{Number(row.InterFrame_Motion_Median_px).toFixed(2)}</td>
-                      <td className="py-2 px-2 text-right font-semibold">
+                      <td className="py-2.5 px-2 text-right">{Number(row.InterFrame_Motion_Median_px).toFixed(2)}</td>
+                      <td className="py-2.5 px-2 text-right font-semibold">
                         {Number(row.Traj_Smoothness_Trans_RMS_px).toFixed(3)}
                       </td>
-                      <td className="py-2 px-2 text-right">{Number(row.Traj_Smoothness_Rot_RMS_deg).toFixed(4)}</td>
-                      <td className="py-2 px-2 text-right">{Number(row.Cropping_Area_Lost_pct).toFixed(1)}%</td>
-                      <td className="py-2 px-2 text-right">
+                      <td className="py-2.5 px-2 text-right">{Number(row.Traj_Smoothness_Rot_RMS_deg).toFixed(4)}</td>
+                      <td className="py-2.5 px-2 text-right">{Number(row.Cropping_Area_Lost_pct).toFixed(1)}%</td>
+                      <td className="py-2.5 px-2 text-right">
                         {row.Window === 0 ? "—" : `${Number(row.Total_Time_sec).toFixed(2)}s`}
                       </td>
                     </tr>
@@ -93,7 +93,7 @@ export const Slide12SmoothingComparison: React.FC<{ manifest: PresentationManife
               </tbody>
             </table>
 
-            <div className="mt-3 p-3 rounded bg-slate-950/60 border border-slate-800 text-xs text-slate-300 space-y-1 leading-relaxed">
+            <div className="mt-3 p-3.5 rounded bg-slate-950/60 border border-slate-800 text-sm text-slate-200 space-y-1.5 leading-relaxed">
               <div>
                 <span className="text-sky-300 font-semibold">Gaussian vs. Moving Average:</span>{" "}
                 At W=15 and W=30, Gaussian achieves lower acceleration RMS AND less cropping loss than Moving Average by avoiding box-filter side-lobe ringing.

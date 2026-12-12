@@ -51,17 +51,17 @@ export const Slide13QuantitativeEval: React.FC<{ manifest: PresentationManifest 
       title="Quantitative Evaluation Across All Four Experiments"
       subtitle="Actual measurements exported from outputs/metrics/ CSV logs (lower acceleration & motion = smoother trajectory)."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left Charts */}
-        <div className="lg:col-span-7 grid grid-cols-1 gap-3.5">
-          <div className="academic-card rounded-lg p-3.5">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-slate-200">
+        <div className="lg:col-span-7 flex flex-col gap-3.5 min-h-0">
+          <div className="flex-1 min-h-0 academic-card rounded-lg p-3.5 flex flex-col">
+            <div className="flex items-center justify-between mb-2 shrink-0">
+              <span className="text-sm font-semibold text-slate-100">
                 Trajectory Acceleration RMS (px/frame² — Lower is Smoother)
               </span>
-              <span className="text-[10px] font-mono text-sky-400">W=15 (Real) / W=30 (Synthetic)</span>
+              <span className="text-xs font-mono text-sky-400">W=15 (Real) / W=30 (Synthetic)</span>
             </div>
-            <div className="h-[180px] w-full">
+            <div className="flex-1 min-h-[160px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 5, right: 12, left: -12, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
@@ -84,16 +84,16 @@ export const Slide13QuantitativeEval: React.FC<{ manifest: PresentationManifest 
             </div>
           </div>
 
-          <div className="academic-card rounded-lg p-3.5">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-slate-200">
+          <div className="flex-1 min-h-0 academic-card rounded-lg p-3.5 flex flex-col">
+            <div className="flex items-center justify-between mb-2 shrink-0">
+              <span className="text-sm font-semibold text-slate-100">
                 Inter-Frame Background Displacement (Median px/frame)
               </span>
-              <span className="text-[10px] font-mono text-slate-400">
-                Note: Driving retains ~3 px intentional forward motion
+              <span className="text-xs font-mono text-slate-400">
+                Driving retains ~3 px forward motion
               </span>
             </div>
-            <div className="h-[165px] w-full">
+            <div className="flex-1 min-h-[150px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={ifmData} margin={{ top: 5, right: 12, left: -12, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
@@ -117,60 +117,60 @@ export const Slide13QuantitativeEval: React.FC<{ manifest: PresentationManifest 
         </div>
 
         {/* Right Synthetic Ground-Truth & PSNR/SSIM Panel */}
-        <div className="lg:col-span-5 flex flex-col gap-3.5">
-          <div className="academic-card-accent rounded-lg p-4">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-sky-300 mb-2">
+        <div className="lg:col-span-5 flex flex-col justify-between gap-3.5">
+          <div className="academic-card-accent rounded-lg p-4 flex-1 flex flex-col justify-center">
+            <div className="text-xs font-mono uppercase tracking-wider text-sky-300 mb-2.5">
               Exp 4 — Synthetic Ground-Truth Accuracy
             </div>
-            <div className="grid grid-cols-2 gap-2.5 mb-3">
-              <div className="bg-slate-950/70 rounded p-2.5 border border-slate-800">
-                <div className="text-[10px] font-mono text-slate-400">Aligned PSNR</div>
-                <div className="text-lg font-bold text-emerald-300 font-mono">
+            <div className="grid grid-cols-2 gap-3 mb-3.5">
+              <div className="bg-slate-950/70 rounded p-3 border border-slate-800">
+                <div className="text-xs font-mono text-slate-400">Aligned PSNR</div>
+                <div className="text-lg lg:text-xl font-bold text-emerald-300 font-mono">
                   {synOrig?.PSNR_dB} → {synGauss?.PSNR_dB} dB
                 </div>
-                <div className="text-[10px] text-slate-400">+9.74 dB gain</div>
+                <div className="text-xs text-slate-300">+9.74 dB gain</div>
               </div>
-              <div className="bg-slate-950/70 rounded p-2.5 border border-slate-800">
-                <div className="text-[10px] font-mono text-slate-400">Aligned SSIM</div>
-                <div className="text-lg font-bold text-sky-300 font-mono">
+              <div className="bg-slate-950/70 rounded p-3 border border-slate-800">
+                <div className="text-xs font-mono text-slate-400">Aligned SSIM</div>
+                <div className="text-lg lg:text-xl font-bold text-sky-300 font-mono">
                   {Number(synOrig?.SSIM).toFixed(3)} → {Number(synGauss?.SSIM).toFixed(3)}
                 </div>
-                <div className="text-[10px] text-slate-400">Residual RMSE: 6.27 → 0.87 px</div>
+                <div className="text-xs text-slate-300">Residual RMSE: 6.27 → 0.87 px</div>
               </div>
             </div>
 
-            <div className="text-[11px] font-mono text-slate-300 mb-1.5">
+            <div className="text-xs font-mono text-slate-300 mb-1.5">
               Inter-Frame Motion Estimation Error vs. Known GT:
             </div>
-            <table className="w-full text-xs font-mono border-collapse">
+            <table className="w-full text-sm font-mono border-collapse">
               <thead>
-                <tr className="border-b border-slate-700 text-slate-400 text-[10px]">
-                  <th className="py-1 text-left">Parameter</th>
-                  <th className="py-1 text-right">MAE</th>
-                  <th className="py-1 text-right">RMSE</th>
+                <tr className="border-b border-slate-700 text-slate-400 text-xs">
+                  <th className="py-1.5 text-left">Parameter</th>
+                  <th className="py-1.5 text-right">MAE</th>
+                  <th className="py-1.5 text-right">RMSE</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/70 text-slate-200">
                 {accRows.map((r) => (
                   <tr key={r.Metric}>
-                    <td className="py-1.5 font-sans text-xs">{r.Metric}</td>
-                    <td className="py-1.5 text-right text-sky-300">{r.MAE.toFixed(4)}</td>
-                    <td className="py-1.5 text-right text-emerald-300">{r.RMSE.toFixed(4)}</td>
+                    <td className="py-2 font-sans text-sm">{r.Metric}</td>
+                    <td className="py-2 text-right text-sky-300">{r.MAE.toFixed(4)}</td>
+                    <td className="py-2 text-right text-emerald-300">{r.RMSE.toFixed(4)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <div className="academic-card rounded-lg p-3.5 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+          <div className="academic-card rounded-lg p-4 text-sm text-slate-200 space-y-2 leading-relaxed">
             <div className="font-semibold text-amber-300">Methodological Note on PSNR &amp; SSIM</div>
             <p>
               PSNR and SSIM are reference-based spatial fidelity metrics—not standalone measures of
               temporal stability. On real-world StabFR sequences (Exp 1–3), reference videos have
               different crops/trajectories, so PSNR/SSIM are honestly reported as{" "}
-              <span className="font-mono text-slate-100">N/A</span>.
+              <span className="font-mono text-white">N/A</span>.
             </p>
-            <p className="text-slate-400">
+            <p className="text-slate-300">
               Runtime: <span className="font-mono text-sky-300">210–260 FPS</span> on CPU (~3.8–4.8 ms/frame).
             </p>
           </div>

@@ -53,7 +53,7 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
                 />
               </div>
             ) : null}
-            <p className="text-xs text-slate-400 mt-1.5 leading-relaxed shrink-0">
+            <p className="text-sm text-slate-300 mt-1.5 leading-relaxed shrink-0">
               Near-range overhead lamps and foreground tables (red arrows) exhibit larger parallax
               displacement than the mid-ground cafeteria (green inliers). Stabilizing the background
               leaves visible foreground wobble.
@@ -61,13 +61,13 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
           </div>
 
           {modelRows.length > 0 && (
-            <div className="academic-card rounded-lg p-3">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-sky-300 mb-1.5">
+            <div className="academic-card rounded-lg p-3.5">
+              <div className="text-xs font-mono uppercase tracking-wider text-sky-300 mb-1.5">
                 4-DOF Similarity vs. 6-DOF Full Affine on Large Parallax #1
               </div>
-              <table className="w-full text-xs font-mono border-collapse">
+              <table className="w-full text-sm font-mono border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-700 text-slate-400 text-[10px]">
+                  <tr className="border-b border-slate-700 text-slate-400 text-xs">
                     <th className="py-1 text-left">Global Model</th>
                     <th className="py-1 text-right">Mean Inliers</th>
                     <th className="py-1 text-right">Min Inliers</th>
@@ -77,7 +77,7 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
                 <tbody className="divide-y divide-slate-800 text-slate-200">
                   {modelRows.map((r) => (
                     <tr key={r.Model}>
-                      <td className="py-1.5 font-sans text-xs">{r.Model}</td>
+                      <td className="py-1.5 font-sans text-sm">{r.Model}</td>
                       <td className="py-1.5 text-right">{r.Mean_Inlier_Ratio_pct.toFixed(2)}%</td>
                       <td className="py-1.5 text-right text-amber-300">{r.Min_Inlier_Ratio_pct.toFixed(2)}%</td>
                       <td className="py-1.5 text-right">{r.Std_Inlier_Ratio_pct.toFixed(2)}%</td>
@@ -90,33 +90,33 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
         </div>
 
         {/* Right: Structured Failure Modes + Real-Time Streaming Constraints */}
-        <div className="lg:col-span-5 flex flex-col gap-2.5">
+        <div className="lg:col-span-5 flex flex-col justify-between gap-2.5">
           {LIMITATIONS.map((lim) => (
-            <div key={lim.title} className="academic-card rounded-lg p-3 flex items-start gap-2.5">
-              <AlertOctagon className="w-4 h-4 text-rose-400 mt-0.5 shrink-0" />
+            <div key={lim.title} className="academic-card rounded-lg p-3.5 flex items-start gap-3 flex-1">
+              <AlertOctagon className="w-5 h-5 text-rose-400 mt-0.5 shrink-0" />
               <div>
-                <h3 className="text-xs font-semibold text-slate-100">{lim.title}</h3>
-                <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">{lim.desc}</p>
+                <h3 className="text-sm font-semibold text-slate-100">{lim.title}</h3>
+                <p className="text-xs lg:text-[13px] text-slate-300 mt-1 leading-relaxed">{lim.desc}</p>
               </div>
             </div>
           ))}
-          <div className="academic-card-accent rounded-lg p-3 text-[11px] text-slate-200 space-y-1 leading-relaxed">
-            <div className="font-semibold text-sky-300 uppercase tracking-wider text-[10px]">
+          <div className="academic-card-accent rounded-lg p-3.5 text-xs lg:text-[13px] text-slate-200 space-y-1.5 leading-relaxed">
+            <div className="font-semibold text-sky-300 uppercase tracking-wider text-xs">
               Real-Time / Streaming Deployment Constraints
             </div>
             <p>
-              While the front-end (<span className="font-mono text-slate-100">Shi-Tomasi + PyrLK + RANSAC</span>,
-              ~210 FPS) is inherently frame-to-frame, two post-processing stages rely on future frames:
+              Front-end (<span className="font-mono text-white">Shi-Tomasi + PyrLK + RANSAC</span>, ~210 FPS)
+              is frame-to-frame, but two post-processing stages rely on future frames:
             </p>
-            <ul className="space-y-0.5 text-slate-300">
+            <ul className="space-y-1 text-slate-300">
               <li>
-                • <span className="text-slate-100 font-medium">Symmetric Smoothing:</span>{" "}
-                Needs <code className="text-sky-300">[t−r, t+r]</code> lookahead; live streams must use causal
-                filters (e.g., Kalman) or an <code className="text-sky-300">r</code>-frame buffer (~233 ms at W=15).
+                • <span className="text-white font-medium">Symmetric Smoothing:</span>{" "}
+                Needs <code className="text-sky-300">[t−r, t+r]</code> lookahead; streaming needs causal
+                filters (Kalman) or an <code className="text-sky-300">r</code>-frame buffer (~233 ms at W=15).
               </li>
               <li>
-                • <span className="text-slate-100 font-medium">Global Adaptive Crop:</span>{" "}
-                Requires full-video worst-case bounds; streaming must fall back to fixed cropping + clamp/replicate.
+                • <span className="text-white font-medium">Global Adaptive Crop:</span>{" "}
+                Scans full video; streaming must use fixed cropping + clamp/replicate.
               </li>
             </ul>
           </div>
