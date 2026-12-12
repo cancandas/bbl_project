@@ -199,8 +199,8 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
       <div
         className={
           isExpanded
-            ? "flex-1 min-h-0 w-full flex items-center justify-center bg-black"
-            : "w-full bg-black"
+            ? "video-stage-dark flex-1 min-h-0 w-full flex items-center justify-center bg-black"
+            : "video-stage-dark w-full bg-black"
         }
       >
         <div className="grid grid-cols-2 gap-0 w-full items-center justify-center">

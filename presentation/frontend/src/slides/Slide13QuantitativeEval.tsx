@@ -12,7 +12,10 @@ import {
 import { SlideLayout } from "../components/SlideLayout";
 import { PresentationManifest } from "../types";
 
-export const Slide13QuantitativeEval: React.FC<{ manifest: PresentationManifest }> = ({ manifest }) => {
+export const Slide13QuantitativeEval: React.FC<{
+  manifest: PresentationManifest;
+  isLight?: boolean;
+}> = ({ manifest, isLight = false }) => {
   // Build real chart data from manifest CSV metrics (Original vs MA vs Gaussian at primary window)
   const chartData = manifest.experiments.map((exp) => {
     const targetW = exp.id === "exp4_synthetic" ? 30 : 15;
@@ -64,13 +67,14 @@ export const Slide13QuantitativeEval: React.FC<{ manifest: PresentationManifest 
             <div className="flex-1 min-h-[160px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 5, right: 12, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 11 }} />
-                  <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={isLight ? "#cbd5e1" : "#1e293b"} />
+                  <XAxis dataKey="name" tick={{ fill: isLight ? "#334155" : "#94a3b8", fontSize: 11 }} />
+                  <YAxis tick={{ fill: isLight ? "#334155" : "#94a3b8", fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0f172a",
-                      border: "1px solid #334155",
+                      backgroundColor: isLight ? "#ffffff" : "#0f172a",
+                      border: isLight ? "1px solid #cbd5e1" : "1px solid #334155",
+                      color: isLight ? "#0f172a" : "#f1f5f9",
                       borderRadius: "6px",
                       fontSize: "12px",
                     }}
@@ -96,13 +100,14 @@ export const Slide13QuantitativeEval: React.FC<{ manifest: PresentationManifest 
             <div className="flex-1 min-h-[150px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={ifmData} margin={{ top: 5, right: 12, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 11 }} />
-                  <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={isLight ? "#cbd5e1" : "#1e293b"} />
+                  <XAxis dataKey="name" tick={{ fill: isLight ? "#334155" : "#94a3b8", fontSize: 11 }} />
+                  <YAxis tick={{ fill: isLight ? "#334155" : "#94a3b8", fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0f172a",
-                      border: "1px solid #334155",
+                      backgroundColor: isLight ? "#ffffff" : "#0f172a",
+                      border: isLight ? "1px solid #cbd5e1" : "1px solid #334155",
+                      color: isLight ? "#0f172a" : "#f1f5f9",
                       borderRadius: "6px",
                       fontSize: "12px",
                     }}

@@ -4,7 +4,7 @@ import { Calendar, GraduationCap, Users } from "lucide-react";
 import { presentationConfig } from "../presentation.config";
 import { CoverVisual } from "../components/CoverVisual";
 
-export const Slide01Cover: React.FC = () => {
+export const Slide01Cover: React.FC<{ isLight?: boolean }> = ({ isLight = false }) => {
   return (
     <div className="h-full w-full flex flex-col justify-between px-10 lg:px-16 py-10 relative overflow-hidden">
       {/* Top Academic Affiliation Bar */}
@@ -53,7 +53,7 @@ export const Slide01Cover: React.FC = () => {
           transition={{ duration: 0.55, delay: 0.1 }}
           className="lg:col-span-5 academic-card rounded-xl p-5"
         >
-          <CoverVisual />
+          <CoverVisual isLight={isLight} />
         </motion.div>
       </div>
 

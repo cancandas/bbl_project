@@ -7,6 +7,8 @@ import {
   Loader2,
   Maximize,
   Minimize,
+  Moon,
+  Sun,
   X,
 } from "lucide-react";
 import { PresentationManifest } from "./types";
@@ -53,6 +55,10 @@ export default function App() {
   const [direction, setDirection] = useState(1);
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("theme") === "dark" ? "dark" : "light";
+  });
   const [manifest, setManifest] = useState<PresentationManifest | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -133,7 +139,7 @@ export default function App() {
     if (!manifest) return null;
     switch (slideIdx) {
       case 0:
-        return <Slide01Cover />;
+        return <Slide01Cover isLight={theme === "light"} />;
       case 1:
         return <Slide02Problem manifest={manifest} />;
       case 2:
@@ -157,7 +163,7 @@ export default function App() {
       case 11:
         return <Slide12SmoothingComparison manifest={manifest} />;
       case 12:
-        return <Slide13QuantitativeEval manifest={manifest} />;
+        return <Slide13QuantitativeEval manifest={manifest} isLight={theme === "light"} />;
       case 13:
         return <Slide14Limitations manifest={manifest} />;
       case 14:
@@ -172,7 +178,7 @@ export default function App() {
   const progressPct = ((slideIdx + 1) / totalSlides) * 100;
 
   return (
-    <div className="h-screen w-screen flex flex-col slide-surface overflow-hidden select-none">
+    <div className={`h-screen w-screen flex flex-col slide-surface overflow-hidden select-none ${theme === "light" ? "theme-light" : ""}`}>
       {/* Thin Top Progress Bar */}
       <div className="h-1 w-full bg-slate-900 shrink-0">
         <div
@@ -256,6 +262,24 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-300 transition-colors"
+            title="Switch Light / Dark theme"
+          >
+            {theme === "light" ? (
+              <>
+                <Moon className="w-3.5 h-3.5 text-sky-400" />
+                <span>Dark</span>
+              </>
+            ) : (
+              <>
+                <Sun className="w-3.5 h-3.5 text-amber-300" />
+                <span>Light</span>
+              </>
+            )}
+          </button>
           <span className="hidden lg:inline text-[11px] font-mono text-slate-500">
             ← → Navigate • F Fullscreen
           </span>

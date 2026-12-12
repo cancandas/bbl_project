@@ -38,18 +38,150 @@
   border: 1px solid rgba(56, 189, 248, 0.22);
 }
 
-/* Custom subtle scrollbars for dense tables on smaller screens */
+/* ============================================================================
+   Light Academic Theme (.theme-light)
+   ============================================================================ */
+.theme-light {
+  color: #0f172a;
+}
+
+.theme-light.slide-surface {
+  background: radial-gradient(1200px 600px at 85% 0%, rgba(2, 132, 199, 0.07), transparent 60%),
+    radial-gradient(900px 500px at 10% 100%, rgba(14, 165, 233, 0.05), transparent 55%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+
+.theme-light .academic-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+.theme-light .academic-card-accent {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+  border: 1px solid #7dd3fc;
+  box-shadow: 0 8px 24px -12px rgba(2, 132, 199, 0.15);
+}
+
+.theme-light .math-block {
+  background: #f1f5f9;
+  border: 1px solid #93c5fd;
+  color: #0f172a;
+}
+
+/* Typography & accent contrast adjustments for light surfaces */
+.theme-light .text-slate-50,
+.theme-light .text-slate-100,
+.theme-light .text-white {
+  color: #0f172a !important;
+}
+.theme-light .text-slate-200 {
+  color: #1e293b !important;
+}
+.theme-light .text-slate-300,
+.theme-light .text-slate-300\/90 {
+  color: #334155 !important;
+}
+.theme-light .text-slate-400 {
+  color: #475569 !important;
+}
+.theme-light .text-slate-500 {
+  color: #64748b !important;
+}
+.theme-light .text-sky-300,
+.theme-light .text-sky-300\/90,
+.theme-light .text-sky-400,
+.theme-light .text-sky-400\/90,
+.theme-light .text-sky-200 {
+  color: #0369a1 !important;
+}
+.theme-light .text-emerald-300,
+.theme-light .text-emerald-400,
+.theme-light .text-emerald-200 {
+  color: #047857 !important;
+}
+.theme-light .text-rose-300,
+.theme-light .text-rose-400,
+.theme-light .text-rose-200 {
+  color: #be123c !important;
+}
+.theme-light .text-amber-300 {
+  color: #b45309 !important;
+}
+
+/* Borders & inner surface overrides */
+.theme-light .border-slate-800,
+.theme-light .border-slate-800\/80,
+.theme-light .border-slate-800\/90,
+.theme-light .border-slate-700,
+.theme-light .border-slate-700\/80 {
+  border-color: #cbd5e1 !important;
+}
+.theme-light .divide-slate-800 > :not([hidden]) ~ :not([hidden]),
+.theme-light .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+.theme-light .bg-slate-950,
+.theme-light .bg-slate-950\/50,
+.theme-light .bg-slate-950\/60,
+.theme-light .bg-slate-950\/70,
+.theme-light .bg-slate-950\/75,
+.theme-light .bg-slate-950\/80,
+.theme-light .bg-slate-950\/90,
+.theme-light .bg-slate-950\/95 {
+  background-color: #f1f5f9 !important;
+}
+.theme-light .bg-slate-900,
+.theme-light .bg-slate-900\/70,
+.theme-light .bg-slate-900\/75,
+.theme-light .bg-slate-900\/80,
+.theme-light .bg-slate-900\/90 {
+  background-color: #e2e8f0 !important;
+}
+.theme-light .bg-slate-800,
+.theme-light .bg-slate-800\/90 {
+  background-color: #e2e8f0 !important;
+}
+.theme-light .hover\:bg-slate-800:hover,
+.theme-light .hover\:bg-slate-700:hover {
+  background-color: #cbd5e1 !important;
+}
+
+/* Keep solid primary/accent button labels high contrast */
+.theme-light .bg-sky-500,
+.theme-light .bg-sky-400,
+.theme-light .bg-emerald-500 {
+  color: #ffffff !important;
+}
+
+/* Keep video stage dark with crisp floating badges */
+.theme-light .video-stage-dark,
+.theme-light .video-stage-dark .bg-black {
+  background-color: #000000 !important;
+}
+.theme-light .video-stage-dark .bg-slate-950\/80 {
+  background-color: rgba(2, 6, 23, 0.85) !important;
+}
+.theme-light .video-stage-dark .text-rose-300 {
+  color: #fda4af !important;
+}
+.theme-light .video-stage-dark .text-emerald-300 {
+  color: #6ee7b7 !important;
+}
+
+/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(15, 23, 42, 0.15);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.4);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.6);
 }

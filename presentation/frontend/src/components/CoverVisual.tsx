@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
  * Minimalist technical SVG illustration of shaky vs. smoothed camera trajectory
  * and optical flow vectors for the academic cover slide.
  */
-export const CoverVisual: React.FC = () => {
+export const CoverVisual: React.FC<{ isLight?: boolean }> = ({ isLight = false }) => {
   const shakyPath =
     "M 20 155 L 48 112 L 74 172 L 102 98 L 130 162 L 158 104 L 188 150 L 218 82 L 248 136 L 278 72 L 308 118 L 338 58 L 368 102 L 398 48 L 428 84 L 460 44";
   const smoothPath =
@@ -38,24 +38,24 @@ export const CoverVisual: React.FC = () => {
 
         {/* Subtle coordinate grid */}
         {[40, 85, 130, 175].map((y) => (
-          <line key={y} x1="16" y1={y} x2="464" y2={y} stroke="#1e293b" strokeWidth="1" strokeDasharray="3 4" />
+          <line key={y} x1="16" y1={y} x2="464" y2={y} stroke={isLight ? "#cbd5e1" : "#1e293b"} strokeWidth="1" strokeDasharray="3 4" />
         ))}
         {[80, 160, 240, 320, 400].map((x) => (
-          <line key={x} x1={x} y1="16" x2={x} y2="210" stroke="#1e293b" strokeWidth="1" strokeDasharray="3 4" />
+          <line key={x} x1={x} y1="16" x2={x} y2="210" stroke={isLight ? "#cbd5e1" : "#1e293b"} strokeWidth="1" strokeDasharray="3 4" />
         ))}
 
         {/* Optical flow corner vectors */}
         {flowVectors.map((v, i) => (
-          <g key={i} opacity={0.65}>
-            <circle cx={v.x} cy={v.y} r="2.5" fill="#38bdf8" />
+          <g key={i} opacity={0.75}>
+            <circle cx={v.x} cy={v.y} r="2.5" fill={isLight ? "#0284c7" : "#38bdf8"} />
             <line
               x1={v.x}
               y1={v.y}
               x2={v.x + v.dx}
               y2={v.y + v.dy}
-              stroke="#38bdf8"
+              stroke={isLight ? "#0284c7" : "#38bdf8"}
               strokeWidth="1.2"
-              strokeOpacity="0.6"
+              strokeOpacity="0.65"
             />
           </g>
         ))}
@@ -87,12 +87,12 @@ export const CoverVisual: React.FC = () => {
 
         {/* Legend labels */}
         <g transform="translate(24, 212)">
-          <line x1="0" y1="0" x2="18" y2="0" stroke="#fb7185" strokeWidth="2" strokeDasharray="4 2" />
-          <text x="24" y="4" fill="#94a3b8" fontSize="10" fontFamily="JetBrains Mono, monospace">
+          <line x1="0" y1="0" x2="18" y2="0" stroke={isLight ? "#e11d48" : "#fb7185"} strokeWidth="2" strokeDasharray="4 2" />
+          <text x="24" y="4" fill={isLight ? "#475569" : "#94a3b8"} fontSize="10" fontFamily="JetBrains Mono, monospace">
             Raw Shaky Path P(t)
           </text>
-          <line x1="175" y1="0" x2="195" y2="0" stroke="#38bdf8" strokeWidth="3" />
-          <text x="202" y="4" fill="#e2e8f0" fontSize="10" fontFamily="JetBrains Mono, monospace">
+          <line x1="175" y1="0" x2="195" y2="0" stroke={isLight ? "#0284c7" : "#38bdf8"} strokeWidth="3" />
+          <text x="202" y="4" fill={isLight ? "#0f172a" : "#e2e8f0"} fontSize="10" fontFamily="JetBrains Mono, monospace">
             Smoothed Trajectory P̃(t)
           </text>
         </g>
