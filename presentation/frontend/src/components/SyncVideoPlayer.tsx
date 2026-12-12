@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Maximize2, Pause, Play, RotateCcw } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Maximize2, Minimize2, Pause, Play, RotateCcw } from "lucide-react";
 
 interface SyncVideoPlayerProps {
   leftSrc: string | null;
@@ -33,6 +34,27 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [playbackRate, setPlaybackRate] = useState(1);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isTheaterFallback, setIsTheaterFallback] = useState(false);
+  const isExpanded = isFullscreen || isTheaterFallback;
+
+  // Track fullscreen state specifically for this player container
+  useEffect(() => {
+    const onFsChange = () => {
+      const active = document.fullscreenElement === containerRef.current;
+      setIsFullscreen(active);
+      if (active) setIsTheaterFallback(false);
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsTheaterFallback(false);
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    window.addEventListener("keydown", onEsc);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      window.removeEventListener("keydown", onEsc);
+    };
+  }, []);
 
   // Reset playback state when sources change
   useEffect(() => {
@@ -66,7 +88,6 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
       r.pause();
       setIsPlaying(false);
     } else {
-      // Align timestamps before starting
       r.currentTime = l.currentTime;
       try {
         await Promise.all([l.play(), r.play()]);
@@ -121,10 +142,32 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
   const handleFullscreen = () => {
     const el = containerRef.current;
     if (!el) return;
-    if (document.fullscreenElement) {
+    if (document.fullscreenElement === el) {
       document.exitFullscreen().catch(() => {});
-    } else {
-      el.requestFullscreen().catch(() => {});
+      setIsTheaterFallback(false);
+      return;
+    }
+    if (isTheaterFallback) {
+      setIsTheaterFallback(false);
+      return;
+    }
+    if (!document.fullscreenEnabled || typeof el.requestFullscreen !== "function") {
+      setIsTheaterFallback(true);
+      return;
+    }
+    try {
+      const p = el.requestFullscreen();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => setIsTheaterFallback(true));
+      }
+      // If native fullscreen does not activate within 120ms (e.g. embedded webview), fall back
+      window.setTimeout(() => {
+        if (document.fullscreenElement !== el) {
+          setIsTheaterFallback(true);
+        }
+      }, 120);
+    } catch {
+      setIsTheaterFallback(true);
     }
   };
 
@@ -136,49 +179,68 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
     );
   }
 
-  return (
+  const videoHeightClass = isExpanded
+    ? "max-h-[calc(100vh-48px)] w-full h-full"
+    : compact
+    ? "max-h-[260px] w-full"
+    : "max-h-[470px] w-full";
+
+  const playerContent = (
     <div
       ref={containerRef}
-      className="academic-card rounded-lg p-3 flex flex-col gap-3 bg-[#091122]"
+      className={
+        isExpanded
+          ? "fixed inset-0 z-[9999] w-screen h-screen bg-black flex flex-col justify-between overflow-hidden"
+          : "academic-card rounded-lg overflow-hidden flex flex-col bg-[#091122]"
+      }
       onKeyDown={(e) => e.stopPropagation()}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div className="relative rounded-md overflow-hidden bg-black border border-slate-800">
-          <div className="absolute top-2 left-2 z-10 px-2.5 py-0.5 rounded bg-slate-950/80 border border-rose-500/40 text-rose-300 text-xs font-medium tracking-wide">
-            {leftLabel}
+      {/* Side-by-Side Gapless Video Container (Centered in Fullscreen) */}
+      <div
+        className={
+          isExpanded
+            ? "flex-1 min-h-0 w-full flex items-center justify-center bg-black"
+            : "w-full bg-black"
+        }
+      >
+        <div className="grid grid-cols-2 gap-0 w-full items-center justify-center">
+          <div className="relative bg-black overflow-hidden">
+            <div className="absolute top-2 left-2 z-10 px-2.5 py-0.5 rounded bg-slate-950/80 border border-rose-500/40 text-rose-300 text-xs font-medium tracking-wide pointer-events-none">
+              {leftLabel}
+            </div>
+            <video
+              ref={leftRef}
+              src={leftSrc}
+              muted
+              playsInline
+              preload="auto"
+              onTimeUpdate={handleTimeUpdate}
+              onLoadedMetadata={handleLoadedMetadata}
+              onEnded={handleEnded}
+              onClick={togglePlay}
+              className={`${videoHeightClass} object-contain cursor-pointer bg-black block`}
+            />
           </div>
-          <video
-            ref={leftRef}
-            src={leftSrc}
-            muted
-            playsInline
-            preload="auto"
-            onTimeUpdate={handleTimeUpdate}
-            onLoadedMetadata={handleLoadedMetadata}
-            onEnded={handleEnded}
-            onClick={togglePlay}
-            className={`w-full ${compact ? "max-h-[250px]" : "max-h-[410px]"} object-contain cursor-pointer bg-black`}
-          />
-        </div>
 
-        <div className="relative rounded-md overflow-hidden bg-black border border-sky-500/30">
-          <div className="absolute top-2 left-2 z-10 px-2.5 py-0.5 rounded bg-slate-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-medium tracking-wide">
-            {rightLabel}
+          <div className="relative bg-black overflow-hidden border-l border-slate-800/80">
+            <div className="absolute top-2 left-2 z-10 px-2.5 py-0.5 rounded bg-slate-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-medium tracking-wide pointer-events-none">
+              {rightLabel}
+            </div>
+            <video
+              ref={rightRef}
+              src={rightSrc}
+              muted
+              playsInline
+              preload="auto"
+              onClick={togglePlay}
+              className={`${videoHeightClass} object-contain cursor-pointer bg-black block`}
+            />
           </div>
-          <video
-            ref={rightRef}
-            src={rightSrc}
-            muted
-            playsInline
-            preload="auto"
-            onClick={togglePlay}
-            className={`w-full ${compact ? "max-h-[250px]" : "max-h-[410px]"} object-contain cursor-pointer bg-black`}
-          />
         </div>
       </div>
 
       {/* Synchronized Control Bar */}
-      <div className="flex flex-wrap items-center gap-3 px-2 py-1.5 rounded-md bg-slate-950/75 border border-slate-800/90">
+      <div className="shrink-0 flex flex-wrap items-center gap-3 px-3 py-1.5 bg-slate-950/95 border-t border-slate-800/90">
         <button
           type="button"
           onClick={togglePlay}
@@ -225,15 +287,23 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
           type="button"
           onClick={handleFullscreen}
           className="p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
-          title="Fullscreen comparison"
+          title={isExpanded ? "Exit fullscreen" : "Fullscreen videos"}
         >
-          <Maximize2 className="w-3.5 h-3.5" />
+          {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
         </button>
       </div>
 
-      {caption && (
-        <p className="text-xs text-slate-300/90 px-1 leading-relaxed">{caption}</p>
+      {!isExpanded && caption && (
+        <p className="text-xs text-slate-300/90 px-3 py-1.5 bg-slate-950/60 border-t border-slate-800/60 leading-relaxed">
+          {caption}
+        </p>
       )}
     </div>
   );
+
+  if (isTheaterFallback && typeof document !== "undefined") {
+    return createPortal(playerContent, document.body);
+  }
+
+  return playerContent;
 };
