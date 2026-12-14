@@ -16,38 +16,34 @@ import { presentationConfig } from "./presentation.config";
 
 import { Slide01Cover } from "./slides/Slide01Cover";
 import { Slide02Problem } from "./slides/Slide02Problem";
-import { Slide03Objectives } from "./slides/Slide03Objectives";
 import { Slide04Pipeline } from "./slides/Slide04Pipeline";
-import { Slide05FeatureDetection } from "./slides/Slide05FeatureDetection";
-import { Slide06OpticalFlow } from "./slides/Slide06OpticalFlow";
-import { Slide07MotionRansac } from "./slides/Slide07MotionRansac";
-import { Slide08TrajectorySmoothing } from "./slides/Slide08TrajectorySmoothing";
-import { Slide09WarpingCropping } from "./slides/Slide09WarpingCropping";
+import { SlideMethod1Tracking } from "./slides/SlideMethod1Tracking";
+import { SlideMethod2SmoothingWarping } from "./slides/SlideMethod2SmoothingWarping";
 import { Slide10Datasets } from "./slides/Slide10Datasets";
 import { Slide11InputVsOutput } from "./slides/Slide11InputVsOutput";
-import { Slide12SmoothingComparison } from "./slides/Slide12SmoothingComparison";
 import { Slide13QuantitativeEval } from "./slides/Slide13QuantitativeEval";
+import { SlideFairComparison } from "./slides/SlideFairComparison";
 import { Slide14Limitations } from "./slides/Slide14Limitations";
+import { Slide15ResourcesExperience } from "./slides/Slide15ResourcesExperience";
 import { Slide16Conclusion } from "./slides/Slide16Conclusion";
 import { Slide17References } from "./slides/Slide17References";
+import { Slide18ImplementationCodes } from "./slides/Slide18ImplementationCodes";
 
 const SLIDE_META = [
   { id: 1, title: "Title / Cover Page" },
-  { id: 2, title: "Problem Definition & Motivation" },
-  { id: 3, title: "Objectives & Proposed Approach" },
-  { id: 4, title: "Interactive Pipeline & Live Demo" },
-  { id: 5, title: "Feature Detection: Shi-Tomasi" },
-  { id: 6, title: "Feature Tracking: Lucas-Kanade" },
-  { id: 7, title: "Motion Estimation & RANSAC" },
-  { id: 8, title: "Camera Trajectory & Smoothing" },
-  { id: 9, title: "Motion Correction & Warping" },
-  { id: 10, title: "Datasets & Experimental Setup" },
-  { id: 11, title: "Results: Synchronized Input vs. Output" },
-  { id: 12, title: "Comparison of Smoothing Methods" },
-  { id: 13, title: "Quantitative Evaluation" },
-  { id: 14, title: "Challenging Cases & Limitations" },
-  { id: 15, title: "Conclusion & Future Improvements" },
-  { id: 16, title: "References & Bibliography" },
+  { id: 2, title: "Problem Statement & Importance" },
+  { id: 3, title: "Model Scheme & Live Interactive Pipeline" },
+  { id: 4, title: "Proposed Approach I: Tracking & RANSAC" },
+  { id: 5, title: "Proposed Approach II: Smoothing & Warping" },
+  { id: 6, title: "Datasets & Representative Images" },
+  { id: 7, title: "Visual Results: Input vs. Output" },
+  { id: 8, title: "Quantitative Evaluation" },
+  { id: 9, title: "Fair Comparison: Ours vs. DJI Osmo & Literature" },
+  { id: 10, title: "Challenging Cases & Limitations" },
+  { id: 11, title: "Computational Resources & Engineering Experience" },
+  { id: 12, title: "Conclusion & Future Improvements" },
+  { id: 13, title: "References & Bibliography" },
+  { id: 14, title: "Implementation Codes (Appendix / Q&A)" },
 ];
 
 export default function App() {
@@ -101,7 +97,7 @@ export default function App() {
     return () => document.removeEventListener("fullscreenchange", onFsChange);
   }, []);
 
-  // Keyboard shortcuts (safely ignored when interacting with inputs, sliders, videos, or buttons)
+  // Keyboard shortcuts (safely ignored when interacting with inputs, sliders, or videos)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -143,33 +139,29 @@ export default function App() {
       case 1:
         return <Slide02Problem manifest={manifest} />;
       case 2:
-        return <Slide03Objectives />;
-      case 3:
         return <Slide04Pipeline manifest={manifest} />;
+      case 3:
+        return <SlideMethod1Tracking manifest={manifest} />;
       case 4:
-        return <Slide05FeatureDetection manifest={manifest} />;
+        return <SlideMethod2SmoothingWarping manifest={manifest} />;
       case 5:
-        return <Slide06OpticalFlow manifest={manifest} />;
-      case 6:
-        return <Slide07MotionRansac manifest={manifest} />;
-      case 7:
-        return <Slide08TrajectorySmoothing manifest={manifest} />;
-      case 8:
-        return <Slide09WarpingCropping manifest={manifest} />;
-      case 9:
         return <Slide10Datasets manifest={manifest} />;
-      case 10:
+      case 6:
         return <Slide11InputVsOutput manifest={manifest} />;
-      case 11:
-        return <Slide12SmoothingComparison manifest={manifest} />;
-      case 12:
+      case 7:
         return <Slide13QuantitativeEval manifest={manifest} isLight={theme === "light"} />;
-      case 13:
+      case 8:
+        return <SlideFairComparison manifest={manifest} />;
+      case 9:
         return <Slide14Limitations manifest={manifest} />;
-      case 14:
+      case 10:
+        return <Slide15ResourcesExperience />;
+      case 11:
         return <Slide16Conclusion />;
-      case 15:
+      case 12:
         return <Slide17References />;
+      case 13:
+        return <Slide18ImplementationCodes manifest={manifest} />;
       default:
         return null;
     }
@@ -178,7 +170,11 @@ export default function App() {
   const progressPct = ((slideIdx + 1) / totalSlides) * 100;
 
   return (
-    <div className={`h-screen w-screen flex flex-col slide-surface overflow-hidden select-none ${theme === "light" ? "theme-light" : ""}`}>
+    <div
+      className={`h-screen w-screen flex flex-col slide-surface overflow-hidden select-none ${
+        theme === "light" ? "theme-light" : ""
+      }`}
+    >
       {/* Thin Top Progress Bar */}
       <div className="h-1 w-full bg-slate-900 shrink-0">
         <div
@@ -313,7 +309,7 @@ export default function App() {
             >
               <div className="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-100">Slide Overview</h2>
+                  <h2 className="text-sm font-semibold text-slate-100">Slide Overview (14 Slides • ~10–12 min)</h2>
                   <p className="text-xs text-slate-400">Jump directly to any presentation slide</p>
                 </div>
                 <button

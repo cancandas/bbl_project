@@ -61,6 +61,7 @@ def build_manifest() -> Dict[str, Any]:
                 "original": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp1_walking1_original.mp4"),
                 "gaussian": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp1_walking1_gaussian_w15.mp4"),
                 "moving_average": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp1_walking1_ma_w15.mp4"),
+                "reference": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp1_walking1_reference.mp4"),
             },
             "visualizations": {
                 "features": _url_if_exists("/media/visualizations/exp1_walking1", VIS_DIR / "exp1_walking1/01_feature_detection.png"),
@@ -88,6 +89,7 @@ def build_manifest() -> Dict[str, Any]:
                 "original": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp2_driving1_original.mp4"),
                 "gaussian": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp2_driving1_gaussian_w15.mp4"),
                 "moving_average": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp2_driving1_ma_w15.mp4"),
+                "reference": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp2_driving1_reference.mp4"),
             },
             "visualizations": {
                 "features": _url_if_exists("/media/visualizations/exp2_driving1", VIS_DIR / "exp2_driving1/01_feature_detection.png"),
@@ -114,6 +116,7 @@ def build_manifest() -> Dict[str, Any]:
                 "original": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp3_largeParallax1_original.mp4"),
                 "gaussian": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp3_largeParallax1_gaussian_w15.mp4"),
                 "moving_average": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp3_largeParallax1_ma_w15.mp4"),
+                "reference": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp3_largeParallax1_reference.mp4"),
             },
             "visualizations": {
                 "features": _url_if_exists("/media/visualizations/exp3_largeParallax1", VIS_DIR / "exp3_largeParallax1/01_feature_detection.png"),
@@ -164,9 +167,154 @@ def build_manifest() -> Dict[str, Any]:
         else None
     )
 
+    # Read streamlined core implementation source files for the final Implementation Codes slide
+    code_modules_spec = [
+        (
+            "feature_detector.py",
+            "src/feature_detector.py",
+            "Shi-Tomasi corner detection via cv2.goodFeaturesToTrack() with border ROI masking.",
+        ),
+        (
+            "optical_flow.py",
+            "src/optical_flow.py",
+            "3-level Pyramidal Lucas-Kanade optical flow tracking with bounds & jump filtering.",
+        ),
+        (
+            "motion_estimator.py",
+            "src/motion_estimator.py",
+            "RANSAC 4-DOF similarity estimation (estimateAffinePartial2D) decoupled about frame center.",
+        ),
+        (
+            "trajectory.py",
+            "src/trajectory.py",
+            "Cumulative trajectory accumulation, angle unwrapping, and residual correction calculation.",
+        ),
+        (
+            "smoothing.py",
+            "src/smoothing.py",
+            "Bias-free boundary-truncated symmetric Gaussian low-pass trajectory filter.",
+        ),
+        (
+            "stabilizer.py",
+            "src/stabilizer.py",
+            "End-to-end pipeline orchestration, cv2.warpAffine synthesis, and adaptive cropping (core view).",
+        ),
+    ]
+    implementation_codes = []
+    for filename, rel_path, summary in code_modules_spec:
+        fpath = PROJECT_ROOT / rel_path
+        if fpath.exists():
+            code_text = fpath.read_text(encoding="utf-8")
+            if filename == "smoothing.py":
+                # Present only the final selected Gaussian smoothing implementation
+                lines = code_text.splitlines()
+                header = [
+                    '"""Symmetric Gaussian trajectory smoothing filter (final selected method)."""',
+                    "",
+                    *lines[2:10],
+                    "",
+                ]
+                gauss_1d = lines[32:56]
+                gauss_traj = lines[72:85]
+                code_text = "\n".join([*header, "", *gauss_1d, "", "", *gauss_traj]) + "\n"
+            elif filename == "stabilizer.py":
+                # Concise core pipeline view (omitting timing profilers & visualization diagnostics)
+                code_text = '''"""End-to-end classical CV video stabilization pipeline (core logic)."""
+
+from __future__ import annotations
+
+from typing import List, Tuple
+
+import cv2
+import numpy as np
+
+from .feature_detector import FeatureDetectorConfig, detect_features
+from .motion_estimator import MotionEstimatorConfig, build_centered_similarity_matrix, estimate_motion
+from .optical_flow import OpticalFlowConfig, track_features
+from .smoothing import smooth_gaussian
+from .trajectory import MotionCorrection, accumulate_trajectory, compute_correction
+from .video_reader import read_video
+
+
+def compute_adaptive_crop_box(
+    width: int, height: int, correction: MotionCorrection, max_crop_ratio: float = 0.12
+) -> Tuple[int, int, int, int]:
+    """Compute the largest centered aspect-ratio-preserving crop box without black borders."""
+    max_margin = 0.0
+    for dx, dy, da, s in zip(correction.dx, correction.dy, correction.da, correction.scale):
+        frac_x, frac_y = abs(float(dx)) / width, abs(float(dy)) / height
+        rot_x = (abs(np.sin(da)) * (height / 2.0) + (1.0 - np.cos(da)) * (width / 2.0)) / width
+        rot_y = (abs(np.sin(da)) * (width / 2.0) + (1.0 - np.cos(da)) * (height / 2.0)) / height
+        scale_in = max(0.0, (1.0 - float(s)) * 0.5)
+        max_margin = max(max_margin, frac_x + rot_x + scale_in, frac_y + rot_y + scale_in)
+
+    clamped = min(max_margin + (0.005 if max_margin > 0.0 else 0.0), max_crop_ratio)
+    mx, my = int(np.ceil(clamped * width)), int(np.ceil(clamped * height))
+    x1, y1 = min(mx, width // 4), min(my, height // 4)
+    return (x1, y1, max(width - x1, x1 + 2), max(height - y1, y1 + 2))
+
+
+def stabilize_video(
+    video_path: str, window_size: int = 15, max_crop_ratio: float = 0.12
+) -> List[np.ndarray]:
+    """Run the full 4-DOF classical stabilization pipeline on an input video."""
+    feat_cfg, flow_cfg, mot_cfg = FeatureDetectorConfig(), OpticalFlowConfig(), MotionEstimatorConfig()
+    color_frames, gray_frames, meta = read_video(video_path)
+    h, w = meta.height, meta.width
+    cx, cy = w / 2.0, h / 2.0
+
+    # Steps 2-4: Shi-Tomasi detection -> PyrLK tracking -> RANSAC 4-DOF estimation
+    estimates = []
+    active_pts = detect_features(gray_frames[0], feat_cfg)
+    for t in range(len(gray_frames) - 1):
+        if len(active_pts) < flow_cfg.min_features or (t > 0 and t % flow_cfg.redetect_interval == 0):
+            active_pts = detect_features(gray_frames[t], feat_cfg)
+
+        track = track_features(gray_frames[t], gray_frames[t + 1], active_pts, flow_cfg)
+        if len(track.prev_pts) < mot_cfg.min_inliers:
+            active_pts = detect_features(gray_frames[t], feat_cfg)
+            track = track_features(gray_frames[t], gray_frames[t + 1], active_pts, flow_cfg)
+
+        est = estimate_motion(track.prev_pts, track.curr_pts, gray_frames[0].shape[:2], mot_cfg)
+        estimates.append(est)
+        active_pts = (
+            track.curr_pts[est.inlier_mask].reshape(-1, 1, 2)
+            if (est.valid and np.any(est.inlier_mask))
+            else track.curr_pts.reshape(-1, 1, 2)
+        )
+
+    # Steps 5-6: Cumulative trajectory -> Symmetric Gaussian smoothing -> Residual correction
+    raw_traj = accumulate_trajectory(estimates)
+    smooth_traj = smooth_gaussian(raw_traj, window_size=window_size)
+    correction = compute_correction(raw_traj, smooth_traj, include_scale=False)
+
+    # Steps 7-8: Centered affine warping -> Adaptive border cropping & resize
+    x1, y1, x2, y2 = compute_adaptive_crop_box(w, h, correction, max_crop_ratio)
+    stabilized = []
+    for i, frame in enumerate(color_frames):
+        mat = build_centered_similarity_matrix(
+            float(correction.dx[i]), float(correction.dy[i]),
+            float(correction.da[i]), float(correction.scale[i]), cx, cy,
+        )
+        warped = cv2.warpAffine(frame, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        out = cv2.resize(warped[y1:y2, x1:x2], (w, h), interpolation=cv2.INTER_LINEAR)
+        stabilized.append(out)
+    return stabilized
+'''
+            implementation_codes.append(
+                {
+                    "filename": filename,
+                    "path": rel_path,
+                    "summary": summary,
+                    "code": code_text,
+                }
+            )
+
     return {
         "experiments": experiments,
+        "fair_comparison": _read_csv_records(METRICS_DIR / "fair_comparison_vs_reference.csv"),
         "default_pipeline_demo": default_pipeline_demo,
+        "implementation_codes": implementation_codes,
         "extras": {
             "slide05_grayscale_vs_corners": _url_if_exists(
                 "/media/visualizations/presentation_extras",

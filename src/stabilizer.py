@@ -77,20 +77,8 @@ def _compute_adaptive_crop_box(
     correction: MotionCorrection,
     max_crop_ratio: float,
 ) -> Tuple[int, int, int, int]:
-    """Compute the largest centered aspect-ratio-preserving crop box without black borders.
-
-    Projects the inverse warp onto the 4 frame corners for every frame to find
-    the worst-case inward border intrusion, then enforces aspect ratio and caps
-    at ``max_crop_ratio`` per side.
-    """
-    cx, cy = width / 2.0, height / 2.0
+    """Compute the largest centered aspect-ratio-preserving crop box without black borders."""
     max_margin_frac = 0.0
-
-    # Sample boundary points of a unit mask warped by each frame's correction
-    corners = np.array(
-        [[0.0, 0.0], [width - 1.0, 0.0], [width - 1.0, height - 1.0], [0.0, height - 1.0]],
-        dtype=np.float64,
-    )
 
     for i in range(len(correction.dx)):
         dx = float(correction.dx[i])

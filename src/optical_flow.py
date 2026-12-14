@@ -17,8 +17,6 @@ class OpticalFlowConfig:
     max_level: int = 3
     max_iter: int = 30
     epsilon: float = 0.01
-    fb_check: bool = True
-    fb_threshold: float = 1.5
     max_displacement_ratio: float = 0.20
     min_features: int = 80
     redetect_interval: int = 5
@@ -30,7 +28,6 @@ class TrackResult:
 
     prev_pts: np.ndarray  # shape (M, 2), float32
     curr_pts: np.ndarray  # shape (M, 2), float32
-    fb_errors: np.ndarray  # shape (M,), float32
     raw_count: int
 
 
@@ -42,13 +39,13 @@ def track_features(
 ) -> TrackResult:
     """Track corner points from ``prev_gray`` to ``curr_gray`` via PyrLK.
 
-    Applies forward tracking, optional forward-backward consistency check,
-    image-bounds validation, and maximum displacement rejection.
+    Filters out failed tracks, out-of-bounds points, and implausibly large
+    displacements; remaining outliers are rejected downstream by RANSAC.
     """
     cfg = config or OpticalFlowConfig()
     if prev_pts is None or len(prev_pts) == 0:
         empty = np.empty((0, 2), dtype=np.float32)
-        return TrackResult(empty, empty, np.empty((0,), dtype=np.float32), 0)
+        return TrackResult(empty, empty, 0)
 
     pts_in = prev_pts.reshape(-1, 1, 2).astype(np.float32)
     raw_count = len(pts_in)
@@ -58,23 +55,23 @@ def track_features(
         cfg.max_iter,
         cfg.epsilon,
     )
-    lk_params = dict(
+    curr_pts, status, _ = cv2.calcOpticalFlowPyrLK(
+        prev_gray,
+        curr_gray,
+        pts_in,
+        None,
         winSize=cfg.win_size,
         maxLevel=cfg.max_level,
         criteria=criteria,
     )
-
-    curr_pts, status_fwd, _ = cv2.calcOpticalFlowPyrLK(
-        prev_gray, curr_gray, pts_in, None, **lk_params
-    )
-    if curr_pts is None or status_fwd is None:
+    if curr_pts is None or status is None:
         empty = np.empty((0, 2), dtype=np.float32)
-        return TrackResult(empty, empty, np.empty((0,), dtype=np.float32), raw_count)
+        return TrackResult(empty, empty, raw_count)
 
-    valid = status_fwd.reshape(-1) == 1
+    valid = status.reshape(-1) == 1
     h, w = curr_gray.shape[:2]
-    curr_xy = curr_pts.reshape(-1, 2)
     prev_xy = pts_in.reshape(-1, 2)
+    curr_xy = curr_pts.reshape(-1, 2)
 
     in_bounds = (
         (curr_xy[:, 0] >= 0)
@@ -82,26 +79,12 @@ def track_features(
         & (curr_xy[:, 1] >= 0)
         & (curr_xy[:, 1] < h)
     )
-    valid &= in_bounds
-
-    # Reject implausibly large displacements relative to frame diagonal
     max_disp = cfg.max_displacement_ratio * float(np.hypot(w, h))
     disp = np.linalg.norm(curr_xy - prev_xy, axis=1)
-    valid &= disp <= max_disp
-
-    fb_errors = np.zeros(raw_count, dtype=np.float32)
-    if cfg.fb_check and np.any(valid):
-        back_pts, status_bwd, _ = cv2.calcOpticalFlowPyrLK(
-            curr_gray, prev_gray, curr_pts, None, **lk_params
-        )
-        if back_pts is not None and status_bwd is not None:
-            back_xy = back_pts.reshape(-1, 2)
-            fb_errors = np.linalg.norm(prev_xy - back_xy, axis=1).astype(np.float32)
-            valid &= (status_bwd.reshape(-1) == 1) & (fb_errors <= cfg.fb_threshold)
+    valid &= in_bounds & (disp <= max_disp)
 
     return TrackResult(
         prev_pts=prev_xy[valid].astype(np.float32),
         curr_pts=curr_xy[valid].astype(np.float32),
-        fb_errors=fb_errors[valid].astype(np.float32),
         raw_count=raw_count,
     )

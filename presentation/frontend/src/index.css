@@ -72,6 +72,7 @@
 /* Typography & accent contrast adjustments for light surfaces */
 .theme-light .text-slate-50,
 .theme-light .text-slate-100,
+.theme-light .text-sky-100,
 .theme-light .text-white {
   color: #0f172a !important;
 }
@@ -153,6 +154,11 @@
 .theme-light .bg-sky-400,
 .theme-light .bg-emerald-500 {
   color: #ffffff !important;
+}
+
+/* Code viewer panel on Light theme */
+.theme-light .code-viewer-surface {
+  background-color: #f8fafc !important;
 }
 
 /* Keep video stage dark with crisp floating badges */

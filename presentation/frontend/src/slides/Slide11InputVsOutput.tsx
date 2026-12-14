@@ -16,7 +16,7 @@ export const Slide11InputVsOutput: React.FC<{ manifest: PresentationManifest }> 
 
   return (
     <SlideLayout
-      sectionLabel="10 / Visual Demonstration"
+      sectionLabel="07 / Visual Demonstration"
       title="Experimental Results: Synchronized Input vs. Output"
       subtitle="Frame-synchronized playback comparing actual shaky input sequences against classical stabilized outputs."
     >

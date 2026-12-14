@@ -52,7 +52,7 @@ const STAGES: PipelineStage[] = [
     short: "Pyramidal tracking",
     module: "src/optical_flow.py",
     detail:
-      "Tracks corners across consecutive frames with 3-level Pyramidal LK (21×21 window) + forward-backward consistency filtering (≤ 1.5 px).",
+      "Tracks corners across consecutive frames with 3-level Pyramidal LK (21×21 window), filtering out-of-bounds points and implausible jumps.",
   },
   {
     id: 5,
@@ -211,7 +211,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
       case 3:
         return st ? `${st.detected_count} Shi-Tomasi corners detected` : null;
       case 4:
-        return st ? `${st.tracked_count} PyrLK tracked correspondences (FB ≤ 1.5 px)` : null;
+        return st ? `${st.tracked_count} PyrLK tracked correspondences` : null;
       case 5:
         return st ? `${st.inlier_count} RANSAC inliers (${st.inlier_ratio_pct}%)` : null;
       case 6:

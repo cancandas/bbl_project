@@ -58,7 +58,7 @@ const DATASET_REFS = [
 export const Slide17References: React.FC = () => {
   return (
     <SlideLayout
-      sectionLabel="15 / Bibliography"
+      sectionLabel="13 / Bibliography"
       title="References and Dataset Citations"
       subtitle="Authoritative references for all classical computer vision algorithms and datasets actually used in this project."
     >

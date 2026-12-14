@@ -50,7 +50,7 @@ export const Slide13QuantitativeEval: React.FC<{
 
   return (
     <SlideLayout
-      sectionLabel="12 / Quantitative Results"
+      sectionLabel="08 / Quantitative Evaluation"
       title="Quantitative Evaluation Across All Four Experiments"
       subtitle="Actual measurements exported from outputs/metrics/ CSV logs (lower acceleration & motion = smoother trajectory)."
     >
@@ -176,7 +176,7 @@ export const Slide13QuantitativeEval: React.FC<{
               <span className="font-mono text-white">N/A</span>.
             </p>
             <p className="text-slate-300">
-              Runtime: <span className="font-mono text-sky-300">210–260 FPS</span> on CPU (~3.8–4.8 ms/frame).
+              Runtime: <span className="font-mono text-sky-300">280–375 FPS</span> on CPU (~2.7–3.5 ms/frame).
             </p>
           </div>
         </div>

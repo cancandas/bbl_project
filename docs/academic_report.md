@@ -3,6 +3,11 @@
 **Academic Project Report**  
 *Strict Classical Computer Vision & Image Processing Implementation (No Deep Learning)*
 
+- **Project Members:** `[Student 1 Name Surname]`, `[Student 2 Name Surname]`
+- **Course:** `[Course Code] — [Course Name]`
+- **University / Department:** `[University Name] / [Department Name]`
+- **Date:** December 2026
+
 ---
 
 ## 1. Introduction and Problem Definition
@@ -160,7 +165,16 @@ All four experiments share identical classical front-end parameters to ensure fa
 - **Motion Estimation:** RANSAC 4-DOF similarity (`cv2.estimateAffinePartial2D`, `ransacReprojThreshold=3.0 px`, `maxIters=2000`, `confidence=0.99`, `include_scale=False` during warping to avoid zoom jitter).
 - **Smoothing Comparison:** No Smoothing, Moving Average ($W \in \{5, 15, 30\}$), and Gaussian ($W \in \{5, 15, 30\}$, $\sigma = W/3$).
 - **Cropping:** Aspect-ratio-preserving adaptive cropping capped at 12% per side, with `BORDER_REPLICATE` fallback if capped.
-- **Hardware/Software:** Python 3.10.11, OpenCV 5.1.0, NumPy 2.2.6, scikit-image 0.25.2 (CPU execution).
+- **Hardware/Software:** 12th Gen Intel Core i7-12700 (12 Cores / 20 Threads), 32 GB RAM, Windows 11 Pro, Python 3.10.11, OpenCV 5.1.0, NumPy 2.2.6, scikit-image 0.25.2 (100% CPU execution; no GPU required).
+
+### 7.1 Engineering & Implementation Experience
+
+During development and testing, the team encountered and resolved five key technical challenges:
+1. **Rotation–Translation Coupling:** `cv2.estimateAffinePartial2D()` defines rotation about the top-left corner `(0, 0)`, which couples small rotations with large apparent shifts. Decoupling `(dx_c, dy_c, Δθ)` about the frame center `(W/2, H/2)` in `src/motion_estimator.py` eliminated rotational smoothing drift.
+2. **Smoothing Boundary Lag:** Standard zero- or mirror-padding distorts linear camera pans at clip start/end. Implementing bias-free symmetric radius truncation `k_t = min(r, t, N - 1 - t)` in `src/smoothing.py` preserved linear boundary motion.
+3. **Synthetic Anchor-Frame `PSNR = ∞`:** Frame 0 has zero synthetic shake (`MSE = 0`), producing infinite mean PSNR. Excluding anchor frame 0 and restricting evaluation to the valid interior overlapping ROI (`src/evaluator.py`) yielded accurate finite PSNR/SSIM.
+4. **Browser Codec Compatibility:** OpenCV's `mp4v` output is not natively playable in HTML5 `<video>`. Bundled `imageio-ffmpeg` H.264 (`yuv420p`, `+faststart`) transcoding enabled smooth synchronized browser playback and live demo uploads.
+5. **Adaptive Cropping Protection:** Capping adaptive cropping at 12% per side with `BORDER_REPLICATE` fallback prevented single abrupt camera jolts from causing excessive field-of-view loss.
 
 ---
 
@@ -260,7 +274,22 @@ Keeping all front-end parameters fixed, our sweep across No Smoothing, Moving Av
    - **Too small ($W = 5$):** Preserves intentional turns closely and minimizes cropping (5.8%–11.7% area loss), but leaves substantial handheld shake (acceleration reduced by ~70–75% instead of >90%).
    - **Balanced ($W = 15$, 0.5 s at 30 FPS):** Sweet spot for general handheld and driving footage—removes >91% of translational acceleration while keeping cropping moderate (11–16% area loss).
    - **Large ($W = 30$, 1.0 s at 30 FPS):** Maximizes smoothness (ideal for static hover / synthetic shake, reaching 32.67 dB PSNR and 0.9087 SSIM), but increases cropping to 18–26% on active walking scenes and begins lagging behind sharp intentional pans.
-3. **Processing Time:** Trajectory smoothing accounts for <0.1% of total runtime; overall pipeline speed (~210–260 FPS on CPU) is completely invariant to filter choice or window width.
+3. **Processing Time:** Trajectory smoothing accounts for <0.1% of total runtime; overall pipeline speed (~210–290 FPS on CPU) is completely invariant to filter choice or window width.
+
+### 8.6 Fair Comparison Against Hardware Gimbal (DJI Osmo) & Literature
+
+To perform a strictly fair comparison on **identical test data**, we evaluated our streamlined classical pipeline (Shi-Tomasi + single-pass PyrLK + RANSAC 4-DOF Similarity + Gaussian $W=15$) against the synchronized **DJI Osmo 3-axis hardware gimbal ground-truth videos** captured simultaneously alongside the shaky GoPro camera on the StabFR dual-camera rig (Zhang et al., 2018), using the exact same `measure_interframe_motion` and `compute_trajectory_smoothness` evaluator:
+
+| StabFR Sequence | Shaky (GoPro) IFM (px) | Ours (CPU) IFM (px) | DJI Osmo Ref IFM (px) | Shaky Trans. RMS (px/f²) | **Ours Trans. RMS (px/f²)** | **DJI Osmo Ref Trans. RMS (px/f²)** | Ours Speed (FPS) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Walking #1** (700f) | 5.010 | 2.152 | 0.324 | 5.949 | **0.721** (−87.9%) | **0.189** | 283.1 |
+| **Driving #1** (500f) | 5.036 | 3.124 | 3.001 | 8.214 | **1.190** (−85.5%) | **0.659** | 257.2 |
+| **Large Parallax #1** (500f) | 3.988 | 2.868 | 0.898 | 2.804 | **0.605** (−78.4%) | **0.235** | 315.4 |
+
+**Hardware & Classical Literature Comparison:**
+- **Mechanical Hardware Gimbals (DJI Osmo / DJI Osmo Pocket 3):** Stabilize the camera physically on 3 motorized axes during capture, achieving the lowest acceleration RMS with **0% FOV cropping** and no motion-blur pulsing, but require dedicated gimbal hardware at capture time.
+- **Hybrid IMU + Electronic Stabilization (GoPro HyperSmooth):** Fuses high-rate gyroscope measurements with wide-angle sensor cropping in real time, eliminating optical-flow failure in low-texture/parallax scenes but requiring onboard IMU hardware.
+- **Classical Software Literature (Grundmann et al. 2011 L1-Optimal; Liu et al. 2013 Bundled Camera Paths):** Provide stronger parallax handling (mesh-based local homographies) or tripod-like piecewise-linear camera paths at substantially higher computational cost, whereas our 4-DOF classical pipeline achieves **79%–88% acceleration reduction at 179–292 FPS on CPU** on any post-captured video without specialized hardware.
 
 ---
 

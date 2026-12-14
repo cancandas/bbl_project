@@ -13,21 +13,21 @@
   },
   "metrics": {
     "raw_smoothness_rms": 5.932,
-    "stabilized_smoothness_rms": 0.495,
+    "stabilized_smoothness_rms": 0.493,
     "smoothness_improvement_pct": 91.7,
     "crop_area_lost_pct": 16.37,
-    "processing_time_sec": 3.76,
-    "processing_fps": 186.1
+    "processing_time_sec": 2.56,
+    "processing_fps": 273.3
   },
   "stages": {
     "rep_frame_idx": 116,
-    "detected_count": 226,
-    "tracked_count": 225,
-    "inlier_count": 224,
-    "inlier_ratio_pct": 99.6,
-    "corr_dx_px": -4.93,
-    "corr_dy_px": 16.94,
-    "corr_da_deg": 0.129,
+    "detected_count": 212,
+    "tracked_count": 212,
+    "inlier_count": 204,
+    "inlier_ratio_pct": 96.2,
+    "corr_dx_px": -4.62,
+    "corr_dy_px": 17.26,
+    "corr_da_deg": 0.05,
     "crop_area_lost_pct": 16.37,
     "images": {
       "1": "/media/visualizations/presentation_extras/pipeline_stages/stage_01_input.jpg",

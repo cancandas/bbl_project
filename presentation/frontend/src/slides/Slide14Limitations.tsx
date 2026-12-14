@@ -28,7 +28,7 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
 
   return (
     <SlideLayout
-      sectionLabel="13 / Critical Analysis"
+      sectionLabel="10 / Critical Analysis"
       title="Challenging Cases and Limitations of Global 2D Stabilization"
       subtitle="Empirical failure-mode investigation on StabFR Large Parallax #1 and fundamental geometric constraints."
     >
@@ -56,7 +56,7 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
             <p className="text-sm text-slate-300 mt-1.5 leading-relaxed shrink-0">
               Near-range overhead lamps and foreground tables (red arrows) exhibit larger parallax
               displacement than the mid-ground cafeteria (green inliers). Stabilizing the background
-              leaves visible foreground wobble.
+              leaves visible foreground wobble because a single 2D matrix cannot model 3D depth.
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
               Real-Time / Streaming Deployment Constraints
             </div>
             <p>
-              Front-end (<span className="font-mono text-white">Shi-Tomasi + PyrLK + RANSAC</span>, ~210 FPS)
+              Front-end (<span className="font-mono text-white">Shi-Tomasi + PyrLK + RANSAC</span>, ~285 FPS)
               is frame-to-frame, but two post-processing stages rely on future frames:
             </p>
             <ul className="space-y-1 text-slate-300">

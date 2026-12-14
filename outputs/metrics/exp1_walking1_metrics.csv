@@ -1,8 +1,8 @@
 Experiment,Method,Window,InterFrame_Motion_Median_px,InterFrame_Motion_Mean_px,Traj_Smoothness_Trans_RMS_px,Traj_Smoothness_Rot_RMS_deg,Obs_Traj_Smoothness_Trans_RMS_px,PSNR_dB,SSIM,Cropping_Area_Lost_pct,Total_Time_sec,Time_per_Frame_ms,Processing_FPS,Mean_RANSAC_Inlier_Ratio_pct
-exp1_walking1,Original (No Smoothing),0,5.0085,5.0308,5.9317,0.1774,5.9591,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),0.0,0.0,0.0,N/A,96.54
-exp1_walking1,Moving Average (W=5),5,3.2124,3.3101,1.5842,0.0603,1.753,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),13.29,3.331,4.77,209.8,96.54
-exp1_walking1,Moving Average (W=15),15,1.9896,2.1341,0.6106,0.0213,0.83,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),19.01,3.299,4.72,211.9,96.54
-exp1_walking1,Moving Average (W=30),30,1.2602,1.4603,0.3673,0.0119,0.6841,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),26.35,3.331,4.77,209.8,96.54
-exp1_walking1,Gaussian (W=5),5,3.3517,3.442,1.5944,0.0727,1.7545,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),11.73,3.331,4.76,209.9,96.54
-exp1_walking1,Gaussian (W=15),15,2.1474,2.2837,0.4952,0.0147,0.715,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),16.37,3.328,4.76,210.0,96.54
-exp1_walking1,Gaussian (W=30),30,1.3682,1.5638,0.2926,0.0085,0.6083,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),23.46,3.31,4.74,211.2,96.54
+exp1_walking1,Original (No Smoothing),0,5.0096,5.0367,5.9323,0.1761,5.949,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),0.0,0.0,0.0,N/A,96.05
+exp1_walking1,Moving Average (W=5),5,3.2115,3.3082,1.5846,0.0602,1.7509,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),13.29,2.379,3.4,293.9,96.05
+exp1_walking1,Moving Average (W=15),15,1.996,2.1381,0.6088,0.0212,0.8413,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),18.64,2.379,3.4,293.8,96.05
+exp1_walking1,Moving Average (W=30),30,1.2644,1.472,0.3647,0.0117,0.6964,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),25.81,2.375,3.4,294.3,96.05
+exp1_walking1,Gaussian (W=5),5,3.3513,3.4332,1.5928,0.0723,1.7699,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),11.53,2.48,3.55,281.9,96.05
+exp1_walking1,Gaussian (W=15),15,2.1515,2.282,0.493,0.0146,0.721,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),16.37,2.476,3.54,282.3,96.05
+exp1_walking1,Gaussian (W=30),30,1.3723,1.5662,0.2894,0.0083,0.6351,N/A (no pixel-aligned ref),N/A (no pixel-aligned ref),23.1,2.565,3.67,272.5,96.05

@@ -30,7 +30,7 @@ def run_experiment_1(
         window_sizes=(5, 15, 30),
         primary_window=15,
         max_frames=max_frames,
-        include_harris_comparison=True,
+        include_harris_comparison=False,
     )
     print(df[["Method", "InterFrame_Motion_Median_px", "Traj_Smoothness_Trans_RMS_px", "Cropping_Area_Lost_pct", "Total_Time_sec"]].to_string(index=False))
     return df

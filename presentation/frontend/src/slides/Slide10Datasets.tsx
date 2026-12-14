@@ -6,7 +6,7 @@ import { PresentationManifest } from "../types";
 export const Slide10Datasets: React.FC<{ manifest: PresentationManifest }> = ({ manifest }) => {
   return (
     <SlideLayout
-      sectionLabel="09 / Experimental Setup"
+      sectionLabel="06 / Datasets & Setup"
       title="Datasets and Experimental Configuration"
       subtitle="Only datasets and sequences actually executed and measured in the completed project are listed below."
     >
@@ -85,7 +85,7 @@ export const Slide10Datasets: React.FC<{ manifest: PresentationManifest }> = ({ 
               Controlled Front-End Settings
             </div>
             <div>• Shi-Tomasi: <span className="font-mono text-white">300 pts, q=0.01, d=20px</span></div>
-            <div>• PyrLK Flow: <span className="font-mono text-white">3 levels, 21×21, FB ≤ 1.5px</span></div>
+            <div>• PyrLK Flow: <span className="font-mono text-white">3 levels, 21×21 window</span></div>
             <div>• RANSAC: <span className="font-mono text-white">4-DOF similarity, ε=3.0px, 99%</span></div>
             <div>• Software: <span className="font-mono text-white">Python 3.10, OpenCV 5.1, CPU</span></div>
           </div>

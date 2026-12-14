@@ -5,7 +5,7 @@ import { SlideLayout } from "../components/SlideLayout";
 export const Slide16Conclusion: React.FC = () => {
   return (
     <SlideLayout
-      sectionLabel="14 / Synthesis"
+      sectionLabel="12 / Synthesis"
       title="Conclusion and Future Improvements"
       subtitle="Answering the research question with quantitative evidence and classical extensions."
     >
@@ -22,7 +22,7 @@ export const Slide16Conclusion: React.FC = () => {
               <span className="font-mono text-sky-300">0.03–0.04 px RMSE</span>, removes{" "}
               <span className="font-mono text-emerald-300">81%–97%</span> of unwanted translational
               acceleration, boosts synthetic PSNR by <span className="font-mono text-emerald-300">+9.74 dB</span>,
-              and executes at <span className="font-mono text-sky-300">&gt;200 FPS</span> on CPU.
+              and executes at <span className="font-mono text-sky-300">~285 FPS</span> on CPU.
             </p>
           </div>
 
@@ -39,7 +39,7 @@ export const Slide16Conclusion: React.FC = () => {
               </li>
               <li>
                 • <span className="text-white font-semibold">Intentional Motion Preserved:</span>{" "}
-                On Driving #1, road vibration fell 96.7% while preserving &gt;800 px of forward turning motion.
+                On Driving #1, road vibration fell 96.6% while preserving &gt;800 px of forward turning motion.
               </li>
               <li>
                 • <span className="text-white font-semibold">Primary Limitation:</span>{" "}

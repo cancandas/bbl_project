@@ -54,6 +54,7 @@ export interface ExperimentData {
     original: string | null;
     gaussian: string | null;
     moving_average: string | null;
+    reference?: string | null;
   };
   visualizations: Record<string, string | null>;
   thumbnail: string | null;
@@ -75,9 +76,34 @@ export interface StageOutputsPayload {
   images: Record<string, string>;
 }
 
+export interface ImplementationCodeFile {
+  filename: string;
+  path: string;
+  summary: string;
+  code: string;
+}
+
+export interface FairComparisonRow {
+  Experiment: string;
+  Sequence: string;
+  Orig_IFM_px: number;
+  Ours_IFM_px: number;
+  DJI_Osmo_Ref_IFM_px: number;
+  Orig_Smooth_Trans_RMS: number;
+  Ours_Smooth_Trans_RMS: number;
+  DJI_Osmo_Ref_Smooth_Trans_RMS: number;
+  Orig_Smooth_Rot_RMS: number;
+  Ours_Smooth_Rot_RMS: number;
+  DJI_Osmo_Ref_Smooth_Rot_RMS: number;
+  Ours_Crop_Lost_pct: number;
+  Ours_FPS: number;
+}
+
 export interface PresentationManifest {
   experiments: ExperimentData[];
+  fair_comparison?: FairComparisonRow[];
   default_pipeline_demo?: LiveStabilizeResponse | null;
+  implementation_codes?: ImplementationCodeFile[];
   extras: {
     slide05_grayscale_vs_corners: string | null;
     slide09_warp_and_crop: string | null;
