@@ -3,6 +3,8 @@ import { Check, Code2, Copy } from "lucide-react";
 import { SlideLayout } from "../components/SlideLayout";
 import { PresentationManifest } from "../types";
 
+const TEAMMATE_FILES = new Set(["trajectory.py", "smoothing.py", "stabilizer.py"]);
+
 export const Slide18ImplementationCodes: React.FC<{ manifest: PresentationManifest }> = ({
   manifest,
 }) => {
@@ -11,6 +13,7 @@ export const Slide18ImplementationCodes: React.FC<{ manifest: PresentationManife
   const [copied, setCopied] = useState(false);
 
   const activeFile = files[selectedIdx] || null;
+  const activeIsTeammate = activeFile ? TEAMMATE_FILES.has(activeFile.filename) : false;
   const lines = activeFile ? activeFile.code.split("\n") : [];
 
   const handleCopy = async () => {
@@ -37,24 +40,43 @@ export const Slide18ImplementationCodes: React.FC<{ manifest: PresentationManife
         {/* Module Tab Strip */}
         <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex flex-wrap gap-1.5">
-            {files.map((f, idx) => (
-              <button
-                key={f.filename}
-                type="button"
-                onClick={() => {
-                  setSelectedIdx(idx);
-                  setCopied(false);
-                }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded font-mono text-xs transition-colors border ${
-                  idx === selectedIdx
-                    ? "bg-sky-500 border-sky-400 text-slate-950 font-semibold"
-                    : "bg-slate-800/90 border-slate-700 text-slate-300 hover:bg-slate-700"
-                }`}
-              >
-                <Code2 className="w-3.5 h-3.5" />
-                {f.filename}
-              </button>
-            ))}
+            {files.map((f, idx) => {
+              const isTeammate = TEAMMATE_FILES.has(f.filename);
+              const isSelected = idx === selectedIdx;
+              return (
+                <button
+                  key={f.filename}
+                  type="button"
+                  onClick={() => {
+                    setSelectedIdx(idx);
+                    setCopied(false);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded font-mono text-xs transition-colors border ${
+                    isSelected
+                      ? isTeammate
+                        ? "bg-amber-500 border-amber-400 text-slate-950 font-semibold"
+                        : "bg-sky-500 border-sky-400 text-slate-950 font-semibold"
+                      : isTeammate
+                      ? "bg-amber-500/15 border-amber-500/60 text-amber-200 hover:bg-amber-500/25"
+                      : "bg-slate-800/90 border-sky-500/40 text-slate-200 hover:bg-slate-700"
+                  }`}
+                >
+                  <Code2 className="w-3.5 h-3.5" />
+                  <span>{f.filename}</span>
+                  <span
+                    className={`rounded px-1.5 py-0.5 text-[9px] font-sans font-bold tracking-wide ${
+                      isSelected
+                        ? "bg-slate-950/20 text-slate-950"
+                        : isTeammate
+                        ? "bg-amber-500 text-slate-950"
+                        : "bg-sky-500 text-slate-950"
+                    }`}
+                  >
+                    {isTeammate ? "ARKADAŞIN" : "SEN"}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {activeFile && (
@@ -80,7 +102,16 @@ export const Slide18ImplementationCodes: React.FC<{ manifest: PresentationManife
         {activeFile ? (
           <div className="flex-1 min-h-0 academic-card rounded-lg overflow-hidden flex flex-col">
             <div className="px-4 py-2.5 bg-slate-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span
+                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wide ${
+                    activeIsTeammate
+                      ? "bg-amber-500 text-slate-950"
+                      : "bg-sky-500 text-slate-950"
+                  }`}
+                >
+                  {activeIsTeammate ? "ARKADAŞININ KODU" : "SENİN KODUN"}
+                </span>
                 <span className="font-mono text-xs font-semibold text-sky-400">
                   {activeFile.path}
                 </span>

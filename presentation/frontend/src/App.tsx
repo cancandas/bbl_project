@@ -29,19 +29,19 @@ import { Slide16Conclusion } from "./slides/Slide16Conclusion";
 import { Slide17References } from "./slides/Slide17References";
 import { Slide18ImplementationCodes } from "./slides/Slide18ImplementationCodes";
 
-const SLIDE_META = [
+const SLIDE_META: Array<{ id: number; title: string; teammate?: boolean }> = [
   { id: 1, title: "Title / Cover Page" },
   { id: 2, title: "Problem Statement & Importance" },
   { id: 3, title: "Model Scheme & Live Interactive Pipeline" },
   { id: 4, title: "Proposed Approach I: Tracking & RANSAC" },
-  { id: 5, title: "Proposed Approach II: Smoothing & Warping" },
-  { id: 6, title: "Datasets & Representative Images" },
-  { id: 7, title: "Visual Results: Input vs. Output" },
-  { id: 8, title: "Quantitative Evaluation" },
-  { id: 9, title: "Fair Comparison: Ours vs. DJI Osmo & Literature" },
+  { id: 5, title: "Proposed Approach II: Smoothing & Warping", teammate: true },
+  { id: 6, title: "Datasets & Representative Images", teammate: true },
+  { id: 7, title: "Visual Results: Input vs. Output", teammate: true },
+  { id: 8, title: "Quantitative Evaluation", teammate: true },
+  { id: 9, title: "Fair Comparison: Ours vs. DJI Osmo & Literature", teammate: true },
   { id: 10, title: "Challenging Cases & Limitations" },
   { id: 11, title: "Computational Resources & Engineering Experience" },
-  { id: 12, title: "Conclusion & Future Improvements" },
+  { id: 12, title: "Conclusion & Future Improvements", teammate: true },
   { id: 13, title: "References & Bibliography" },
   { id: 14, title: "Implementation Codes (Appendix / Q&A)" },
 ];
@@ -185,6 +185,12 @@ export default function App() {
 
       {/* Main Slide Stage */}
       <main className="flex-1 min-h-0 relative overflow-hidden">
+        {SLIDE_META[slideIdx].teammate && (
+          <div className="pointer-events-none absolute top-3 right-5 z-40 inline-flex items-center gap-1.5 rounded-full border border-amber-400/80 bg-amber-500/95 px-3 py-1 text-[11px] font-bold tracking-wide text-slate-950 shadow-lg">
+            <span className="h-2 w-2 rounded-full bg-slate-950" />
+            ARKADAŞININ KISMI
+          </div>
+        )}
         {loadError ? (
           <div className="h-full flex flex-col items-center justify-center p-8 text-center">
             <div className="text-rose-400 font-semibold text-lg mb-2">Backend Connection Error</div>
@@ -229,6 +235,11 @@ export default function App() {
           <span className="text-xs text-slate-400 truncate hidden md:inline">
             {presentationConfig.courseCode} &nbsp;•&nbsp; {SLIDE_META[slideIdx].title}
           </span>
+          {SLIDE_META[slideIdx].teammate && (
+            <span className="hidden sm:inline-flex items-center rounded border border-amber-400/60 bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-300 shrink-0">
+              ARKADAŞININ KISMI
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -332,11 +343,22 @@ export default function App() {
                     className={`text-left p-3 rounded-lg border transition-all ${
                       i === slideIdx
                         ? "bg-sky-500/15 border-sky-400 text-sky-100"
+                        : s.teammate
+                        ? theme === "light"
+                          ? "bg-amber-500/15 border-amber-500/70 hover:border-amber-600 text-amber-950"
+                          : "bg-amber-500/10 border-amber-500/50 hover:border-amber-400 text-amber-100"
                         : "bg-slate-900/70 border-slate-800 hover:border-slate-600 text-slate-300"
                     }`}
                   >
-                    <div className="font-mono text-[10px] text-sky-400 mb-0.5">
-                      SLIDE {String(s.id).padStart(2, "0")}
+                    <div className="flex items-center justify-between gap-2 mb-0.5">
+                      <div className="font-mono text-[10px] text-sky-400">
+                        SLIDE {String(s.id).padStart(2, "0")}
+                      </div>
+                      {s.teammate && (
+                        <span className="rounded bg-amber-500/90 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-slate-950">
+                          ARKADAŞININ KISMI
+                        </span>
+                      )}
                     </div>
                     <div className="text-xs font-medium">{s.title}</div>
                   </button>
