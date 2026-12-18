@@ -72,7 +72,7 @@ export const Slide18ImplementationCodes: React.FC<{ manifest: PresentationManife
                         : "bg-sky-500 text-slate-950"
                     }`}
                   >
-                    {isTeammate ? "ARKADAŞIN" : "SEN"}
+                    {isTeammate ? "Fatihcan Uslu" : "Can Candaş"}
                   </span>
                 </button>
               );
@@ -110,7 +110,7 @@ export const Slide18ImplementationCodes: React.FC<{ manifest: PresentationManife
                       : "bg-sky-500 text-slate-950"
                   }`}
                 >
-                  {activeIsTeammate ? "ARKADAŞININ KODU" : "SENİN KODUN"}
+                  {activeIsTeammate ? "Fatihcan Uslu" : "Can Candaş"}
                 </span>
                 <span className="font-mono text-xs font-semibold text-sky-400">
                   {activeFile.path}
