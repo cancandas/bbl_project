@@ -12,7 +12,7 @@ export const Slide01Cover: React.FC<{ isLight?: boolean }> = ({ isLight = false 
         <div className="flex items-center gap-2.5 text-sky-400">
           <GraduationCap className="w-5 h-5" />
           <span className="text-sm font-mono uppercase tracking-[0.18em]">
-            {presentationConfig.universityName} &nbsp;•&nbsp; {presentationConfig.departmentName}
+            {presentationConfig.universityName}
           </span>
         </div>
         <div className="text-sm font-mono text-slate-300">
