@@ -25,14 +25,7 @@ const EXPERIENCES = [
       "Excluded anchor frame 0 and evaluated PSNR/SSIM strictly on the valid overlapping interior region (12% margin) in src/evaluator.py.",
   },
   {
-    title: "4. HTML5 Browser Video Codec Compatibility",
-    problem:
-      "OpenCV's default mp4v codec is not natively playable in Chrome/Edge HTML5 <video> elements.",
-    solution:
-      "Integrated bundled imageio-ffmpeg H.264 (yuv420p, +faststart) transcoding for both pre-computed and live-uploaded videos.",
-  },
-  {
-    title: "5. Extreme Shake Cropping Protection",
+    title: "4. Extreme Shake Cropping Protection",
     problem:
       "Unconstrained adaptive cropping can discard >40% of image area due to a single abrupt camera jolt.",
     solution:

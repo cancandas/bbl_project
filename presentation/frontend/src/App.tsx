@@ -28,26 +28,21 @@ import { Slide16Conclusion } from "./slides/Slide16Conclusion";
 import { Slide17References } from "./slides/Slide17References";
 import { Slide18ImplementationCodes } from "./slides/Slide18ImplementationCodes";
 
-const SLIDE_META: Array<{ id: number; title: string; owner?: "can" | "fatihcan" }> = [
-  { id: 1, title: "Title / Cover Page", owner: "can" },
-  { id: 2, title: "Problem Statement & Importance", owner: "can" },
-  { id: 3, title: "Model Scheme & Live Interactive Pipeline", owner: "can" },
-  { id: 4, title: "Proposed Method – Stage 1: Tracking & RANSAC", owner: "can" },
-  { id: 5, title: "Proposed Method – Stage 2: Smoothing & Warping", owner: "fatihcan" },
-  { id: 6, title: "Datasets & Representative Images", owner: "fatihcan" },
-  { id: 7, title: "Fair Comparison: Input vs. Ours vs. Ground Truth", owner: "fatihcan" },
-  { id: 8, title: "NUS Benchmark: 144 Videos vs. Published Methods", owner: "fatihcan" },
-  { id: 9, title: "Challenging Cases & Limitations", owner: "can" },
-  { id: 10, title: "Computational Resources & Engineering Experience", owner: "can" },
-  { id: 11, title: "Conclusion & Future Improvements", owner: "fatihcan" },
+const SLIDE_META = [
+  { id: 1, title: "Title / Cover Page" },
+  { id: 2, title: "Problem Statement & Importance" },
+  { id: 3, title: "Model Scheme & Live Interactive Pipeline" },
+  { id: 4, title: "Proposed Method – Stage 1: Tracking & RANSAC" },
+  { id: 5, title: "Proposed Method – Stage 2: Smoothing & Warping" },
+  { id: 6, title: "Datasets & Representative Images" },
+  { id: 7, title: "Fair Comparison: Input vs. Ours vs. Ground Truth" },
+  { id: 8, title: "NUS Benchmark: 144 Videos vs. Published Methods" },
+  { id: 9, title: "Challenging Cases & Limitations" },
+  { id: 10, title: "Computational Resources & Engineering Experience" },
+  { id: 11, title: "Conclusion & Future Improvements" },
   { id: 12, title: "References & Bibliography" },
   { id: 13, title: "Implementation Codes (Appendix / Q&A)" },
 ];
-
-const OWNER_LABEL: Record<"can" | "fatihcan", string> = {
-  can: "Can Candaş",
-  fatihcan: "Fatihcan Uslu",
-};
 
 export default function App() {
   const [slideIdx, setSlideIdx] = useState(0);
@@ -186,18 +181,6 @@ export default function App() {
 
       {/* Main Slide Stage */}
       <main className="flex-1 min-h-0 relative overflow-hidden">
-        {SLIDE_META[slideIdx].owner && (
-          <div
-            className={`pointer-events-none absolute top-3 right-5 z-40 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wide shadow-lg ${
-              SLIDE_META[slideIdx].owner === "can"
-                ? "border-sky-300/80 bg-sky-500/95 text-slate-950"
-                : "border-amber-400/80 bg-amber-500/95 text-slate-950"
-            }`}
-          >
-            <span className="h-2 w-2 rounded-full bg-slate-950" />
-            {OWNER_LABEL[SLIDE_META[slideIdx].owner!]}
-          </div>
-        )}
         {loadError ? (
           <div className="h-full flex flex-col items-center justify-center p-8 text-center">
             <div className="text-rose-400 font-semibold text-lg mb-2">Backend Connection Error</div>
@@ -242,17 +225,6 @@ export default function App() {
           <span className="text-xs text-slate-400 truncate hidden md:inline">
             {presentationConfig.courseCode} &nbsp;•&nbsp; {SLIDE_META[slideIdx].title}
           </span>
-          {SLIDE_META[slideIdx].owner && (
-            <span
-              className={`hidden sm:inline-flex items-center rounded border px-2 py-0.5 text-[10px] font-semibold tracking-wide shrink-0 ${
-                SLIDE_META[slideIdx].owner === "can"
-                  ? "border-sky-400/60 bg-sky-500/20 text-sky-300"
-                  : "border-amber-400/60 bg-amber-500/20 text-amber-300"
-              }`}
-            >
-              {OWNER_LABEL[SLIDE_META[slideIdx].owner!]}
-            </span>
-          )}
         </div>
 
         <div className="flex items-center gap-2 justify-self-center">
@@ -356,30 +328,11 @@ export default function App() {
                     className={`text-left p-3 rounded-lg border transition-all ${
                       i === slideIdx
                         ? "bg-sky-500/15 border-sky-400 text-sky-100"
-                        : s.owner === "can"
-                        ? theme === "light"
-                          ? "bg-sky-500/10 border-sky-500/60 hover:border-sky-600 text-sky-950"
-                          : "bg-sky-500/10 border-sky-500/50 hover:border-sky-400 text-sky-100"
-                        : s.owner === "fatihcan"
-                        ? theme === "light"
-                          ? "bg-amber-500/15 border-amber-500/70 hover:border-amber-600 text-amber-950"
-                          : "bg-amber-500/10 border-amber-500/50 hover:border-amber-400 text-amber-100"
                         : "bg-slate-900/70 border-slate-800 hover:border-slate-600 text-slate-300"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 mb-0.5">
-                      <div className="font-mono text-[10px] text-sky-400">
-                        SLIDE {String(s.id).padStart(2, "0")}
-                      </div>
-                      {s.owner && (
-                        <span
-                          className={`rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-slate-950 ${
-                            s.owner === "can" ? "bg-sky-400" : "bg-amber-500/90"
-                          }`}
-                        >
-                          {OWNER_LABEL[s.owner]}
-                        </span>
-                      )}
+                    <div className="font-mono text-[10px] text-sky-400 mb-0.5">
+                      SLIDE {String(s.id).padStart(2, "0")}
                     </div>
                     <div className="text-xs font-medium">{s.title}</div>
                   </button>
