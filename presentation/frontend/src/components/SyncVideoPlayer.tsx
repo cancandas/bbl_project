@@ -5,6 +5,8 @@ import { Maximize2, Minimize2, Pause, Play, RotateCcw } from "lucide-react";
 interface SyncVideoPlayerProps {
   leftSrc: string | null;
   rightSrc: string | null;
+  midSrc?: string | null;
+  midLabel?: string;
   leftLabel?: string;
   rightLabel?: string;
   caption?: string;
@@ -21,6 +23,8 @@ function formatTime(sec: number): string {
 export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
   leftSrc,
   rightSrc,
+  midSrc = null,
+  midLabel = "Our Stabilized Output",
   leftLabel = "Original Shaky Video",
   rightLabel = "Stabilized Output Video",
   caption,
@@ -29,6 +33,8 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const leftRef = useRef<HTMLVideoElement>(null);
   const rightRef = useRef<HTMLVideoElement>(null);
+  const midRef = useRef<HTMLVideoElement>(null);
+  const hasMid = !!midSrc;
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -71,11 +77,17 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
       rightRef.current.currentTime = 0;
       rightRef.current.playbackRate = playbackRate;
     }
-  }, [leftSrc, rightSrc]);
+    if (midRef.current) {
+      midRef.current.pause();
+      midRef.current.currentTime = 0;
+      midRef.current.playbackRate = playbackRate;
+    }
+  }, [leftSrc, rightSrc, midSrc]);
 
   useEffect(() => {
     if (leftRef.current) leftRef.current.playbackRate = playbackRate;
     if (rightRef.current) rightRef.current.playbackRate = playbackRate;
+    if (midRef.current) midRef.current.playbackRate = playbackRate;
   }, [playbackRate]);
 
   const togglePlay = async () => {
@@ -83,14 +95,17 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
     const r = rightRef.current;
     if (!l || !r) return;
 
+    const m = midRef.current;
     if (isPlaying) {
       l.pause();
       r.pause();
+      m?.pause();
       setIsPlaying(false);
     } else {
       r.currentTime = l.currentTime;
+      if (m) m.currentTime = l.currentTime;
       try {
-        await Promise.all([l.play(), r.play()]);
+        await Promise.all([l.play(), r.play(), ...(m ? [m.play()] : [])]);
         setIsPlaying(true);
       } catch {
         setIsPlaying(false);
@@ -104,6 +119,7 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
     if (!l || !r) return;
     l.currentTime = 0;
     r.currentTime = 0;
+    if (midRef.current) midRef.current.currentTime = 0;
     setCurrentTime(0);
   };
 
@@ -113,6 +129,7 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
     const r = rightRef.current;
     if (l) l.currentTime = t;
     if (r) r.currentTime = t;
+    if (midRef.current) midRef.current.currentTime = t;
     setCurrentTime(t);
   };
 
@@ -123,6 +140,10 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
     setCurrentTime(l.currentTime);
     if (r && Math.abs(l.currentTime - r.currentTime) > 0.06) {
       r.currentTime = l.currentTime;
+    }
+    const m = midRef.current;
+    if (m && Math.abs(l.currentTime - m.currentTime) > 0.06) {
+      m.currentTime = l.currentTime;
     }
   };
 
@@ -136,6 +157,7 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
   const handleEnded = () => {
     if (leftRef.current) leftRef.current.pause();
     if (rightRef.current) rightRef.current.pause();
+    if (midRef.current) midRef.current.pause();
     setIsPlaying(false);
   };
 
@@ -203,7 +225,7 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
             : "video-stage-dark w-full bg-black"
         }
       >
-        <div className="grid grid-cols-2 gap-0 w-full items-center justify-center">
+        <div className={`grid ${hasMid ? "grid-cols-3" : "grid-cols-2"} gap-0 w-full items-center justify-center`}>
           <div className="relative bg-black overflow-hidden">
             <div className="absolute top-2 left-2 z-10 px-2.5 py-0.5 rounded bg-slate-950/80 border border-rose-500/40 text-rose-300 text-xs font-medium tracking-wide pointer-events-none">
               {leftLabel}
@@ -221,6 +243,23 @@ export const SyncVideoPlayer: React.FC<SyncVideoPlayerProps> = ({
               className={`${videoHeightClass} object-contain cursor-pointer bg-black block`}
             />
           </div>
+
+          {hasMid && (
+            <div className="relative bg-black overflow-hidden border-l border-slate-800/80">
+              <div className="absolute top-2 left-2 z-10 px-2.5 py-0.5 rounded bg-slate-950/80 border border-sky-500/40 text-sky-300 text-xs font-medium tracking-wide pointer-events-none">
+                {midLabel}
+              </div>
+              <video
+                ref={midRef}
+                src={midSrc as string}
+                muted
+                playsInline
+                preload="auto"
+                onClick={togglePlay}
+                className={`${videoHeightClass} object-contain cursor-pointer bg-black block`}
+              />
+            </div>
+          )}
 
           <div className="relative bg-black overflow-hidden border-l border-slate-800/80">
             <div className="absolute top-2 left-2 z-10 px-2.5 py-0.5 rounded bg-slate-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-medium tracking-wide pointer-events-none">

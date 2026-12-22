@@ -84,9 +84,32 @@ def main() -> None:
     p_stab.add_argument("--side-by-side", action="store_true")
     p_stab.add_argument("--plot-trajectory", action="store_true")
 
+    p_bench = sub.add_parser("benchmark", help="Run the NUS benchmark (Cropping/Distortion/Stability)")
+    p_bench.add_argument("--dataset-dir", default="data/nus", help="Folder with one sub-folder per category")
+    p_bench.add_argument("--out-dir", default="outputs/metrics/nus")
+    p_bench.add_argument("--method", choices=["moving_average", "gaussian"], default="gaussian")
+    p_bench.add_argument("--window", type=int, default=15)
+    p_bench.add_argument("--crop-mode", choices=["none", "fixed", "adaptive"], default="adaptive")
+    p_bench.add_argument("--exclude", nargs="*", default=[], help="Skip paths containing these substrings")
+    p_bench.add_argument("--limit", type=int, default=None, help="Only the first N videos (quick test)")
+    p_bench.add_argument("--workers", type=int, default=1, help="Parallel worker processes")
+    p_bench.add_argument("--external", nargs="*", default=[], metavar="NAME=DIR",
+                         help="Also score another method's released outputs (same relative paths)")
+
     args = parser.parse_args()
     if args.command == "stabilize":
         run_single_video(args)
+    elif args.command == "benchmark":
+        from experiments.benchmark_nus import run_nus_benchmark
+
+        cfg = StabilizerConfig(
+            smoothing_method=args.method, window_size=args.window, crop_mode=args.crop_mode
+        )
+        run_nus_benchmark(
+            dataset_dir=args.dataset_dir, out_dir=args.out_dir, config=cfg,
+            exclude=args.exclude, limit=args.limit, workers=args.workers,
+            external_methods=dict(e.split("=", 1) for e in args.external),
+        )
     else:
         only = getattr(args, "only", "all")
         if only == "1":

@@ -15,7 +15,7 @@ export const Slide10Datasets: React.FC<{ manifest: PresentationManifest }> = ({ 
         <div className="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
           {manifest.experiments.map((exp) => (
             <div key={exp.id} className="academic-card rounded-lg overflow-hidden flex flex-col">
-              <div className="h-40 bg-slate-950 relative overflow-hidden border-b border-slate-800 shrink-0">
+              <div className="h-20 bg-slate-950 relative overflow-hidden border-b border-slate-800 shrink-0">
                 {exp.thumbnail ? (
                   <img
                     src={exp.thumbnail}
@@ -35,17 +35,17 @@ export const Slide10Datasets: React.FC<{ manifest: PresentationManifest }> = ({ 
                 <div>
                   <div className="text-sm lg:text-base font-semibold text-slate-100">{exp.title}</div>
                   <div className="text-xs text-sky-400 font-mono mt-0.5">{exp.dataset}</div>
-                  <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                  <p className="text-xs lg:text-[13px] text-slate-300 mt-1.5 leading-snug">
                     {exp.description}
                   </p>
                 </div>
                 {exp.video_meta.available && (
-                  <div className="pt-2.5 border-t border-slate-800/80 font-mono text-xs text-slate-200 flex justify-between">
+                  <div className="pt-2 border-t border-slate-800/80 font-mono text-[11px] text-slate-200 flex justify-between gap-2 whitespace-nowrap">
                     <span>
                       {exp.video_meta.width}×{exp.video_meta.height}
                     </span>
-                    <span>{exp.video_meta.fps} FPS</span>
-                    <span>{exp.video_meta.frame_count}f ({exp.video_meta.duration_sec}s)</span>
+                    <span>{exp.video_meta.fps}fps</span>
+                    <span>{exp.video_meta.frame_count}f/{exp.video_meta.duration_sec}s</span>
                   </div>
                 )}
               </div>
@@ -63,7 +63,7 @@ export const Slide10Datasets: React.FC<{ manifest: PresentationManifest }> = ({ 
             <div className="text-sm text-slate-200 space-y-1.5 leading-relaxed">
               <div>
                 <span className="font-semibold text-white">1. Full-Reference Video Stabilization Dataset (StabFR, 2018):</span>{" "}
-                3 real-world sequences (Walking #1, Driving #1, Large Parallax #1; 1,700 total frames).{" "}
+                3 real sequences (Walking, Driving, Large Parallax; 1,700 frames).{" "}
                 <a
                   href="https://zhangleibit.github.io/download/stabfr/dataset.html"
                   target="_blank"
@@ -75,7 +75,19 @@ export const Slide10Datasets: React.FC<{ manifest: PresentationManifest }> = ({ 
               </div>
               <div>
                 <span className="font-semibold text-white">2. Deterministic Synthetic Benchmark (seed=42):</span>{" "}
-                240-frame border-free sequence with known ground-truth translation (±11 px) &amp; rotation (±1.6°) for exact motion accuracy, PSNR, and SSIM.
+                240 frames with known motion (±11 px, ±1.6°): exact accuracy, PSNR, SSIM.
+              </div>
+              <div>
+                <span className="font-semibold text-white">3. NUS Dataset (Liu et al., SIGGRAPH 2013):</span>{" "}
+                144 handheld videos in 6 categories. No ground truth, so we use reference-free metrics.{" "}
+                <a
+                  href="http://liushuaicheng.org/SIGGRAPH2013/database.html"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-sky-400 hover:underline"
+                >
+                  Dataset Page <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </div>

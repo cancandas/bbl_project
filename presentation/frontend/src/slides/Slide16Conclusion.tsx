@@ -5,7 +5,7 @@ import { SlideLayout } from "../components/SlideLayout";
 export const Slide16Conclusion: React.FC = () => {
   return (
     <SlideLayout
-      sectionLabel="12 / Synthesis"
+      sectionLabel="11 / Synthesis"
       title="Conclusion and Future Improvements"
       subtitle="Answering the research question with quantitative evidence and classical extensions."
     >
@@ -21,7 +21,7 @@ export const Slide16Conclusion: React.FC = () => {
               smoothing) accurately recovers camera motion to{" "}
               <span className="font-mono text-sky-300">0.03–0.04 px RMSE</span>, removes{" "}
               <span className="font-mono text-emerald-300">81%–97%</span> of unwanted translational
-              acceleration, boosts synthetic PSNR by <span className="font-mono text-emerald-300">+9.74 dB</span>,
+              acceleration, boosts synthetic PSNR by <span className="font-mono text-emerald-300">+4.22 dB</span>,
               and executes at <span className="font-mono text-sky-300">~285 FPS</span> on CPU.
             </p>
           </div>
@@ -35,7 +35,7 @@ export const Slide16Conclusion: React.FC = () => {
               <li>
                 • <span className="text-white font-semibold">Best Smoothing Method:</span>{" "}
                 Gaussian smoothing outperformed Moving Average across all 4 experiments—delivering
-                lower acceleration RMS and smaller cropping loss at W=15 (real scenes) and W=30 (synthetic).
+                lower acceleration RMS and smaller cropping loss at W=15 in every experiment.
               </li>
               <li>
                 • <span className="text-white font-semibold">Intentional Motion Preserved:</span>{" "}

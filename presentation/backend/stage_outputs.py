@@ -171,7 +171,7 @@ def generate_pipeline_stage_outputs(
     # Stage 8: Per-Frame Motion Correction
     _save_correction_plot(result, out_dir / "stage_08_correction.png")
 
-    # Stage 9: Affine Warping (render with explicit black borders + cyan crop box overlay)
+    # Stage 9: Affine Warping (explicit black borders, NO overlay)
     h, w = result.metadata.height, result.metadata.width
     mat = build_centered_similarity_matrix(
         dx=float(result.correction.dx[rep_idx]),
@@ -184,12 +184,14 @@ def generate_pipeline_stage_outputs(
     warped_black = cv2.warpAffine(
         orig_bgr, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT
     )
-    x1, y1, x2, y2 = result.crop_box
-    if (x1, y1, x2, y2) != (0, 0, w, h):
-        cv2.rectangle(warped_black, (x1, y1), (x2, y2), (56, 189, 248), 3)
-    _save_bgr_image(warped_black, out_dir / "stage_09_warped.jpg")
+    _save_bgr_image(warped_black, out_dir / "stage_09_warped_clean.jpg")
 
-    # Stage 10: Border Cropping (Final clean cropped & resized frame)
+    # Stage 10: Border Cropping — (a) same warped frame with the amber crop box, (b) result after crop + resize
+    x1, y1, x2, y2 = result.crop_box
+    boxed = warped_black.copy()
+    if (x1, y1, x2, y2) != (0, 0, w, h):
+        cv2.rectangle(boxed, (x1, y1), (x2, y2), (56, 189, 248), 3)  # BGR -> amber
+    _save_bgr_image(boxed, out_dir / "stage_10_crop_box.jpg")
     _save_bgr_image(result.stabilized_frames[rep_idx], out_dir / "stage_10_cropped.jpg")
 
     prefix = url_prefix.rstrip("/")
@@ -212,7 +214,8 @@ def generate_pipeline_stage_outputs(
             "6": f"{prefix}/stage_06_raw_trajectory.png",
             "7": f"{prefix}/stage_07_smoothed_trajectory.png",
             "8": f"{prefix}/stage_08_correction.png",
-            "9": f"{prefix}/stage_09_warped.jpg",
-            "10": f"{prefix}/stage_10_cropped.jpg",
+            "9": f"{prefix}/stage_09_warped_clean.jpg",
+            "10": f"{prefix}/stage_10_crop_box.jpg",
+            "10b": f"{prefix}/stage_10_cropped.jpg",
         },
     }

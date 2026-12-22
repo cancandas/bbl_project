@@ -18,7 +18,7 @@ export const SlideMethod1Tracking: React.FC<{ manifest: PresentationManifest }> 
 
   return (
     <SlideLayout
-      sectionLabel="04 / Proposed Approach I"
+      sectionLabel="04 / Proposed Method – Stage 1"
       title="Feature Detection, Optical Flow & RANSAC Motion Estimation"
       subtitle="Core front-end stages: Shi-Tomasi corners → Pyramidal Lucas-Kanade tracking → 4-DOF Similarity via RANSAC."
     >

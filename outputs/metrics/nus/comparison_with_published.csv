@@ -1,0 +1,10 @@
+method,type,cropping_ratio,distortion,stability,source
+"Bundled Camera Paths (Liu et al., 2013)",classical (mesh-based),0.84,0.93,0.89,"FuSta, ICCV 2021, Table 2 (arXiv:2102.06205)"
+L1Stabilizer (ref. [18] in FuSta),classical (L1-optimal paths),0.74,0.92,0.89,"FuSta, ICCV 2021, Table 2 (arXiv:2102.06205)"
+Adobe Premiere Pro 2020 Warp Stabilizer,commercial,0.74,0.82,0.87,"FuSta, ICCV 2021, Table 2 (arXiv:2102.06205)"
+Yu & Ramamoorthi (2020),deep learning,0.86,0.91,0.85,"FuSta, ICCV 2021, Table 2 (arXiv:2102.06205)"
+"StabNet (Wang et al., 2018)",deep learning (online),0.66,0.88,0.82,"FuSta, ICCV 2021, Table 2 (arXiv:2102.06205)"
+"DIFRINT (Choi & Kweon, 2020)",deep learning (full-frame),1.0,0.96,0.83,"FuSta, ICCV 2021, Table 2 (arXiv:2102.06205)"
+"FuSta (Liu et al., 2021)",deep learning (full-frame),1.0,0.96,0.85,"FuSta, ICCV 2021, Table 2 (arXiv:2102.06205)"
+Ours: Shi-Tomasi + PyrLK + RANSAC + Gaussian,classical (2D similarity),0.83,0.99,0.85,"this repo (143 videos, same metric protocol)"
+Unstabilized input (reference point),-,1.0,1.0,0.82,"this repo (143 videos, same metric protocol)"

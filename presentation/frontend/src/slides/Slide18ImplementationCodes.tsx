@@ -29,7 +29,7 @@ export const Slide18ImplementationCodes: React.FC<{ manifest: PresentationManife
 
   return (
     <SlideLayout
-      sectionLabel="14 / Appendix — Implementation Codes"
+      sectionLabel="13 / Appendix — Implementation Codes"
       title="Implementation Codes (Core Classical CV Modules)"
       subtitle="Live source code loaded directly from the project's src/ modules for technical review and Q&A."
     >

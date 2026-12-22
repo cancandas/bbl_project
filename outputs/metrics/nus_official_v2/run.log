@@ -1,0 +1,833 @@
+========================================================================
+NUS benchmark: 144 videos under data\nus_official\input | method: ours_gaussian_w15
+========================================================================
+144 videos to process (0 already done), workers=8
+[1/144] Crowd/1.avi
+    ours : C=0.909 D=0.995 S=0.680
+    input: S=0.511
+    bundled_official: C=0.850 D=0.936 S=0.726 (offset 1, 549/557 frames)
+[2/144] Crowd/11.avi
+    ours : C=0.922 D=0.998 S=0.820
+    input: S=0.799
+    bundled_official: C=0.886 D=0.926 S=0.920 (offset 0, 586/592 frames)
+[3/144] Crowd/15.avi
+    ours : C=0.928 D=0.999 S=0.767
+    input: S=0.754
+    bundled_official: C=0.867 D=0.911 S=0.904 (offset 0, 705/711 frames)
+[4/144] Crowd/10.avi
+    ours : C=0.903 D=0.994 S=0.853
+    input: S=0.870
+    bundled_official: C=0.785 D=0.933 S=0.868 (offset 0, 1119/1119 frames)
+[5/144] Crowd/13.avi
+    ours : C=0.881 D=0.978 S=0.834
+    input: S=0.788
+    bundled_official: C=0.880 D=0.880 S=0.857 (offset 0, 1402/1408 frames)
+[6/144] Crowd/12.avi
+    ours : C=0.875 D=0.996 S=0.710
+    input: S=0.629
+    bundled_official: C=0.866 D=0.906 S=0.723 (offset 0, 1209/1215 frames)
+[7/144] Crowd/17.avi
+    ours : C=0.931 D=0.995 S=0.692
+    input: S=0.692
+    bundled_official: C=0.866 D=0.918 S=0.858 (offset 0, 681/687 frames)
+[8/144] Crowd/16.avi
+    ours : C=0.894 D=0.994 S=0.711
+    input: S=0.695
+    bundled_official: C=0.867 D=0.885 S=0.775 (offset 0, 945/951 frames)
+[9/144] Crowd/21.avi
+    ours : C=0.944 D=0.998 S=0.896
+    input: S=0.896
+    bundled_official: C=0.875 D=0.931 S=0.898 (offset 0, 297/303 frames)
+[10/144] Crowd/0.avi
+    ours : C=0.939 D=0.999 S=0.971
+    input: S=0.968
+    bundled_official: C=0.854 D=0.883 S=0.982 (offset 0, 594/601 frames)
+[11/144] Crowd/19.avi
+    ours : C=0.909 D=0.996 S=0.934
+    input: S=0.929
+    bundled_official: C=0.879 D=0.901 S=0.933 (offset 0, 945/951 frames)
+[12/144] Crowd/22.avi
+    ours : C=0.884 D=0.997 S=0.903
+    input: S=0.878
+    bundled_official: C=0.878 D=0.914 S=0.976 (offset 0, 369/375 frames)
+[13/144] Crowd/18.avi
+    ours : C=0.884 D=0.997 S=0.692
+    input: S=0.780
+    bundled_official: C=0.852 D=0.900 S=0.753 (offset 0, 1449/1455 frames)
+[14/144] Crowd/14.avi
+    ours : C=0.866 D=0.983 S=0.927
+    input: S=0.868
+    bundled_official: C=0.872 D=0.902 S=0.870 (offset 0, 800/2870 frames)
+[15/144] Crowd/20.avi
+    ours : C=0.919 D=0.997 S=0.673
+    input: S=0.771
+    bundled_official: C=0.792 D=0.952 S=0.857 (offset 0, 998/999 frames)
+[16/144] Crowd/3.avi
+    ours : C=0.903 D=0.992 S=0.891
+    input: S=0.889
+    bundled_official: C=0.847 D=0.900 S=0.910 (offset 0, 974/975 frames)
+[17/144] Crowd/4.avi
+    ours : C=0.922 D=0.993 S=0.854
+    input: S=0.849
+    bundled_official: C=0.874 D=0.907 S=0.957 (offset 0, 537/543 frames)
+[18/144] Crowd/2.avi
+    ours : C=0.866 D=0.996 S=0.824
+    input: S=0.860
+    bundled_official: C=0.858 D=0.901 S=0.841 (offset 0, 1569/1575 frames)
+[19/144] Crowd/6.avi
+    ours : C=0.919 D=0.996 S=0.820
+    input: S=0.781
+    bundled_official: C=0.871 D=0.929 S=0.916 (offset 0, 705/711 frames)
+[20/144] Crowd/5.avi
+    ours : C=0.906 D=0.997 S=0.849
+    input: S=0.832
+    bundled_official: C=0.864 D=0.925 S=0.899 (offset 0, 753/759 frames)
+[21/144] Parallax/1.avi
+    ours : C=0.944 D=0.995 S=0.872
+    input: S=0.846
+    bundled_official: C=0.906 D=0.943 S=0.870 (offset 0, 401/402 frames)
+[22/144] Crowd/9.avi
+    ours : C=0.900 D=0.999 S=0.827
+    input: S=0.757
+    bundled_official: C=0.875 D=0.895 S=0.920 (offset 0, 801/807 frames)
+[23/144] Crowd/8.avi
+    ours : C=0.912 D=0.998 S=0.831
+    input: S=0.730
+    bundled_official: C=0.870 D=0.925 S=0.889 (offset 0, 897/903 frames)
+[24/144] Parallax/0.avi
+    ours : C=0.913 D=0.997 S=0.959
+    input: S=0.960
+    bundled_official: C=0.859 D=0.938 S=0.954 (offset 0, 771/772 frames)
+[25/144] Crowd/7.avi
+    ours : C=0.894 D=0.998 S=0.497
+    input: S=0.469
+    bundled_official: C=0.874 D=0.900 S=0.505 (offset 0, 1089/1095 frames)
+[26/144] Parallax/12.avi
+    ours : C=0.922 D=0.989 S=0.779
+    input: S=0.706
+    bundled_official: C=0.787 D=0.913 S=0.878 (offset 0, 469/470 frames)
+[27/144] Parallax/11.avi
+    ours : C=0.959 D=0.988 S=0.947
+    input: S=0.942
+    bundled_official: C=0.914 D=0.945 S=0.973 (offset 0, 901/902 frames)
+[28/144] Parallax/16.avi
+    ours : C=0.894 D=0.997 S=0.768
+    input: S=0.880
+    bundled_official: C=0.903 D=0.949 S=0.951 (offset 0, 323/324 frames)
+[29/144] Parallax/10.avi
+    ours : C=0.906 D=0.999 S=0.433
+    input: S=0.412
+    bundled_official: C=0.980 D=265083.372 S=0.418 (offset 0, 983/1335 frames)
+[30/144] Parallax/13.avi
+    ours : C=0.859 D=0.997 S=0.659
+    input: S=0.629
+    bundled_official: C=0.827 D=0.906 S=0.701 (offset 0, 685/691 frames)
+[31/144] Parallax/15.avi
+    ours : C=0.700 D=0.990 S=0.944
+    input: S=0.928
+    bundled_official: C=0.845 D=0.798 S=0.924 (offset 0, 946/952 frames)
+[32/144] Parallax/17.avi
+    ours : C=0.925 D=0.998 S=0.665
+    input: S=0.610
+    bundled_official: C=0.869 D=0.939 S=0.779 (offset 0, 514/520 frames)
+[33/144] Parallax/3.avi
+    ours : C=0.906 D=0.999 S=0.904
+    input: S=0.897
+    bundled_official: C=0.845 D=0.944 S=0.917 (offset 0, 140/140 frames)
+[34/144] Parallax/6.avi
+    ours : C=0.956 D=0.995 S=0.762
+    input: S=0.760
+    bundled_official: C=0.829 D=0.959 S=0.833 (offset 1, 249/250 frames)
+[35/144] Parallax/2.avi
+    ours : C=0.934 D=0.999 S=0.884
+    input: S=0.880
+    bundled_official: C=0.999 D=0.948 S=0.883 (offset 1, 168/170 frames)
+[36/144] Parallax/4.avi
+    ours : C=0.931 D=0.996 S=0.878
+    input: S=0.879
+    bundled_official: C=0.860 D=0.871 S=0.904 (offset 0, 524/525 frames)
+[37/144] Parallax/14.avi
+    ours : C=0.938 D=0.995 S=0.902
+    input: S=0.902
+    bundled_official: C=0.873 D=0.901 S=0.883 (offset 0, 1160/1166 frames)
+[38/144] Parallax/5.avi
+    ours : C=0.940 D=0.998 S=0.846
+    input: S=0.836
+    bundled_official: C=0.873 D=0.918 S=0.875 (offset 0, 375/381 frames)
+[mp3float @ 000001e50fcfe900] Header missing
+[mpeg4 @ 000001e464dfd540] slice end not reached but screenspace end (320561 left 029829, score= -327)
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (41266 left 07C018, score= -327)
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (34238 left 3D2DFC, score= -327)
+[mpeg4 @ 000001e464dfb400] Error at MB: 74
+[mpeg4 @ 000001e464dfb400] marker does not match f_code
+[mpeg4 @ 000001e464cfdb80] Error at MB: 65
+[mpeg4 @ 000001e464cfdb80] marker does not match f_code
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (45587 left 1F0F54, score= -327)
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (343761 left 03BBFB, score= -327)
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (61249 left 1F0360, score= -327)
+[mpeg4 @ 000001e464dfc2c0] slice end not reached but screenspace end (29299 left 0F8061, score= -327)
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (283622 left 01DDEF, score= -327)
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (19155 left 0A8053, score= -327)
+[mpeg4 @ 000001e464dfd900] slice end not reached but screenspace end (40169 left 486A84, score= -327)
+[mpeg4 @ 000001e464dfc680] slice end not reached but screenspace end (305335 left 0E56DE, score= -327)
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (59228 left 0A805F, score= -327)
+[mpeg4 @ 000001e464dfd540] slice end not reached but screenspace end (22114 left 0A8EF8, score= -327)
+[mpeg4 @ 000001e464dfdcc0] Error at MB: 370
+[mpeg4 @ 000001e464dfdcc0] marker does not match f_code
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (45884 left 4E181D, score= -327)
+[mpeg4 @ 000001e464dfb7c0] slice end not reached but screenspace end (365948 left 894130, score= -327)
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (71471 left 1F0170, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (28486 left 0A8059, score= -327)
+[mpeg4 @ 000001e464dfbb80] slice end not reached but screenspace end (354570 left BD04A6, score= -327)
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (21066 left 4B8900, score= -327)
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (44776 left 9F2C42, score= -327)
+[mpeg4 @ 000001e464dfc2c0] slice end not reached but screenspace end (392116 left DEC0A6, score= -327)
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (96026 left 441C81, score= -327)
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (37303 left 4E685C, score= -327)
+[mpeg4 @ 000001e464dfd900] slice end not reached but screenspace end (158863 left EF815C, score= -327)
+[mpeg4 @ 000001e464dfc680] slice end not reached but screenspace end (14079 left 503A02, score= -327)
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (148824 left DDAED7, score= -327)
+[mpeg4 @ 000001e464dfd540] slice end not reached but screenspace end (17805 left C44038, score= -327)
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (22465 left D20850, score= -327)
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (106796 left F7C29D, score= -327)
+[mpeg4 @ 000001e464dfb400] slice end not reached but screenspace end (15495 left 471E80, score= -327)
+[mpeg4 @ 000001e464dfb7c0] slice end not reached but screenspace end (16950 left 8F0044, score= -327)
+[mpeg4 @ 000001e464cfdb80] Error at MB: 457
+[mpeg4 @ 000001e464cfdb80] marker does not match f_code
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (19521 left 3876CF, score= -327)
+[mpeg4 @ 000001e464dfe040] Error at MB: 85
+[mpeg4 @ 000001e464dfe040] marker does not match f_code
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (18296 left 0C045E, score= -327)
+[mpeg4 @ 000001e464dfce00] Error at MB: 209
+[mpeg4 @ 000001e464dfce00] marker does not match f_code
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (22058 left 49A923, score= -327)
+[mpeg4 @ 000001e464dfc680] Error at MB: 121
+[mpeg4 @ 000001e464dfc680] marker does not match f_code
+[mpeg4 @ 000001e464dfd540] Error at MB: 734
+[mpeg4 @ 000001e464dfd540] marker does not match f_code
+[mpeg4 @ 000001e464dfb080] Error at MB: 82
+[mpeg4 @ 000001e464dfb080] marker does not match f_code
+[mpeg4 @ 000001e464dfb7c0] Error at MB: 41
+[mpeg4 @ 000001e464dfb7c0] marker does not match f_code
+[mpeg4 @ 000001e464cfc540] Error at MB: 41
+[mpeg4 @ 000001e464cfc540] marker does not match f_code
+[mpeg4 @ 000001e464dfe040] Error at MB: 41
+[mpeg4 @ 000001e464dfe040] marker does not match f_code
+[mpeg4 @ 000001e464dfc2c0] Error at MB: 41
+[mpeg4 @ 000001e464dfc2c0] marker does not match f_code
+[mpeg4 @ 000001e464dfe7c0] Error at MB: 41
+[mpeg4 @ 000001e464dfe7c0] marker does not match f_code
+[mpeg4 @ 000001e464dfc680] Error at MB: 41
+[mpeg4 @ 000001e464dfc680] marker does not match f_code
+[mpeg4 @ 000001e464dfd540] Error at MB: 82
+[mpeg4 @ 000001e464dfd540] marker does not match f_code
+[mpeg4 @ 000001e464dfb080] Error at MB: 492
+[mpeg4 @ 000001e464dfb080] marker does not match f_code
+[mpeg4 @ 000001e464dfb7c0] Error at MB: 54
+[mpeg4 @ 000001e464dfb7c0] marker does not match f_code
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (12659 left 4EA4D8, score= -327)
+[mpeg4 @ 000001e464dfbb80] Error at MB: 85
+[mpeg4 @ 000001e464dfbb80] marker does not match f_code
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (16434 left 458A28, score= -327)
+[mpeg4 @ 000001e464dfc2c0] Error at MB: 290
+[mpeg4 @ 000001e464dfc2c0] marker does not match f_code
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (9677 left 4A52E8, score= -327)
+[mpeg4 @ 000001e464dfd900] Error at MB: 455
+[mpeg4 @ 000001e464dfd900] marker does not match f_code
+[mpeg4 @ 000001e464dfc680] slice end not reached but screenspace end (30557 left 0FC042, score= -327)
+[mpeg4 @ 000001e464dfd540] Error at MB: 615
+[mpeg4 @ 000001e464dfd540] marker does not match f_code
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (22948 left 170D62, score= -327)
+[mpeg4 @ 000001e464dfb400] Error at MB: 107
+[mpeg4 @ 000001e464dfb400] marker does not match f_code
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (413988 left 036150, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (167200 left 0F8063, score= -327)
+[mpeg4 @ 000001e464dfbb80] Error at MB: 185
+[mpeg4 @ 000001e464dfbb80] marker does not match f_code
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (12591 left 1F008E, score= -327)
+[mpeg4 @ 000001e464dfc2c0] slice end not reached but screenspace end (165310 left 043F4F, score= -327)
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (17287 left 07C058, score= -327)
+[mpeg4 @ 000001e464dfe7c0] Error at MB: 105
+[mpeg4 @ 000001e464dfe7c0] marker does not match f_code
+[mpeg4 @ 000001e464dfc680] Error at MB: 121
+[mpeg4 @ 000001e464dfc680] marker does not match f_code
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (17329 left 5A1DD6, score= -327)
+[mpeg4 @ 000001e464dfdcc0] Error at MB: 121
+[mpeg4 @ 000001e464dfdcc0] marker does not match f_code
+[mpeg4 @ 000001e464dfb400] Error at MB: 97
+[mpeg4 @ 000001e464dfb400] marker does not match f_code
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (113384 left 29EC26, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (21594 left 06405C, score= -327)
+[mpeg4 @ 000001e464dfbb80] slice end not reached but screenspace end (97584 left 11EA15, score= -327)
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (17868 left 06401E, score= -327)
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (96313 left 4D1632, score= -327)
+[mpeg4 @ 000001e464dfc2c0] slice end not reached but screenspace end (17888 left 04405E, score= -327)
+[mpeg4 @ 000001e464dfce00] Error at MB: 169
+[mpeg4 @ 000001e464dfce00] marker does not match f_code
+[mpeg4 @ 000001e464dfd900] Error at MB: 89
+[mpeg4 @ 000001e464dfd900] marker does not match f_code
+[mpeg4 @ 000001e464dfca40] Error at MB: 111
+[mpeg4 @ 000001e464dfca40] marker does not match f_code
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (87231 left 4D061C, score= -327)
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (18648 left 12012C, score= -327)
+[mpeg4 @ 000001e464dfb400] Error at MB: 320
+[mpeg4 @ 000001e464dfb400] marker does not match f_code
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (88522 left 0DA742, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (18093 left 04407C, score= -327)
+[mpeg4 @ 000001e464dfbb80] Error at MB: 733
+[mpeg4 @ 000001e464dfbb80] marker does not match f_code
+[mpeg4 @ 000001e464dfbf40] Error at MB: 938
+[mpeg4 @ 000001e464dfbf40] marker does not match f_code
+[mpeg4 @ 000001e464dfce00] Error at MB: 366
+[mpeg4 @ 000001e464dfce00] marker does not match f_code
+[mpeg4 @ 000001e464dfd900] slice end not reached but screenspace end (110976 left 0C6DB6, score= -327)
+[mpeg4 @ 000001e464dfc680] slice end not reached but screenspace end (18429 left 4822E3, score= -327)
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (99131 left BEF895, score= -327)
+[mpeg4 @ 000001e464dfd540] slice end not reached but screenspace end (15391 left A81FC2, score= -327)
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (13384 left CDC307, score= -327)
+[mpeg4 @ 000001e464dfb080] Error at MB: 121
+[mpeg4 @ 000001e464dfb080] marker does not match f_code
+[mpeg4 @ 000001e464dfb400] slice end not reached but screenspace end (14345 left 120B87, score= -327)
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (100752 left EE13C0, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (12210 left 83E804, score= -327)
+[mpeg4 @ 000001e464dfbb80] slice end not reached but screenspace end (11247 left 8A801B, score= -327)
+[mpeg4 @ 000001e464dfe040] Error at MB: 80
+[mpeg4 @ 000001e464dfe040] marker does not match f_code
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (11763 left D254E9, score= -327)
+[mpeg4 @ 000001e464dfce00] Error at MB: 86
+[mpeg4 @ 000001e464dfce00] marker does not match f_code
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (10635 left 5DABA2, score= -327)
+[mpeg4 @ 000001e464dfc680] Error at MB: 285
+[mpeg4 @ 000001e464dfc680] marker does not match f_code
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (9552 left 5D5AAD, score= -327)
+[mpeg4 @ 000001e464dfdcc0] Error at MB: 118
+[mpeg4 @ 000001e464dfdcc0] marker does not match f_code
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (10351 left 14040B, score= -327)
+[mpeg4 @ 000001e464dfb7c0] slice end not reached but screenspace end (162614 left C4B656, score= -327)
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (14831 left FFA841, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (12366 left 483BD4, score= -327)
+[mpeg4 @ 000001e464dfbb80] slice end not reached but screenspace end (153038 left C10D6E, score= -327)
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (12386 left 0D003E, score= -327)
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (11907 left 0D0071, score= -327)
+[mpeg4 @ 000001e464dfc2c0] slice end not reached but screenspace end (178256 left 8942B2, score= -327)
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (15718 left 05402C, score= -327)
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (12310 left 054016, score= -327)
+[mpeg4 @ 000001e464dfd900] slice end not reached but screenspace end (125543 left 01DDEC, score= -327)
+[mpeg4 @ 000001e464dfc680] slice end not reached but screenspace end (15561 left 442A36, score= -327)
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (21232 left 441103, score= -327)
+[mpeg4 @ 000001e464dfd540] slice end not reached but screenspace end (132824 left 1181C5, score= -327)
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (17554 left 054018, score= -327)
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (18347 left 07A001, score= -327)
+[mpeg4 @ 000001e464dfb400] slice end not reached but screenspace end (126740 left 0A7B1C, score= -327)
+[mpeg4 @ 000001e464dfb7c0] slice end not reached but screenspace end (14423 left 4419FD, score= -327)
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (17237 left 442864, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (162572 left 19A8AA, score= -327)
+[mpeg4 @ 000001e464dfbb80] slice end not reached but screenspace end (17393 left 4431AE, score= -327)
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (20288 left 44140B, score= -327)
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (147664 left 053BBA, score= -327)
+[mpeg4 @ 000001e464dfc2c0] slice end not reached but screenspace end (15212 left 4421AE, score= -327)
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (20075 left 5050DC, score= -327)
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (293434 left 4E9BCB, score= -327)
+[mpeg4 @ 000001e464dfd900] slice end not reached but screenspace end (47940 left 060129, score= -327)
+[mpeg4 @ 000001e464dfc680] slice end not reached but screenspace end (15667 left 5114D7, score= -327)
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (194552 left 4D388A, score= -327)
+[mpeg4 @ 000001e464dfd540] slice end not reached but screenspace end (12619 left 516954, score= -327)
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (182025 left 4DD3A7, score= -327)
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (17692 left 4455CC, score= -327)
+[mpeg4 @ 000001e464dfb400] slice end not reached but screenspace end (57501 left 5060D0, score= -327)
+[mpeg4 @ 000001e464dfb7c0] slice end not reached but screenspace end (233533 left 4D606B, score= -327)
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (37266 left 44829A, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (16676 left 53080A, score= -327)
+[mpeg4 @ 000001e464dfbb80] Error at MB: 80
+[mpeg4 @ 000001e464dfbb80] marker does not match f_code
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (14671 left 5BA45D, score= -327)
+[mpeg4 @ 000001e464dfc2c0] slice end not reached but screenspace end (145130 left 03E9E3, score= -327)
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (14822 left 462D5C, score= -327)
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (43113 left 0F8041, score= -327)
+[mpeg4 @ 000001e464dfd900] slice end not reached but screenspace end (196156 left 01DDA6, score= -327)
+[mpeg4 @ 000001e464dfc680] slice end not reached but screenspace end (40785 left 0AC028, score= -327)
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (16988 left 0A0060, score= -327)
+[mpeg4 @ 000001e464dfd540] slice end not reached but screenspace end (165826 left 0C6DB7, score= -327)
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (26732 left 0A8060, score= -327)
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (18576 left 4A0846, score= -327)
+[mpeg4 @ 000001e464dfb400] Error at MB: 67
+[mpeg4 @ 000001e464dfb400] marker does not match f_code
+[mpeg4 @ 000001e464dfb7c0] slice end not reached but screenspace end (17046 left 549B5F, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (158787 left 128812, score= -327)
+[mpeg4 @ 000001e464dfbb80] slice end not reached but screenspace end (16109 left 442824, score= -327)
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (30004 left 054022, score= -327)
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (349556 left 045CC4, score= -327)
+[mpeg4 @ 000001e464dfc2c0] slice end not reached but screenspace end (64374 left 520484, sc[39/144] QuickRotation/1.avi
+    ours : C=0.938 D=0.995 S=0.915
+    input: S=0.902
+    bundled_official: C=0.756 D=0.915 S=0.937 (offset 2, 327/329 frames)
+[40/144] QuickRotation/10.avi
+    ours : C=0.872 D=0.992 S=0.681
+    input: S=0.825
+    bundled_official: C=0.858 D=0.907 S=0.822 (offset 0, 297/303 frames)
+[41/144] Parallax/7.avi
+    ours : C=0.916 D=0.998 S=0.875
+    input: S=0.855
+    bundled_official: C=0.846 D=0.936 S=0.920 (offset 0, 520/526 frames)
+[42/144] QuickRotation/0.avi
+    ours : C=0.925 D=0.990 S=0.939
+    input: S=0.942
+    bundled_official: C=0.778 D=0.927 S=0.946 (offset 1, 542/545 frames)
+[43/144] QuickRotation/12.avi
+    ours : C=0.925 D=0.996 S=0.934
+    input: S=0.940
+    bundled_official: C=0.888 D=0.903 S=0.934 (offset 1, 417/425 frames)
+[44/144] Parallax/9.avi
+    ours : C=0.894 D=0.999 S=0.816
+    input: S=0.789
+    bundled_official: C=0.838 D=0.938 S=0.842 (offset 0, 638/639 frames)
+[45/144] QuickRotation/11.avi
+    ours : C=0.937 D=0.997 S=0.982
+    input: S=0.981
+    bundled_official: C=0.831 D=0.945 S=0.989 (offset 1, 489/497 frames)
+[46/144] Parallax/8.avi
+    ours : C=0.906 D=0.984 S=0.887
+    input: S=0.870
+    bundled_official: C=0.834 D=0.866 S=0.901 (offset 0, 668/674 frames)
+[47/144] QuickRotation/18.avi
+    ours : C=0.863 D=0.998 S=0.987
+    input: S=0.988
+    bundled_official: C=0.855 D=0.948 S=0.992 (offset 0, 208/216 frames)
+[48/144] QuickRotation/17.avi
+    ours : C=0.841 D=0.996 S=0.926
+    input: S=0.934
+    bundled_official: C=0.831 D=0.865 S=0.938 (offset 0, 346/352 frames)
+[49/144] QuickRotation/16.avi
+    ours : C=0.928 D=0.986 S=0.928
+    input: S=0.924
+    bundled_official: C=0.888 D=0.889 S=0.954 (offset 0, 544/545 frames)
+[50/144] QuickRotation/13.avi
+    ours : C=0.881 D=0.994 S=0.956
+    input: S=0.954
+    bundled_official: C=0.880 D=0.924 S=0.965 (offset 1, 633/641 frames)
+[51/144] QuickRotation/19.avi
+    ours : C=0.938 D=0.997 S=0.941
+    input: S=0.934
+    bundled_official: C=0.852 D=0.910 S=0.943 (offset 0, 417/423 frames)
+[52/144] QuickRotation/15.avi
+    ours : C=0.866 D=0.998 S=0.971
+    input: S=0.970
+    bundled_official: C=0.897 D=0.893 S=0.982 (offset 1, 585/593 frames)
+[53/144] QuickRotation/2.avi
+    ours : C=0.894 D=0.995 S=0.836
+    input: S=0.845
+    bundled_official: C=0.810 D=0.967 S=0.849 (offset 1, 425/426 frames)
+[54/144] QuickRotation/21.avi
+    ours : C=0.928 D=0.999 S=0.954
+    input: S=0.961
+    bundled_official: C=0.814 D=0.879 S=0.960 (offset 0, 321/327 frames)
+[55/144] QuickRotation/23.avi
+    ours : C=0.931 D=0.991 S=0.990
+    input: S=0.723
+    bundled_official: C=0.845 D=0.940 S=0.756 (offset 0, 297/303 frames)
+[56/144] QuickRotation/24.avi
+    ours : C=0.928 D=0.989 S=0.897
+    input: S=0.889
+    bundled_official: C=0.807 D=0.919 S=0.890 (offset 0, 393/399 frames)
+[57/144] QuickRotation/25.avi
+    ours : C=0.831 D=0.979 S=0.948
+    input: S=0.944
+    bundled_official: C=0.864 D=0.886 S=0.956 (offset 0, 345/351 frames)
+[58/144] QuickRotation/22.avi
+    ours : C=0.922 D=0.991 S=0.919
+    input: S=0.919
+    bundled_official: C=0.850 D=0.910 S=0.915 (offset 0, 489/495 frames)
+[59/144] QuickRotation/20.avi
+    ours : C=0.922 D=0.991 S=0.925
+    input: S=0.919
+    bundled_official: C=0.844 D=0.933 S=0.931 (offset 0, 681/687 frames)
+[60/144] QuickRotation/26.avi
+    ours : C=0.853 D=0.994 S=0.714
+    input: S=0.612
+    bundled_official: C=0.851 D=0.794 S=0.745 (offset 0, 394/400 frames)
+[61/144] QuickRotation/14.avi
+    ours : C=0.925 D=0.995 S=0.791
+    input: S=0.786
+    bundled_official: C=0.857 D=0.926 S=0.784 (offset 0, 1161/1169 frames)
+[62/144] QuickRotation/27.avi
+    ours : C=0.850 D=0.997 S=0.941
+    input: S=0.938
+    bundled_official: C=0.852 D=0.904 S=0.949 (offset 0, 369/375 frames)
+[63/144] QuickRotation/28.avi
+    ours : C=0.894 D=0.977 S=0.656
+    input: S=0.767
+    bundled_official: C=0.838 D=0.856 S=0.767 (offset 0, 393/399 frames)
+[64/144] QuickRotation/4.avi
+    ours : C=0.931 D=0.992 S=0.977
+    input: S=0.977
+    bundled_official: C=0.899 D=0.846 S=0.976 (offset 3, 254/257 frames)
+[65/144] QuickRotation/5.avi
+    ours : C=0.758 D=0.999 S=0.835
+    input: S=0.832
+    bundled_official: C=1.000 D=9.971 S=0.817 (offset 1, 345/353 frames)
+[66/144] QuickRotation/6.avi
+    ours : C=0.708 D=0.661 S=0.906
+    input: S=0.907
+    bundled_official: C=0.859 D=0.718 S=0.895 (offset 1, 440/448 frames)
+[67/144] QuickRotation/7.avi
+    ours : C=0.919 D=0.995 S=0.783
+    input: S=0.781
+    bundled_official: C=0.813 D=0.941 S=0.818 (offset 1, 297/305 frames)
+[68/144] QuickRotation/3.avi
+    ours : C=0.937 D=0.990 S=0.941
+    input: S=0.939
+    bundled_official: C=0.817 D=0.883 S=0.956 (offset 1, 484/497 frames)
+[69/144] QuickRotation/9.avi
+    ours : C=0.909 D=0.985 S=0.960
+    input: S=0.959
+    bundled_official: C=0.849 D=0.896 S=0.974 (offset 1, 321/327 frames)
+[70/144] QuickRotation/8.avi
+    ours : C=0.812 D=0.985 S=0.810
+    input: S=0.815
+    bundled_official: C=0.822 D=0.939 S=0.789 (offset 1, 369/377 frames)
+[71/144] Regular/0.avi
+    ours : C=0.891 D=0.997 S=0.852
+    input: S=0.790
+    bundled_official: C=0.832 D=0.964 S=0.927 (offset 0, 236/247 frames)
+[72/144] Regular/10.avi
+    ours : C=0.922 D=0.999 S=0.527
+    input: S=0.453
+    bundled_official: C=0.860 D=0.973 S=0.941 (offset 0, 217/402 frames)
+[73/144] Regular/14.avi
+    ours : C=0.956 D=0.999 S=0.852
+    input: S=0.784
+    bundled_official: C=0.907 D=0.970 S=0.852 (offset 0, 287/298 frames)
+[74/144] Regular/1.avi
+    ours : C=0.891 D=0.998 S=0.831
+    input: S=0.753
+    bundled_official: C=0.820 D=0.966 S=0.928 (offset 0, 485/496 frames)
+[75/144] Regular/11.avi
+    ours : C=0.897 D=0.997 S=0.881
+    input: S=0.729
+    bundled_official: C=0.841 D=0.971 S=0.916 (offset 0, 422/433 frames)
+[76/144] Regular/12.avi
+    ours : C=0.916 D=0.998 S=0.359
+    input: S=0.398
+    bundled_official: C=0.875 D=0.963 S=0.882 (offset 1, 481/493 frames)
+[77/144] Regular/13.avi
+    ours : C=0.928 D=0.999 S=0.674
+    input: S=0.674
+    bundled_official: C=0.859 D=0.969 S=0.928 (offset 1, 496/507 frames)
+[78/144] Regular/15.avi
+    ours : C=0.900 D=0.999 S=0.857
+    input: S=0.840
+    bundled_official: C=0.821 D=0.962 S=0.926 (offset 0, 466/477 frames)
+[79/144] Regular/18.avi
+    ours : C=0.872 D=0.995 S=0.949
+    input: S=0.921
+    bundled_official: C=0.843 D=0.938 S=0.968 (offset 0, 242/250 frames)
+[80/144] Regular/17.avi
+    ours : C=0.897 D=0.995 S=0.943
+    input: S=0.948
+    bundled_official: C=0.851 D=0.946 S=0.945 (offset 0, 478/480 frames)
+[81/144] Regular/16.avi
+    ours : C=0.881 D=0.997 S=0.752
+    input: S=0.611
+    bundled_official: C=0.813 D=0.957 S=0.874 (offset 0, 616/628 frames)
+[82/144] Regular/2.avi
+    ours : C=0.903 D=0.997 S=0.668
+    input: S=0.568
+    bundled_official: C=0.820 D=0.968 S=0.873 (offset 0, 436/447 frames)
+[83/144] Regular/19.avi
+    ours : C=0.928 D=0.998 S=0.713
+    input: S=0.708
+    bundled_official: C=0.864 D=0.958 S=0.943 (offset 0, 604/616 frames)
+[84/144] Regular/4.avi
+    ours : C=0.934 D=0.990 S=0.902
+    input: S=0.899
+    bundled_official: C=0.893 D=0.977 S=0.903 (offset 2, 388/399 frames)
+[85/144] Regular/3.avi
+    ours : C=0.950 D=0.995 S=0.861
+    input: S=0.836
+    bundled_official: C=0.882 D=0.981 S=0.921 (offset 0, 572/572 frames)
+[86/144] Regular/20.avi
+    ours : C=0.941 D=0.986 S=0.799
+    input: S=0.779
+    bundled_official: C=0.826 D=0.939 S=0.880 (offset 0, 868/879 frames)
+[87/144] Regular/6.avi
+    ours : C=0.856 D=0.998 S=0.836
+    input: S=0.760
+    bundled_official: C=0.737 D=0.960 S=0.949 (offset 0, 432/432 frames)
+[88/144] Regular/21.avi
+    ours : C=0.919 D=0.995 S=0.807
+    input: S=0.841
+    bundled_official: C=0.784 D=0.942 S=0.890 (offset 0, 867/878 frames)
+[89/144] Regular/22.avi
+    ours : C=0.925 D=0.991 S=0.839
+    input: S=0.825
+    bundled_official: C=0.816 D=0.938 S=0.866 (offset 0, 869/880 frames)
+[90/144] Regular/7.avi
+    ours : C=0.903 D=0.997 S=0.733
+    input: S=0.721
+    bundled_official: C=0.793 D=0.960 S=0.847 (offset 2, 376/387 frames)
+[91/144] Regular/5.avi
+    ours : C=0.941 D=0.998 S=0.797
+    input: S=0.765
+    bundled_official: C=0.859 D=0.961 S=0.928 (offset 0, 586/597 frames)
+[92/144] Regular/8.avi
+    ours : C=0.906 D=0.998 S=0.845
+    input: S=0.811
+    bundled_official: C=0.871 D=0.972 S=0.894 (offset 1, 421/432 frames)
+[93/144] Running/0.avi
+    ours : C=0.750 D=0.991 S=0.875
+    input: S=0.786
+    bundled_official: C=0.847 D=0.851 S=0.903 (offset 0, 441/447 frames)
+[94/144] Running/1.avi
+    ours : C=0.700 D=0.990 S=0.885
+    input: S=0.837
+    bundled_official: C=0.828 D=0.865 S=0.902 (offset 0, 466/472 frames)
+[95/144] Running/11.avi
+    ours : C=0.744 D=0.991 S=0.843
+    input: S=0.848
+    bundled_official: C=0.883 D=0.835 S=0.866 (offset 0, 417/423 frames)
+[96/144] Running/13.avi
+    ours : C=0.788 D=0.993 S=0.892
+    input: S=0.874
+    bundled_official: C=0.857 D=0.884 S=0.936 (offset 0, 298/304 frames)
+[97/144] Running/12.avi
+    ours : C=0.816 D=0.998 S=0.933
+    input: S=0.906
+    bundled_official: C=0.870 D=0.881 S=0.941 (offset 0, 369/375 frames)
+[98/144] Running/10.avi
+    ours : C=0.809 D=0.994 S=0.849
+    input: S=0.842
+    bundled_official: C=0.849 D=0.899 S=0.880 (offset 0, 633/639 frames)
+[99/144] Running/14.avi
+    ours : C=0.775 D=0.973 S=0.750
+    input: S=0.737
+    bundled_official: C=0.873 D=0.838 S=0.825 (offset 0, 562/568 frames)
+[100/144] Running/15.avi
+    ours : C=0.797 D=0.997 S=0.727
+    input: S=0.753
+    bundled_official: C=0.867 D=0.862 S=0.811 (offset 0, 345/351 frames)
+[101/144] Running/16.avi
+    ours : C=0.834 D=0.997 S=0.749
+    input: S=0.765
+    bundled_official: C=0.872 D=0.893 S=0.883 (offset 0, 369/375 frames)
+[102/144] Running/18.avi
+    ours : C=0.744 D=0.990 S=0.887
+    input: S=0.862
+    bundled_official: C=0.859 D=0.872 S=0.908 (offset 0, 465/471 frames)
+[103/144] Running/2.avi
+    ours : C=0.756 D=0.996 S=0.632
+    input: S=0.576
+    bundled_official: C=0.870 D=0.867 S=0.727 (offset 0, 393/399 frames)
+[104/144] Running/17.avi
+    ours : C=0.803 D=0.995 S=0.875
+    input: S=0.877
+    bundled_official: C=0.879 D=0.874 S=0.910 (offset 0, 536/542 frames)
+[105/144] Regular/9.avi
+    ours : C=0.912 D=0.998 S=0.703
+    input: S=0.773
+    bundled_official: C=0.805 D=0.955 S=0.856 (offset 0, 996/997 frames)
+[106/144] Running/19.avi
+    ours : C=0.812 D=0.995 S=0.924
+    input: S=0.906
+    bundled_official: C=0.862 D=0.885 S=0.937 (offset 0, 442/448 frames)
+[107/144] Running/3.avi
+    ours : C=0.778 D=0.997 S=0.742
+    input: S=0.738
+    bundled_official: C=0.661 D=0.894 S=0.943 (offset 0, 351/351 frames)
+[108/144] Running/20.avi
+    ours : C=0.759 D=0.992 S=0.874
+    input: S=0.838
+    bundled_official: C=0.837 D=0.863 S=0.911 (offset 0, 513/519 frames)
+[109/144] Running/21.avi
+    ours : C=0.803 D=0.996 S=0.664
+    input: S=0.440
+    bundled_official: C=0.862 D=0.868 S=0.751 (offset 0, 513/519 frames)
+[110/144] Running/5.avi
+    ours : C=0.747 D=0.996 S=0.887
+    input: S=0.876
+    bundled_official: C=0.853 D=0.871 S=0.883 (offset 0, 321/327 frames)
+[111/144] Running/6.avi
+    ours : C=0.772 D=0.994 S=0.662
+    input: S=0.644
+    bundled_official: C=0.851 D=0.861 S=0.806 (offset 0, 417/423 frames)
+[112/144] Running/8.avi
+    ours : C=0.784 D=0.995 S=0.723
+    input: S=0.871
+    bundled_official: C=0.886 D=0.823 S=0.882 (offset 0, 441/447 frames)
+[113/144] Running/4.avi
+    ours : C=0.728 D=0.993 S=0.827
+    input: S=0.811
+    bundled_official: C=0.880 D=0.852 S=0.873 (offset 0, 513/519 frames)
+[114/144] Running/7.avi
+    ours : C=0.722 D=0.986 S=0.738
+    input: S=0.747
+    bundled_official: C=0.869 D=0.856 S=0.764 (offset 0, 513/519 frames)
+[115/144] Zooming/0.avi
+    ours : C=0.875 D=0.996 S=0.886
+    input: S=0.889
+    bundled_official: C=0.751 D=0.975 S=0.908 (offset 1, 466/477 frames)
+[116/144] Running/9.avi
+    ours : C=0.744 D=0.993 S=0.725
+    input: S=0.747
+    bundled_official: C=0.847 D=0.841 S=0.790 (offset 0, 634/640 frames)
+[117/144] Zooming/1.avi
+    ours : C=0.966 D=0.998 S=0.963
+    input: S=0.955
+    bundled_official: C=0.866 D=0.981 S=0.969 (offset 0, 421/432 frames)
+[118/144] Zooming/14.avi
+    ours : C=0.875 D=0.995 S=0.762
+    input: S=0.772
+    bundled_official: C=0.783 D=0.955 S=0.779 (offset 0, 266/272 frames)
+[119/144] Zooming/11.avi
+    ours : C=0.953 D=0.996 S=0.792
+    input: S=0.760
+    bundled_official: C=0.809 D=0.984 S=0.952 (offset 0, 446/448 frames)
+[120/144] Zooming/13.avi
+    ours : C=0.894 D=0.996 S=0.930
+    input: S=0.933
+    bundled_official: C=0.652 D=0.957 S=0.916 (offset 0, 446/447 frames)
+[121/144] Zooming/12.avi
+    ours : C=0.838 D=0.995 S=0.881
+    input: S=0.836
+    bundled_official: C=0.683 D=0.962 S=0.940 (offset 0, 471/472 frames)
+[122/144] Zooming/15.avi
+    ours : C=0.834 D=0.998 S=0.955
+    input: S=0.952
+    bundled_official: C=0.756 D=0.956 S=0.940 (offset 0, 337/343 frames)
+[123/144] Zooming/16.avi
+    ours : C=0.775 D=0.994 S=0.878
+    input: S=0.936
+    bundled_official: C=0.608 D=0.748 S=0.925 (offset 0, 427/428 frames)
+[124/144] Zooming/18.avi
+    ours : C=0.715 D=0.995 S=0.828
+    input: S=0.864
+    bundled_official: C=0.641 D=0.955 S=0.948 (offset 0, 296/297 frames)
+[125/144] Zooming/20.avi
+    ours : C=0.756 D=0.999 S=0.905
+    input: S=0.851
+    bundled_official: C=0.750 D=0.945 S=0.940 (offset 1, 254/260 frames)
+[126/144] Zooming/10.avi
+    ours : C=0.791 D=0.997 S=0.774
+    input: S=0.701
+    bundled_official: C=0.806 D=0.948 S=0.857 (offset 0, 945/951 frames)
+[127/144] Zooming/17.avi
+    ours : C=0.700 D=0.991 S=0.789
+    input: S=0.693
+    bundled_official: C=0.652 D=0.941 S=0.881 (offset 0, 686/687 frames)
+[128/144] Zooming/19.avi
+    ours : C=0.906 D=0.999 S=0.907
+    input: S=0.914
+    bundled_official: C=0.861 D=0.914 S=0.949 (offset 0, 369/376 frames)
+[129/144] Zooming/2.avi
+    ours : C=0.916 D=0.994 S=0.929
+    input: S=0.928
+    bundled_official: C=0.783 D=0.978 S=0.916 (offset 0, 416/417 frames)
+[130/144] Zooming/21.avi
+    ours : C=0.831 D=0.995 S=0.893
+    input: S=0.898
+    bundled_official: C=0.688 D=0.968 S=0.917 (offset 0, 519/520 frames)
+[131/144] Zooming/22.avi
+    ours : C=0.841 D=0.996 S=0.880
+    input: S=0.889
+    bundled_official: C=0.809 D=0.928 S=0.937 (offset 0, 634/640 frames)
+[132/144] Zooming/23.avi
+    ours : C=0.700 D=0.999 S=0.894
+    input: S=0.910
+    bundled_official: C=0.721 D=0.950 S=0.927 (offset 0, 434/440 frames)
+[133/144] Zooming/27.avi
+    ours : C=0.847 D=0.980 S=0.932
+    input: S=0.945
+    bundled_official: C=0.873 D=0.840 S=0.954 (offset 0, 471/471 frames)
+[134/144] Zooming/24.avi
+    ours : C=0.903 D=0.991 S=0.901
+    input: S=0.923
+    bundled_official: C=0.820 D=0.959 S=0.933 (offset 0, 514/520 frames)
+[135/144] Zooming/25.avi
+    ours : C=0.900 D=0.989 S=0.842
+    input: S=0.814
+    bundled_official: C=0.853 D=0.913 S=0.943 (offset 3, 489/495 frames)
+[136/144] Zooming/3.avi
+    ours : C=0.903 D=0.993 S=0.912
+    input: S=0.889
+    bundled_official: C=0.779 D=0.978 S=0.962 (offset 0, 326/327 frames)
+[137/144] Zooming/29.avi
+    ours : C=0.916 D=0.995 S=0.934
+    input: S=0.926
+    bundled_official: C=0.849 D=0.955 S=0.951 (offset 0, 633/639 frames)
+[138/144] Zooming/6.avi
+    ours : C=0.919 D=0.997 S=0.628
+    input: S=0.619
+    bundled_official: C=0.876 D=0.933 S=0.880 (offset 1, 321/329 frames)
+[139/144] Zooming/9.avi
+    ours : C=0.909 D=0.995 S=0.922
+    input: S=0.870
+    bundled_official: C=0.728 D=0.968 S=0.993 (offset 2, 301/303 frames)
+[140/144] Zooming/26.avi
+    ours : C=0.909 D=0.995 S=0.874
+    input: S=0.864
+    bundled_official: C=0.830 D=0.926 S=0.882 (offset 0, 1094/1095 frames)
+[141/144] Zooming/8.avi
+    ours : C=0.859 D=0.994 S=0.854
+    input: S=0.834
+    bundled_official: C=0.889 D=0.882 S=0.882 (offset 0, 610/616 frames)
+[142/144] Zooming/5.avi
+    ours : C=0.872 D=0.959 S=0.898
+    input: S=0.901
+    bundled_official: C=0.696 D=0.945 S=0.830 (offset 0, 821/832 frames)
+[143/144] Zooming/4.avi
+    ours : C=0.934 D=0.999 S=0.956
+    input: S=0.948
+    bundled_official: C=0.882 D=0.980 S=0.978 (offset 0, 658/664 frames)
+[144/144] Zooming/7.avi
+    ours : C=0.828 D=0.999 S=0.838
+    input: S=0.841
+    bundled_official: C=0.802 D=0.952 S=0.866 (offset 0, 754/760 frames)
+ore= -327)
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (15549 left 520544, score= -327)
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (190420 left 0C6DB7, score= -327)
+[mpeg4 @ 000001e464dfd900] slice end not reached but screenspace end (15305 left 4E687C, score= -327)
+[mpeg4 @ 000001e464dfc680] slice end not reached but screenspace end (23360 left 4E2C02, score= -327)
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (335310 left 544E5B, score= -327)
+[mpeg4 @ 000001e464dfd540] slice end not reached but screenspace end (55699 left 442A3E, score= -327)
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (16604 left 054016, score= -327)
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (151121 left 128289, score= -327)
+[mpeg4 @ 000001e464dfb400] slice end not reached but screenspace end (15472 left 054024, score= -327)
+[mpeg4 @ 000001e464dfb7c0] slice end not reached but screenspace end (46489 left 054016, score= -327)
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (368791 left 0A6079, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (79448 left 07C02C, score= -327)
+[mpeg4 @ 000001e464dfbb80] slice end not reached but screenspace end (15166 left 054014, score= -327)
+[mpeg4 @ 000001e464dfe040] Error at MB: 78
+[mpeg4 @ 000001e464dfe040] marker does not match f_code
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (28677 left 576888, score= -327)
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (170927 left 11AE7B, score= -327)
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (24549 left C91F49, score= -327)
+[mpeg4 @ 000001e464dfd900] slice end not reached but screenspace end (26176 left D20EED, score= -327)
+[mpeg4 @ 000001e464dfc680] slice end not reached but screenspace end (142003 left 19FD8C, score= -327)
+[mpeg4 @ 000001e464dfca40] slice end not reached but screenspace end (15050 left A86202, score= -327)
+[mpeg4 @ 000001e464dfd540] slice end not reached but screenspace end (21914 left 4848FF, score= -327)
+[mpeg4 @ 000001e464dfdcc0] slice end not reached but screenspace end (166003 left 23F5DB, score= -327)
+[mpeg4 @ 000001e464dfb080] slice end not reached but screenspace end (24615 left 505880, score= -327)
+[mpeg4 @ 000001e464dfb400] slice end not reached but screenspace end (24536 left B4D212, score= -327)
+[mpeg4 @ 000001e464dfb7c0] slice end not reached but screenspace end (238322 left 0439E4, score= -327)
+[mpeg4 @ 000001e464cfdb80] slice end not reached but screenspace end (24367 left 441824, score= -327)
+[mpeg4 @ 000001e464cfc540] slice end not reached but screenspace end (14103 left 503C0B, score= -327)
+[mpeg4 @ 000001e464dfbb80] slice end not reached but screenspace end (187016 left 23FB2F, score= -327)
+[mpeg4 @ 000001e464dfe040] slice end not reached but screenspace end (18020 left 44283A, score= -327)
+[mpeg4 @ 000001e464dfbf40] slice end not reached but screenspace end (41459 left 060024, score= -327)
+[mpeg4 @ 000001e464dfc2c0] slice end not reached but screenspace end (320721 left 0A7C5F, score= -327)
+[mpeg4 @ 000001e464dfce00] slice end not reached but screenspace end (27006 left 44468E, score= -327)
+[mpeg4 @ 000001e464dfe7c0] slice end not reached but screenspace end (50004 left 180192, score= -327)
+
+Comparison on NUS (higher is better):
+                                          method  cropping_ratio  distortion  stability
+         Bundled Camera Paths (Liu et al., 2013)            0.84        0.93       0.89
+               L1Stabilizer (ref. [18] in FuSta)            0.74        0.92       0.89
+         Adobe Premiere Pro 2020 Warp Stabilizer            0.74        0.82       0.87
+                         Yu & Ramamoorthi (2020)            0.86        0.91       0.85
+                     StabNet (Wang et al., 2018)            0.66        0.88       0.82
+                    DIFRINT (Choi & Kweon, 2020)            1.00        0.96       0.83
+                        FuSta (Liu et al., 2021)            1.00        0.96       0.85
+    Ours: Shi-Tomasi + PyrLK + RANSAC + Gaussian            0.87        0.99       0.83
+bundled_official (released outputs, re-measured)            0.84     1841.83       0.89
+            Unstabilized input (reference point)            1.00        1.00       0.82
+
+Saved: outputs\metrics\nus_official_v2\per_video.csv, summary_by_category.csv, comparison_with_published.csv

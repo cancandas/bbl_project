@@ -28,7 +28,7 @@ export const Slide14Limitations: React.FC<{ manifest: PresentationManifest }> = 
 
   return (
     <SlideLayout
-      sectionLabel="10 / Critical Analysis"
+      sectionLabel="09 / Critical Analysis"
       title="Challenging Cases and Limitations of Global 2D Stabilization"
       subtitle="Empirical failure-mode investigation on StabFR Large Parallax #1 and fundamental geometric constraints."
     >

@@ -204,8 +204,8 @@ def prepare_all_web_assets(force: bool = False) -> None:
         (PROJECT_ROOT / "outputs/stabilized/exp3_largeParallax1_gaussian_w15.mp4", WEB_VIDEOS_DIR / "exp3_largeParallax1_gaussian_w15.mp4"),
         (PROJECT_ROOT / "outputs/stabilized/exp3_largeParallax1_ma_w15.mp4", WEB_VIDEOS_DIR / "exp3_largeParallax1_ma_w15.mp4"),
         (PROJECT_ROOT / "data/synthetic/synthetic_shaky.mp4", WEB_VIDEOS_DIR / "exp4_synthetic_original.mp4"),
-        (PROJECT_ROOT / "outputs/stabilized/exp4_synthetic_gaussian_w30.mp4", WEB_VIDEOS_DIR / "exp4_synthetic_gaussian_w30.mp4"),
-        (PROJECT_ROOT / "outputs/stabilized/exp4_synthetic_ma_w30.mp4", WEB_VIDEOS_DIR / "exp4_synthetic_ma_w30.mp4"),
+        (PROJECT_ROOT / "outputs/stabilized/exp4_synthetic_gaussian_w15.mp4", WEB_VIDEOS_DIR / "exp4_synthetic_gaussian_w15.mp4"),
+        (PROJECT_ROOT / "outputs/stabilized/exp4_synthetic_ma_w15.mp4", WEB_VIDEOS_DIR / "exp4_synthetic_ma_w15.mp4"),
     ]
     for src, dst in video_pairs:
         if src.exists():

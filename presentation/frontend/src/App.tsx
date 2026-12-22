@@ -20,9 +20,8 @@ import { Slide04Pipeline } from "./slides/Slide04Pipeline";
 import { SlideMethod1Tracking } from "./slides/SlideMethod1Tracking";
 import { SlideMethod2SmoothingWarping } from "./slides/SlideMethod2SmoothingWarping";
 import { Slide10Datasets } from "./slides/Slide10Datasets";
-import { Slide11InputVsOutput } from "./slides/Slide11InputVsOutput";
-import { Slide13QuantitativeEval } from "./slides/Slide13QuantitativeEval";
 import { SlideFairComparison } from "./slides/SlideFairComparison";
+import { SlideNusBenchmark } from "./slides/SlideNusBenchmark";
 import { Slide14Limitations } from "./slides/Slide14Limitations";
 import { Slide15ResourcesExperience } from "./slides/Slide15ResourcesExperience";
 import { Slide16Conclusion } from "./slides/Slide16Conclusion";
@@ -33,17 +32,16 @@ const SLIDE_META: Array<{ id: number; title: string; owner?: "can" | "fatihcan" 
   { id: 1, title: "Title / Cover Page", owner: "can" },
   { id: 2, title: "Problem Statement & Importance", owner: "can" },
   { id: 3, title: "Model Scheme & Live Interactive Pipeline", owner: "can" },
-  { id: 4, title: "Proposed Approach I: Tracking & RANSAC", owner: "can" },
-  { id: 5, title: "Proposed Approach II: Smoothing & Warping", owner: "fatihcan" },
+  { id: 4, title: "Proposed Method – Stage 1: Tracking & RANSAC", owner: "can" },
+  { id: 5, title: "Proposed Method – Stage 2: Smoothing & Warping", owner: "fatihcan" },
   { id: 6, title: "Datasets & Representative Images", owner: "fatihcan" },
-  { id: 7, title: "Visual Results: Input vs. Output", owner: "fatihcan" },
-  { id: 8, title: "Quantitative Evaluation", owner: "fatihcan" },
-  { id: 9, title: "Fair Comparison: Ours vs. DJI Osmo & Literature", owner: "fatihcan" },
-  { id: 10, title: "Challenging Cases & Limitations", owner: "can" },
-  { id: 11, title: "Computational Resources & Engineering Experience", owner: "can" },
-  { id: 12, title: "Conclusion & Future Improvements", owner: "fatihcan" },
-  { id: 13, title: "References & Bibliography" },
-  { id: 14, title: "Implementation Codes (Appendix / Q&A)" },
+  { id: 7, title: "Fair Comparison: Input vs. Ours vs. Ground Truth", owner: "fatihcan" },
+  { id: 8, title: "NUS Benchmark: 144 Videos vs. Published Methods", owner: "fatihcan" },
+  { id: 9, title: "Challenging Cases & Limitations", owner: "can" },
+  { id: 10, title: "Computational Resources & Engineering Experience", owner: "can" },
+  { id: 11, title: "Conclusion & Future Improvements", owner: "fatihcan" },
+  { id: 12, title: "References & Bibliography" },
+  { id: 13, title: "Implementation Codes (Appendix / Q&A)" },
 ];
 
 const OWNER_LABEL: Record<"can" | "fatihcan", string> = {
@@ -152,20 +150,18 @@ export default function App() {
       case 5:
         return <Slide10Datasets manifest={manifest} />;
       case 6:
-        return <Slide11InputVsOutput manifest={manifest} />;
-      case 7:
-        return <Slide13QuantitativeEval manifest={manifest} isLight={theme === "light"} />;
-      case 8:
         return <SlideFairComparison manifest={manifest} />;
-      case 9:
+      case 7:
+        return <SlideNusBenchmark manifest={manifest} />;
+      case 8:
         return <Slide14Limitations manifest={manifest} />;
-      case 10:
+      case 9:
         return <Slide15ResourcesExperience />;
-      case 11:
+      case 10:
         return <Slide16Conclusion />;
-      case 12:
+      case 11:
         return <Slide17References />;
-      case 13:
+      case 12:
         return <Slide18ImplementationCodes manifest={manifest} />;
       default:
         return null;
@@ -232,8 +228,8 @@ export default function App() {
       </main>
 
       {/* Bottom Presentation Control Bar */}
-      <footer className="shrink-0 h-12 px-6 bg-slate-950/90 border-t border-slate-800/80 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3 min-w-0">
+      <footer className="shrink-0 h-12 px-6 bg-slate-950/90 border-t border-slate-800/80 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <div className="flex items-center gap-3 min-w-0 overflow-hidden">
           <button
             type="button"
             onClick={() => setOverviewOpen(true)}
@@ -259,7 +255,7 @@ export default function App() {
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 justify-self-center">
           <button
             type="button"
             onClick={prevSlide}
@@ -269,7 +265,7 @@ export default function App() {
             <ChevronLeft className="w-4 h-4" /> Prev
           </button>
 
-          <span className="font-mono text-xs text-slate-300 px-2 tabular-nums">
+          <span className="font-mono text-xs text-slate-300 px-2 tabular-nums whitespace-nowrap inline-block w-16 text-center">
             <span className="text-sky-400 font-semibold">{String(slideIdx + 1).padStart(2, "0")}</span>
             {" / "}
             {String(totalSlides).padStart(2, "0")}
@@ -285,7 +281,7 @@ export default function App() {
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 justify-self-end">
           <button
             type="button"
             onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}

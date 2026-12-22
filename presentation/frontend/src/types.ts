@@ -99,8 +99,27 @@ export interface FairComparisonRow {
   Ours_FPS: number;
 }
 
+export interface NusComparisonRow {
+  method: string;
+  type: string;
+  cropping_ratio: number;
+  distortion: number;
+  stability: number;
+  source: string;
+}
+
+export interface NusCategoryRow {
+  method: string;
+  category: string;
+  cropping_ratio: number;
+  distortion: number;
+  stability: number;
+  videos: number;
+}
+
 export interface PresentationManifest {
   experiments: ExperimentData[];
+  nus?: { comparison: NusComparisonRow[]; by_category: NusCategoryRow[] };
   fair_comparison?: FairComparisonRow[];
   default_pipeline_demo?: LiveStabilizeResponse | null;
   implementation_codes?: ImplementationCodeFile[];

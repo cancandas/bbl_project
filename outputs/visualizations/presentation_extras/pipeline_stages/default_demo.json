@@ -38,8 +38,9 @@
       "6": "/media/visualizations/presentation_extras/pipeline_stages/stage_06_raw_trajectory.png",
       "7": "/media/visualizations/presentation_extras/pipeline_stages/stage_07_smoothed_trajectory.png",
       "8": "/media/visualizations/presentation_extras/pipeline_stages/stage_08_correction.png",
-      "9": "/media/visualizations/presentation_extras/pipeline_stages/stage_09_warped.jpg",
-      "10": "/media/visualizations/presentation_extras/pipeline_stages/stage_10_cropped.jpg"
+      "9": "/media/visualizations/presentation_extras/pipeline_stages/stage_09_warped_clean.jpg",
+      "10": "/media/visualizations/presentation_extras/pipeline_stages/stage_10_crop_box.jpg",
+      "10b": "/media/visualizations/presentation_extras/pipeline_stages/stage_10_cropped.jpg"
     }
   }
 }

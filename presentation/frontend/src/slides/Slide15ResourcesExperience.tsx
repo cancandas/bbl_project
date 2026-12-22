@@ -43,7 +43,7 @@ const EXPERIENCES = [
 export const Slide15ResourcesExperience: React.FC = () => {
   return (
     <SlideLayout
-      sectionLabel="11 / Engineering & Implementation Details"
+      sectionLabel="10 / Engineering & Implementation Details"
       title="Computational Resources and Coding Experience"
       subtitle="Hardware/software environment used for development and key engineering challenges solved by the team."
     >

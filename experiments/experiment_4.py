@@ -156,7 +156,7 @@ def run_experiment_4(
     ]
 
     window_sizes = (5, 15, 30)
-    primary_window = 30  # Stronger low-pass smoothing for zero-mean synthetic shake
+    primary_window = 15  # Same window as the real-video experiments (no per-experiment tuning)
     results = {}
     smoothed_trajs: Dict[str, Trajectory] = {}
     stab_ifm_plot: Dict[str, np.ndarray] = {}

@@ -92,7 +92,7 @@ const STAGES: PipelineStage[] = [
     short: "cv2.warpAffine",
     module: "src/stabilizer.py",
     detail:
-      "Applies the centered 2×3 similarity correction matrix to each original color frame; black borders appear where pixels shift inward (cyan box = crop ROI).",
+      "Applies the centered 2×3 similarity correction matrix to each original color frame; black borders appear where pixels shift inward.",
   },
   {
     id: 10,
@@ -100,7 +100,7 @@ const STAGES: PipelineStage[] = [
     short: "Adaptive ROI",
     module: "src/stabilizer.py",
     detail:
-      "Crops out black warping borders using an aspect-ratio-preserving adaptive ROI (capped at 12% per side) and resizes back to original dimensions.",
+      "Left: the yellow box marks the region that is kept (one common box for all frames). Right: the frame after cutting along the box and resizing back to original dimensions. Crop is capped at 12% per side.",
   },
   {
     id: 11,
@@ -221,7 +221,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
       case 8:
         return st ? `Frame t=${st.rep_frame_idx}: δx=${st.corr_dx_px > 0 ? "+" : ""}${st.corr_dx_px}px, δy=${st.corr_dy_px > 0 ? "+" : ""}${st.corr_dy_px}px, δθ=${st.corr_da_deg}°` : null;
       case 9:
-        return "Centered 2×3 similarity warp + cyan adaptive crop ROI";
+        return "Centered 2×3 similarity warp (shift + rotation, no bending)";
       case 10:
         return `Border-free output • Area lost: ${activeJob.metrics.crop_area_lost_pct}%`;
       case 11:
@@ -232,6 +232,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
   };
 
   const stageImgUrl = stagesData?.images?.[String(currentStage)] || null;
+  const stageImgUrl2 = currentStage === 10 ? stagesData?.images?.["10b"] || null : null;
 
   return (
     <div
@@ -451,6 +452,22 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ defaultDemo })
                     <Download className="w-3.5 h-3.5" /> Download Stabilized MP4
                   </a>
                 </div>
+              </div>
+            ) : stageImgUrl && stageImgUrl2 ? (
+              <div className="w-full h-full grid grid-cols-2 gap-2">
+                {[
+                  { src: stageImgUrl, label: "Crop box (yellow = region kept)" },
+                  { src: stageImgUrl2, label: "After crop & resize" },
+                ].map((item) => (
+                  <div key={item.label} className="flex flex-col items-center justify-center gap-1 min-h-0">
+                    <img
+                      src={item.src}
+                      alt={`Stage ${stageInfo.id}: ${item.label}`}
+                      className="max-h-[46vh] w-full object-contain rounded bg-slate-950/80 border border-slate-800"
+                    />
+                    <span className="text-[11px] font-mono text-sky-300">{item.label}</span>
+                  </div>
+                ))}
               </div>
             ) : stageImgUrl ? (
               <img

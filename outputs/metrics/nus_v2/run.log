@@ -1,0 +1,304 @@
+========================================================================
+NUS benchmark: 143 videos under data\nus | method: ours_gaussian_w15
+========================================================================
+143 videos to process (0 already done), workers=6
+[1/143] Crowd/1.mp4
+    ours : C=0.869 D=0.997 S=0.643
+[2/143] Crowd/11.mp4
+    ours : C=0.903 D=0.996 S=0.764
+[3/143] Crowd/10.mp4
+    ours : C=0.859 D=0.997 S=0.864
+[4/143] Crowd/13.mp4
+    ours : C=0.816 D=0.990 S=0.881
+[5/143] Crowd/12.mp4
+    ours : C=0.825 D=0.995 S=0.685
+[6/143] Crowd/15.mp4
+    ours : C=0.847 D=0.997 S=0.804
+[7/143] Crowd/17.mp4
+    ours : C=0.869 D=0.997 S=0.757
+[8/143] Crowd/16.mp4
+    ours : C=0.847 D=0.996 S=0.696
+[9/143] Crowd/19.mp4
+    ours : C=0.872 D=0.997 S=0.934
+[10/143] Crowd/18.mp4
+    ours : C=0.828 D=0.997 S=0.809
+[11/143] Crowd/21.mp4
+    ours : C=0.916 D=0.998 S=0.898
+[12/143] Crowd/22.mp4
+    ours : C=0.825 D=0.993 S=0.942
+[13/143] Crowd/20.mp4
+    ours : C=0.859 D=0.995 S=0.716
+[14/143] Crowd/0.mp4
+    ours : C=0.939 D=1.000 S=0.966
+[15/143] Crowd/14.mp4
+    ours : C=0.847 D=0.996 S=0.920
+[16/143] Crowd/3.mp4
+    ours : C=0.828 D=0.996 S=0.888
+[17/143] Crowd/2.mp4
+    ours : C=0.756 D=0.993 S=0.852
+[18/143] Crowd/4.mp4
+    ours : C=0.875 D=0.995 S=0.867
+[19/143] Crowd/5.mp4
+    ours : C=0.875 D=0.996 S=0.868
+[20/143] Crowd/6.mp4
+    ours : C=0.881 D=0.996 S=0.832
+[21/143] Crowd/9.mp4
+    ours : C=0.862 D=0.998 S=0.727
+[22/143] Parallax/1.mp4
+    ours : C=0.897 D=0.997 S=0.875
+[23/143] Crowd/8.mp4
+    ours : C=0.872 D=0.998 S=0.861
+[24/143] Crowd/7.mp4
+    ours : C=0.859 D=0.996 S=0.498
+[25/143] Parallax/10.mp4
+    ours : C=0.938 D=0.989 S=0.948
+[26/143] Parallax/0.mp4
+    ours : C=0.912 D=0.997 S=0.959
+[27/143] Parallax/11.mp4
+    ours : C=0.922 D=0.998 S=0.770
+[28/143] Parallax/14.mp4
+    ours : C=0.700 D=0.976 S=0.945
+[29/143] Parallax/15.mp4
+    ours : C=0.891 D=0.997 S=0.746
+[30/143] Parallax/12.mp4
+    ours : C=0.853 D=0.997 S=0.662
+[31/143] Parallax/13.mp4
+    ours : C=0.897 D=0.996 S=0.880
+[32/143] Parallax/5.mp4
+    ours : C=0.925 D=0.997 S=0.782
+[33/143] Parallax/16.mp4
+    ours : C=0.928 D=0.996 S=0.692
+[34/143] Parallax/3.mp4
+    ours : C=0.872 D=0.998 S=0.897
+[35/143] Parallax/4.mp4
+    ours : C=0.940 D=0.998 S=0.848
+[36/143] Parallax/2.mp4
+    ours : C=0.931 D=0.999 S=0.888
+[37/143] Parallax/8.mp4
+    ours : C=0.819 D=0.996 S=0.828
+[38/143] QuickRotation/1.mp4
+    ours : C=0.859 D=0.994 S=0.928
+[39/143] Parallax/6.mp4
+    ours : C=0.916 D=0.998 S=0.877
+[40/143] QuickRotation/10.mp4
+    ours : C=0.700 D=0.993 S=0.937
+[41/143] QuickRotation/0.mp4
+    ours : C=0.853 D=0.997 S=0.942
+[42/143] QuickRotation/12.mp4
+    ours : C=0.841 D=0.998 S=0.959
+[43/143] Parallax/9.mp4
+    ours : C=0.869 D=0.996 S=0.467
+[44/143] Parallax/7.mp4
+    ours : C=0.903 D=0.990 S=0.882
+[45/143] QuickRotation/11.mp4
+    ours : C=0.872 D=0.999 S=0.983
+[46/143] QuickRotation/13.mp4
+    ours : C=0.728 D=0.994 S=0.956
+[47/143] QuickRotation/16.mp4
+    ours : C=0.819 D=0.994 S=0.932
+[48/143] QuickRotation/17.mp4
+    ours : C=0.700 D=0.993 S=0.928
+[49/143] QuickRotation/15.mp4
+    ours : C=0.822 D=0.997 S=0.975
+[50/143] QuickRotation/18.mp4
+    ours : C=0.869 D=0.995 S=0.985
+[51/143] QuickRotation/19.mp4
+    ours : C=0.863 D=0.991 S=0.939
+[52/143] QuickRotation/2.mp4
+    ours : C=0.753 D=0.978 S=0.833
+[53/143] QuickRotation/21.mp4
+    ours : C=0.837 D=0.995 S=0.953
+[54/143] QuickRotation/22.mp4
+    ours : C=0.843 D=0.956 S=0.918
+[55/143] QuickRotation/14.mp4
+    ours : C=0.866 D=0.993 S=0.799
+[56/143] QuickRotation/20.mp4
+    ours : C=0.816 D=0.994 S=0.934
+[57/143] QuickRotation/23.mp4
+    ours : C=0.834 D=0.998 S=0.992
+[58/143] QuickRotation/24.mp4
+    ours : C=0.838 D=0.994 S=0.892
+[59/143] QuickRotation/25.mp4
+    ours : C=0.700 D=0.934 S=0.972
+[60/143] QuickRotation/28.mp4
+    ours : C=0.765 D=0.980 S=0.821
+[61/143] QuickRotation/27.mp4
+    ours : C=0.766 D=0.993 S=0.949
+[62/143] QuickRotation/26.mp4
+    ours : C=0.744 D=0.995 S=0.781
+[63/143] QuickRotation/4.mp4
+    ours : C=0.856 D=0.998 S=0.977
+[64/143] QuickRotation/3.mp4
+    ours : C=0.884 D=0.997 S=0.944
+[65/143] QuickRotation/5.mp4
+    ours : C=0.694 D=0.266 S=0.836
+[66/143] QuickRotation/9.mp4
+    ours : C=0.853 D=0.992 S=0.966
+[67/143] QuickRotation/7.mp4
+    ours : C=0.859 D=0.997 S=0.804
+[68/143] QuickRotation/6.mp4
+    ours : C=0.700 D=0.992 S=0.914
+[69/143] QuickRotation/8.mp4
+    ours : C=0.700 D=0.964 S=0.788
+[70/143] Regular/0.mp4
+    ours : C=0.894 D=0.994 S=0.850
+[71/143] Regular/10.mp4
+    ours : C=0.922 D=0.999 S=0.513
+[72/143] Regular/14.mp4
+    ours : C=0.953 D=0.997 S=0.860
+[73/143] Regular/11.mp4
+    ours : C=0.894 D=0.999 S=0.881
+[74/143] Regular/1.mp4
+    ours : C=0.891 D=0.996 S=0.835
+[75/143] Regular/13.mp4
+    ours : C=0.928 D=0.999 S=0.686
+[76/143] Regular/12.mp4
+    ours : C=0.916 D=0.994 S=0.343
+[77/143] Regular/18.mp4
+    ours : C=0.872 D=0.998 S=0.943
+[78/143] Regular/15.mp4
+    ours : C=0.900 D=0.999 S=0.856
+[79/143] Regular/19.mp4
+    ours : C=0.900 D=0.999 S=0.739
+[80/143] Regular/2.mp4
+    ours : C=0.906 D=0.999 S=0.659
+[81/143] Regular/17.mp4
+    ours : C=0.897 D=0.996 S=0.940
+[82/143] Regular/20.mp4
+    ours : C=0.922 D=0.998 S=0.826
+[83/143] Regular/16.mp4
+    ours : C=0.878 D=0.999 S=0.755
+[84/143] Regular/21.mp4
+    ours : C=0.869 D=0.996 S=0.822
+[85/143] Regular/4.mp4
+    ours : C=0.934 D=0.985 S=0.901
+[86/143] Regular/22.mp4
+    ours : C=0.894 D=0.993 S=0.844
+[87/143] Regular/3.mp4
+    ours : C=0.950 D=0.998 S=0.862
+[88/143] Regular/6.mp4
+    ours : C=0.853 D=0.997 S=0.827
+[89/143] Regular/8.mp4
+    ours : C=0.906 D=0.998 S=0.835
+[90/143] Running/0.mp4
+    ours : C=0.709 D=0.979 S=0.877
+[91/143] Regular/7.mp4
+    ours : C=0.903 D=0.996 S=0.733
+[92/143] Running/1.mp4
+    ours : C=0.700 D=0.988 S=0.906
+[93/143] Running/12.mp4
+    ours : C=0.706 D=0.993 S=0.937
+[94/143] Running/13.mp4
+    ours : C=0.703 D=0.991 S=0.914
+[95/143] Regular/5.mp4
+    ours : C=0.941 D=0.998 S=0.792
+[96/143] Running/11.mp4
+    ours : C=0.700 D=0.989 S=0.841
+[97/143] Running/10.mp4
+    ours : C=0.700 D=0.989 S=0.846
+[98/143] Running/15.mp4
+    ours : C=0.747 D=0.992 S=0.743
+[99/143] Running/16.mp4
+    ours : C=0.794 D=0.996 S=0.781
+[100/143] Running/14.mp4
+    ours : C=0.703 D=0.994 S=0.795
+[101/143] Running/18.mp4
+    ours : C=0.700 D=0.987 S=0.883
+[102/143] Running/17.mp4
+    ours : C=0.700 D=0.988 S=0.844
+[103/143] Running/19.mp4
+    ours : C=0.734 D=0.992 S=0.924
+[104/143] Running/2.mp4
+    ours : C=0.700 D=0.995 S=0.695
+[105/143] Running/20.mp4
+    ours : C=0.700 D=0.988 S=0.908
+[106/143] Regular/9.mp4
+    ours : C=0.913 D=0.998 S=0.704
+[107/143] Running/3.mp4
+    ours : C=0.712 D=0.995 S=0.789
+[108/143] Running/21.mp4
+    ours : C=0.706 D=0.989 S=0.753
+[109/143] Running/5.mp4
+    ours : C=0.700 D=0.993 S=0.891
+[110/143] Running/4.mp4
+    ours : C=0.700 D=0.985 S=0.810
+[111/143] Running/6.mp4
+    ours : C=0.700 D=0.988 S=0.773
+[112/143] Running/8.mp4
+    ours : C=0.700 D=0.992 S=0.503
+[113/143] Running/7.mp4
+    ours : C=0.700 D=0.984 S=0.774
+[114/143] Running/9.mp4
+    ours : C=0.700 D=0.988 S=0.775
+[115/143] Zooming/0.mp4
+    ours : C=0.875 D=0.996 S=0.889
+[116/143] Zooming/1.mp4
+    ours : C=0.966 D=0.998 S=0.962
+[117/143] Zooming/13.mp4
+    ours : C=0.850 D=0.988 S=0.929
+[118/143] Zooming/10.mp4
+    ours : C=0.709 D=0.996 S=0.805
+[119/143] Zooming/11.mp4
+    ours : C=0.953 D=0.996 S=0.791
+[120/143] Zooming/12.mp4
+    ours : C=0.834 D=0.998 S=0.887
+[121/143] Zooming/14.mp4
+    ours : C=0.875 D=0.994 S=0.762
+[122/143] Zooming/15.mp4
+    ours : C=0.838 D=0.995 S=0.955
+[123/143] Zooming/16.mp4
+    ours : C=0.772 D=0.998 S=0.744
+[124/143] Zooming/18.mp4
+    ours : C=0.700 D=0.995 S=0.812
+[125/143] Zooming/19.mp4
+    ours : C=0.872 D=0.999 S=0.902
+[126/143] Zooming/17.mp4
+    ours : C=0.700 D=0.993 S=0.754
+[127/143] Zooming/20.mp4
+    ours : C=0.756 D=0.999 S=0.897
+[128/143] Zooming/2.mp4
+    ours : C=0.916 D=0.994 S=0.927
+[129/143] Zooming/21.mp4
+    ours : C=0.791 D=0.997 S=0.904
+[130/143] Zooming/24.mp4
+    ours : C=0.828 D=0.991 S=0.926
+[131/143] Zooming/22.mp4
+    ours : C=0.713 D=0.994 S=0.911
+[132/143] Zooming/25.mp4
+    ours : C=0.884 D=0.990 S=0.850
+[133/143] Zooming/23.mp4
+    ours : C=0.703 D=0.995 S=0.896
+[134/143] Zooming/27.mp4
+    ours : C=0.810 D=0.991 S=0.917
+[135/143] Zooming/3.mp4
+    ours : C=0.860 D=0.991 S=0.922
+[136/143] Zooming/28.mp4
+    ours : C=0.872 D=0.999 S=0.937
+[137/143] Zooming/6.mp4
+    ours : C=0.881 D=0.996 S=0.701
+[138/143] Zooming/26.mp4
+    ours : C=0.822 D=0.997 S=0.899
+[139/143] Zooming/5.mp4
+    ours : C=0.822 D=0.961 S=0.907
+[140/143] Zooming/4.mp4
+    ours : C=0.909 D=0.995 S=0.962
+[141/143] Zooming/9.mp4
+    ours : C=0.828 D=0.997 S=0.957
+[142/143] Zooming/8.mp4
+    ours : C=0.806 D=0.998 S=0.878
+[143/143] Zooming/7.mp4
+    ours : C=0.772 D=0.999 S=0.850
+
+Comparison on NUS (higher is better):
+                                      method  cropping_ratio  distortion  stability
+     Bundled Camera Paths (Liu et al., 2013)            0.84        0.93       0.89
+           L1Stabilizer (ref. [18] in FuSta)            0.74        0.92       0.89
+     Adobe Premiere Pro 2020 Warp Stabilizer            0.74        0.82       0.87
+                     Yu & Ramamoorthi (2020)            0.86        0.91       0.85
+                 StabNet (Wang et al., 2018)            0.66        0.88       0.82
+                DIFRINT (Choi & Kweon, 2020)            1.00        0.96       0.83
+                    FuSta (Liu et al., 2021)            1.00        0.96       0.85
+Ours: Shi-Tomasi + PyrLK + RANSAC + Gaussian            0.83        0.99       0.84
+        Unstabilized input (reference point)            1.00        1.00       0.82
+
+Saved: outputs\metrics\nus_v2\per_video.csv, summary_by_category.csv, comparison_with_published.csv

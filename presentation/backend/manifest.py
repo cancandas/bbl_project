@@ -137,13 +137,14 @@ def build_manifest() -> Dict[str, Any]:
             "category": "Controlled Ground-Truth Shake",
             "dataset": "Deterministic Synthetic Benchmark (seed=42)",
             "description": "Real outdoor scene warped with known multi-frequency translation (±11 px) and rotation (±1.6°) without black borders.",
-            "caption": "Recovers ground-truth motion to 0.03 px RMSE, boosting PSNR from 22.93 to 32.67 dB and SSIM from 0.611 to 0.909.",
-            "primary_method": "Gaussian (W=30)",
+            "caption": "Recovers ground-truth motion to 0.03 px RMSE, boosting PSNR from 22.93 to 27.15 dB and SSIM from 0.611 to 0.781 (same W=15 as all other experiments).",
+            "primary_method": "Gaussian (W=15)",
             "video_meta": _video_info(PROJECT_ROOT / "data/synthetic/synthetic_shaky.mp4"),
             "videos": {
                 "original": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp4_synthetic_original.mp4"),
-                "gaussian": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp4_synthetic_gaussian_w30.mp4"),
-                "moving_average": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp4_synthetic_ma_w30.mp4"),
+                "gaussian": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp4_synthetic_gaussian_w15.mp4"),
+                "moving_average": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp4_synthetic_ma_w15.mp4"),
+                "reference": _url_if_exists("/media/web_videos", WEB_VIDEOS_DIR / "exp4_synthetic_reference.mp4"),
             },
             "visualizations": {
                 "features": _url_if_exists("/media/visualizations/exp4_synthetic", VIS_DIR / "exp4_synthetic/01_feature_detection.png"),
@@ -313,6 +314,18 @@ def stabilize_video(
     return {
         "experiments": experiments,
         "fair_comparison": _read_csv_records(METRICS_DIR / "fair_comparison_vs_reference.csv"),
+        "nus": {
+            "comparison": [
+                r
+                for r in _read_csv_records(METRICS_DIR / "nus_official_v2" / "comparison_with_published.csv")
+                if not str(r.get("method", "")).startswith("bundled_official")
+            ],
+            "by_category": [
+                r
+                for r in _read_csv_records(METRICS_DIR / "nus_official_v2" / "summary_by_category.csv")
+                if not str(r.get("method", "")).startswith("bundled_official")
+            ],
+        },
         "default_pipeline_demo": default_pipeline_demo,
         "implementation_codes": implementation_codes,
         "extras": {

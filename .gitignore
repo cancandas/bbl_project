@@ -14,3 +14,8 @@ presentation/live_jobs/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Benchmark datasets (large, downloaded separately)
+data/nus/
+NUS_dataset.zip
+data/nus_official/

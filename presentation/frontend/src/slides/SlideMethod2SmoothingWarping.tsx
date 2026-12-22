@@ -17,7 +17,7 @@ export const SlideMethod2SmoothingWarping: React.FC<{ manifest: PresentationMani
 
   return (
     <SlideLayout
-      sectionLabel="05 / Proposed Approach II"
+      sectionLabel="05 / Proposed Method – Stage 2"
       title="Trajectory Smoothing, Motion Correction & Adaptive Cropping"
       subtitle="Attenuating high-frequency jitter with Gaussian smoothing (W=15), warping color frames, and removing black borders."
     >
@@ -42,14 +42,13 @@ export const SlideMethod2SmoothingWarping: React.FC<{ manifest: PresentationMani
 
           <div className="academic-card rounded-lg p-3.5 space-y-1.5 flex-1 flex flex-col justify-center">
             <h3 className="text-sm lg:text-base font-semibold text-sky-300">
-              2. Residual Correction &amp; Affine Warping
+              2. Motion Correction &amp; Warping
             </h3>
             <div className="math-block rounded px-3 py-2 text-sm text-sky-200">
-              δx = X̃ − X, &nbsp; δy = Ỹ − Y, &nbsp; δθ = wrap(Θ̃ − Θ)
+              correction = smoothed − raw
             </div>
             <p className="text-xs lg:text-sm text-slate-300 leading-relaxed">
-              Reconstructed into a centered 2×3 matrix (scale fixed at 1.0 to avoid zoom breathing) and applied via{" "}
-              <code className="text-sky-300">cv2.warpAffine()</code>.
+              Each frame is moved rigidly (shift + rotation, no bending) to its smoothed position. Scale stays fixed at 1.0 to avoid a zoom &ldquo;breathing&rdquo; effect.
             </p>
           </div>
 
@@ -118,13 +117,13 @@ export const SlideMethod2SmoothingWarping: React.FC<{ manifest: PresentationMani
             </div>
           ) : null}
 
+          {view !== "trajectory" && (
           <p className="text-xs lg:text-sm text-slate-300 mt-2 shrink-0 leading-relaxed">
-            {view === "trajectory"
-              ? "Gaussian smoothing attenuates rhythmic walking bounce by 91.7% (5.93 → 0.49 px/f²) while tracking the slow lateral camera pan."
-              : view === "compare"
+            {view === "compare"
               ? "Window sensitivity across W ∈ {5, 15, 30}: W=5 leaves residual shake; W=30 maximizes smoothness but increases crop (23–26%); Gaussian W=15 gives the best balance."
-              : "Original frame → warped frame with black border intrusion (cyan = adaptive ROI) → final clean cropped output (16.4% area lost)."}
+              : "Original frame → warped frame with black border intrusion (yellow box = crop region kept) → final clean cropped output (16.4% area lost)."}
           </p>
+          )}
         </div>
       </div>
     </SlideLayout>
