@@ -1,5 +1,7 @@
 # Classical Computer Vision-Based Video Stabilization
 
+**Authors:** Can Candaş and Fatihcan Uslu
+
 A complete, modular, and reproducible academic implementation of digital video stabilization using **classical computer vision and image processing techniques only** (no deep learning, neural networks, or learned optical flow).
 
 ## Pipeline Overview
