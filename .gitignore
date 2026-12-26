@@ -19,3 +19,6 @@ Thumbs.db
 data/nus/
 NUS_dataset.zip
 data/nus_official/
+
+# Local documents (report, Q&A notes)
+docs/
