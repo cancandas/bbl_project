@@ -90,6 +90,8 @@ def main() -> None:
     p_bench.add_argument("--method", choices=["moving_average", "gaussian"], default="gaussian")
     p_bench.add_argument("--window", type=int, default=15)
     p_bench.add_argument("--crop-mode", choices=["none", "fixed", "adaptive"], default="adaptive")
+    p_bench.add_argument("--max-crop-ratio", type=float, default=0.12)
+    p_bench.add_argument("--border-mode", choices=["black", "replicate"], default="replicate")
     p_bench.add_argument("--exclude", nargs="*", default=[], help="Skip paths containing these substrings")
     p_bench.add_argument("--limit", type=int, default=None, help="Only the first N videos (quick test)")
     p_bench.add_argument("--workers", type=int, default=1, help="Parallel worker processes")
@@ -103,7 +105,8 @@ def main() -> None:
         from experiments.benchmark_nus import run_nus_benchmark
 
         cfg = StabilizerConfig(
-            smoothing_method=args.method, window_size=args.window, crop_mode=args.crop_mode
+            smoothing_method=args.method, window_size=args.window, crop_mode=args.crop_mode,
+            max_adaptive_crop_ratio=args.max_crop_ratio, border_mode=args.border_mode,
         )
         run_nus_benchmark(
             dataset_dir=args.dataset_dir, out_dir=args.out_dir, config=cfg,

@@ -224,7 +224,7 @@ def run_nus_benchmark(
     dataset_dir = Path(dataset_dir)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    cfg = config or StabilizerConfig()
+    cfg = config or StabilizerConfig(max_adaptive_crop_ratio=0.12, border_mode="replicate")
     ours = f"ours_{cfg.smoothing_method}_w{cfg.window_size}"
 
     videos = discover_videos(dataset_dir, tuple(exclude))
